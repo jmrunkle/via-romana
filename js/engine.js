@@ -51,6 +51,28 @@ export function escapeHtml(str) {
     .replaceAll("'", '&#39;');
 }
 
+function kbdHtml(label, extraClass = '') {
+  return `<kbd class="kbd-badge${extraClass ? ` ${extraClass}` : ''}" aria-hidden="true">${escapeHtml(label)}</kbd>`;
+}
+
+function shouldIgnoreShortcut(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return true;
+  const tag = e.target?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  const menu = typeof document !== 'undefined' ? document.getElementById('profile-menu') : null;
+  if (menu && !menu.hidden) return true;
+  return false;
+}
+
+function getDigitIndex(e) {
+  if (e.key >= '1' && e.key <= '4') return Number(e.key) - 1;
+  if (e.code === 'Numpad1') return 0;
+  if (e.code === 'Numpad2') return 1;
+  if (e.code === 'Numpad3') return 2;
+  if (e.code === 'Numpad4') return 3;
+  return -1;
+}
+
 export function stripDiacritics(text) {
   return String(text ?? '')
     .replaceAll('Æ', 'AE')
@@ -496,19 +518,17 @@ export function renderFlashcardsDrill(container, ctx) {
       <div class="flashcard-actions">
         ${
           !session.flipped
-            ? `<button type="button" class="btn btn-primary" data-action="flip" style="min-width:220px;">Show Answer</button>
-               <div class="keyboard-tip">Tip: tap the card or press Space / Enter to flip.</div>`
+            ? `<button type="button" class="btn btn-primary" data-action="flip" style="min-width:220px;">${kbdHtml('Space')} Show Answer</button>`
             : `<div class="rating-bar" role="group" aria-label="Rate your recall">
                  <button type="button" class="rating-btn rating-btn--needs-work" data-rate="needs_work">
-                   <span>Needs Work</span>
+                   <span class="rating-btn-label">${kbdHtml('1')} Needs Work</span>
                    <small>${escapeHtml(intervals.needs_work)} · re-queue</small>
                  </button>
                  <button type="button" class="rating-btn rating-btn--got-it" data-rate="got_it">
-                   <span>Got It</span>
+                   <span class="rating-btn-label">${kbdHtml('2')} Got It</span>
                    <small>${escapeHtml(intervals.got_it)}</small>
                  </button>
-               </div>
-               <div class="keyboard-tip">Shortcuts: 1 Needs Work · 2 Got It</div>`
+               </div>`
         }
       </div>
     `;
@@ -552,12 +572,6 @@ export function renderFlashcardsDrill(container, ctx) {
       render();
     };
     cardEl?.addEventListener('click', flipCard);
-    cardEl?.addEventListener('keydown', (e) => {
-      if (e.key === ' ' || e.key === 'Enter') {
-        e.preventDefault();
-        flipCard();
-      }
-    });
 
     container.querySelector('[data-action="flip"]')?.addEventListener('click', flipCard);
 
@@ -588,15 +602,20 @@ export function renderFlashcardsDrill(container, ctx) {
   }
 
   function onKeyDown(e) {
-    if (destroyed || session.queue.length === 0) return;
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-    if (e.key === ' ' && e.target.tagName !== 'BUTTON') {
+    if (destroyed || session.queue.length === 0 || shouldIgnoreShortcut(e)) return;
+    if (e.key === ' ' || e.code === 'Space' || e.key === 'Enter') {
       e.preventDefault();
       session.flipped = !session.flipped;
       render();
     } else if (session.flipped) {
-      if (e.key === '1') rateCurrent('needs_work');
-      else if (e.key === '2') rateCurrent('got_it');
+      const digit = getDigitIndex(e);
+      if (digit === 0) {
+        e.preventDefault();
+        rateCurrent('needs_work');
+      } else if (digit === 1) {
+        e.preventDefault();
+        rateCurrent('got_it');
+      }
     }
   }
 
@@ -917,8 +936,8 @@ export function renderBuilderDrill(container, ctx) {
           <div class="choice-grid">
             ${q.nomOptions
               .map(
-                (opt) =>
-                  `<button type="button" class="choice-tile latin-text ${optionClass(opt, entry.nom)}" data-nom="${escapeHtml(opt)}" ${reviewingWrong ? 'disabled' : ''}>${escapeHtml(opt)}</button>`
+                (opt, i) =>
+                  `<button type="button" class="choice-tile latin-text ${optionClass(opt, entry.nom)}" data-nom="${escapeHtml(opt)}" ${reviewingWrong ? 'disabled' : ''}>${kbdHtml(String(i + 1), 'kbd-badge--corner')}${escapeHtml(opt)}</button>`
               )
               .join('')}
           </div>
@@ -930,7 +949,7 @@ export function renderBuilderDrill(container, ctx) {
                  <div class="feedback-body">Watch the ending carefully before moving on.</div>
                </div>
                <div class="drill-footer-actions">
-                 <button type="button" class="btn btn-primary" data-action="continue-step" style="min-width:210px;">${escapeHtml(currentMeta.nextLabel)}</button>
+                 <button type="button" class="btn btn-primary" data-action="continue-step" style="min-width:210px;">${escapeHtml(currentMeta.nextLabel)} ${kbdHtml('Enter')}</button>
                </div>`
             : ''
         }
@@ -942,8 +961,8 @@ export function renderBuilderDrill(container, ctx) {
           <div class="choice-grid">
             ${q.genOptions
               .map(
-                (opt) =>
-                  `<button type="button" class="choice-tile latin-text ${optionClass(opt, entry.gen)}" data-gen="${escapeHtml(opt)}" ${reviewingWrong ? 'disabled' : ''}>${escapeHtml(opt)}</button>`
+                (opt, i) =>
+                  `<button type="button" class="choice-tile latin-text ${optionClass(opt, entry.gen)}" data-gen="${escapeHtml(opt)}" ${reviewingWrong ? 'disabled' : ''}>${kbdHtml(String(i + 1), 'kbd-badge--corner')}${escapeHtml(opt)}</button>`
               )
               .join('')}
           </div>
@@ -955,7 +974,7 @@ export function renderBuilderDrill(container, ctx) {
                  <div class="feedback-body">Full dictionary stem so far: <strong class="latin-text">${escapeHtml(entry.nom)}, ${escapeHtml(entry.gen)}</strong>.</div>
                </div>
                <div class="drill-footer-actions">
-                 <button type="button" class="btn btn-primary" data-action="continue-step" style="min-width:210px;">${escapeHtml(currentMeta.nextLabel)}</button>
+                 <button type="button" class="btn btn-primary" data-action="continue-step" style="min-width:210px;">${escapeHtml(currentMeta.nextLabel)} ${kbdHtml('Enter')}</button>
                </div>`
             : ''
         }
@@ -967,8 +986,9 @@ export function renderBuilderDrill(container, ctx) {
           <div class="choice-grid choice-grid--gender">
             ${q.genderOptions
               .map(
-                (opt) =>
+                (opt, i) =>
                   `<button type="button" class="choice-tile ${optionClass(opt, entry.gender)}" data-gender="${opt}" ${reviewingWrong ? 'disabled' : ''}>
+                     ${kbdHtml(String(i + 1), 'kbd-badge--corner')}
                      ${escapeHtml(genderLabel(opt))}
                      <span class="gender-choice-sub">${escapeHtml(genderFullName(opt))}</span>
                    </button>`
@@ -983,7 +1003,7 @@ export function renderBuilderDrill(container, ctx) {
                  <div class="feedback-body">Remember: <strong class="latin-text">${escapeHtml(fullEntryText)}</strong>.</div>
                </div>
                <div class="drill-footer-actions">
-                 <button type="button" class="btn btn-primary" data-action="continue-step" style="min-width:210px;">${escapeHtml(currentMeta.nextLabel)}</button>
+                 <button type="button" class="btn btn-primary" data-action="continue-step" style="min-width:210px;">${escapeHtml(currentMeta.nextLabel)} ${kbdHtml('Enter')}</button>
                </div>`
             : ''
         }
@@ -1006,7 +1026,7 @@ export function renderBuilderDrill(container, ctx) {
                  spellcheck="false">
           ${session.spellError ? `<div class="spell-error" role="alert">${escapeHtml(session.spellError)}</div>` : ''}
           <div class="spell-actions">
-            <button type="submit" class="btn btn-primary" data-action="check-spell" style="min-width:190px;">Check Spelling</button>
+            <button type="submit" class="btn btn-primary" data-action="check-spell" style="min-width:190px;">Check Spelling ${kbdHtml('Enter')}</button>
             <button type="button" class="btn btn-ghost" data-action="reveal-spell">Reveal &amp; Continue</button>
           </div>
         </form>
@@ -1031,7 +1051,7 @@ export function renderBuilderDrill(container, ctx) {
           </div>
         </div>
         <div class="drill-footer-actions">
-          <button type="button" class="btn btn-primary" data-action="next" style="min-width:210px;">${session.index + 1 >= session.questions.length ? 'Finish Drill' : 'Next Word →'}</button>
+          <button type="button" class="btn btn-primary" data-action="next" style="min-width:210px;">${session.index + 1 >= session.questions.length ? 'Finish Drill' : 'Next Word →'} ${kbdHtml('Enter')}</button>
         </div>
       `;
     }
@@ -1153,22 +1173,45 @@ export function renderBuilderDrill(container, ctx) {
   }
 
   function onKeyDown(e) {
-    if (destroyed || session.index >= session.questions.length) return;
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-    if (e.key === 'Enter') {
+    if (destroyed || session.index >= session.questions.length || shouldIgnoreShortcut(e)) return;
+    const q = session.questions[session.index];
+    const { entry } = q;
+    const meta = getStepMeta(entry).find((s) => s.key === session.step);
+
+    if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') {
       if (session.step === 'done') {
         e.preventDefault();
         nextWord();
-      } else if (session.stepWrongChoice !== null) {
+        return;
+      }
+      if (session.stepWrongChoice !== null && meta) {
         e.preventDefault();
-        const meta = getStepMeta(session.questions[session.index].entry).find((s) => s.key === session.step);
-        if (meta) {
-          session.step = meta.next;
-          session.stepWrongChoice = null;
-          session.spellInput = '';
-          session.spellError = null;
-          render();
-        }
+        session.step = meta.next;
+        session.stepWrongChoice = null;
+        session.spellInput = '';
+        session.spellError = null;
+        render();
+        return;
+      }
+    }
+
+    if (session.stepWrongChoice !== null || !meta) return;
+
+    const digit = getDigitIndex(e);
+    if (session.step === 'nom' && digit >= 0 && digit < q.nomOptions.length) {
+      e.preventDefault();
+      handleChoice('nom', q.nomOptions[digit], entry.nom, meta.next);
+    } else if (session.step === 'gen' && digit >= 0 && digit < q.genOptions.length) {
+      e.preventDefault();
+      handleChoice('gen', q.genOptions[digit], entry.gen, meta.next);
+    } else if (session.step === 'gender') {
+      const lower = e.key.toLowerCase();
+      if (digit >= 0 && digit < q.genderOptions.length) {
+        e.preventDefault();
+        handleChoice('gender', q.genderOptions[digit], entry.gender, meta.next);
+      } else if (lower === 'm' || lower === 'f' || lower === 'n') {
+        e.preventDefault();
+        handleChoice('gender', lower, entry.gender, meta.next);
       }
     }
   }
@@ -1314,8 +1357,9 @@ export function renderDerivativeDrill(container, ctx) {
         <div class="derivative-options">
           ${q.options
             .map(
-              (opt) => `
+              (opt, i) => `
                 <button type="button" class="root-card ${optClass(opt)}" data-root-id="${escapeHtml(opt.id)}" ${session.checked ? 'disabled' : ''}>
+                  ${kbdHtml(String(i + 1), 'kbd-badge--corner')}
                   <span class="root-card-nom latin-text">${escapeHtml(opt.nom)}</span>
                   <span class="root-card-gen latin-text">${escapeHtml(opt.gen || '')}${opt.gen && genderBadgeHtml(opt.gender) ? ' ' : ''}${genderBadgeHtml(opt.gender)}</span>
                 </button>
@@ -1344,7 +1388,7 @@ export function renderDerivativeDrill(container, ctx) {
                  </div>
                </div>
                <div class="drill-footer-actions">
-                 <button type="button" class="btn btn-primary" data-action="next" style="min-width:200px;">${session.index + 1 >= session.questions.length ? 'Finish Bridge' : 'Next Bridge →'}</button>
+                 <button type="button" class="btn btn-primary" data-action="next" style="min-width:200px;">${session.index + 1 >= session.questions.length ? 'Finish Bridge' : 'Next Bridge →'} ${kbdHtml('Enter')}</button>
                </div>`
             : ''
         }
@@ -1352,16 +1396,7 @@ export function renderDerivativeDrill(container, ctx) {
     `;
 
     container.querySelectorAll('[data-root-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (session.checked) return;
-        const id = btn.dataset.rootId;
-        session.selectedId = id;
-        session.checked = true;
-        session.lastWasCorrect = id === entry.id;
-        if (session.lastWasCorrect) session.correct += 1;
-        ctx.onWordAttempt?.(entry.id, session.lastWasCorrect);
-        render();
-      });
+      btn.addEventListener('click', () => selectOption(btn.dataset.rootId));
     });
 
     container.querySelector('[data-action="speak"]')?.addEventListener('click', () => {
@@ -1369,6 +1404,17 @@ export function renderDerivativeDrill(container, ctx) {
     });
 
     container.querySelector('[data-action="next"]')?.addEventListener('click', nextBridge);
+  }
+
+  function selectOption(id) {
+    if (session.checked) return;
+    const { entry } = session.questions[session.index];
+    session.selectedId = id;
+    session.checked = true;
+    session.lastWasCorrect = id === entry.id;
+    if (session.lastWasCorrect) session.correct += 1;
+    ctx.onWordAttempt?.(entry.id, session.lastWasCorrect);
+    render();
   }
 
   function nextBridge() {
@@ -1380,9 +1426,15 @@ export function renderDerivativeDrill(container, ctx) {
   }
 
   function onKeyDown(e) {
-    if (destroyed || session.index >= session.questions.length) return;
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-    if (e.key === 'Enter' && session.checked) {
+    if (destroyed || session.index >= session.questions.length || shouldIgnoreShortcut(e)) return;
+    const q = session.questions[session.index];
+    if (!session.checked) {
+      const digit = getDigitIndex(e);
+      if (digit >= 0 && digit < q.options.length) {
+        e.preventDefault();
+        selectOption(q.options[digit].id);
+      }
+    } else if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') {
       e.preventDefault();
       nextBridge();
     }

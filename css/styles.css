@@ -1847,8 +1847,9 @@ main.container {
 }
 
 .choice-tile {
+  position: relative;
   min-height: 54px;
-  padding: 10px 14px;
+  padding: 10px 32px;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--border-strong);
   background: #FFFEFA;
@@ -1930,18 +1931,62 @@ main.container {
 }
 
 .root-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
   min-height: 82px;
-  padding: 14px 16px;
+  padding: 14px 32px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border-strong);
   background: #FFFEFA;
   text-align: center;
   transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+}
+
+/* Inline Keyboard Shortcut Badges */
+.kbd-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+  border: 1px solid currentColor;
+  background: rgba(255, 255, 255, 0.3);
+  opacity: 0.85;
+  vertical-align: middle;
+}
+
+.kbd-badge--corner {
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  opacity: 0.62;
+  background: rgba(239, 231, 214, 0.65);
+  border-color: var(--border-strong);
+  color: var(--ink-muted);
+}
+
+.rating-btn-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .kbd-badge {
+    display: none;
+  }
 }
 
 .root-card:hover:not(:disabled) {
