@@ -528,7 +528,7 @@ async function renderDashboard() {
   let totalDue = 0;
   let totalWordsStudied = 0;
   for (const lesson of loadedLessons) {
-    totalDue += getDueEntries(lesson.entries, profile, 'en_la').length;
+    totalDue += getDueEntries(lesson.entries, profile, 'mixed').length;
     for (const entry of lesson.entries) {
       const en = getCardState(profile, entry.id, 'en_la');
       const la = getCardState(profile, entry.id, 'la_en');
@@ -540,9 +540,7 @@ async function renderDashboard() {
   const cityLessons = getCityLessons(selectedCity);
   const cityStatus = getCityStatus(profile, selectedCity);
   const citySealedLessons = cityLessons.filter((l) => isLessonSealed(profile, l.id)).length;
-  const firstLesson =
-    loadedLessons.find((l) => getDueEntries(l.entries, profile, 'en_la').length > 0) ||
-    loadedLessons[0];
+  const dueLesson = loadedLessons.find((l) => getDueEntries(l.entries, profile, 'mixed').length > 0);
 
   const cityLessonsHtml = cityLessons.length
     ? cityLessons
@@ -554,8 +552,21 @@ async function renderDashboard() {
           const pct = Math.round((doneCount / 3) * 100);
           const vocabOpen = state.vocabExpandedIds.has(meta.id);
           const dueInLesson = lessonData
-            ? getDueEntries(lessonData.entries, profile, 'en_la').length
-            : meta.entryCount;
+            ? getDueEntries(lessonData.entries, profile, 'mixed').length
+            : 0;
+          const studiedInLesson = lessonData
+            ? lessonData.entries.filter((entry) => {
+                const en = getCardState(profile, entry.id, 'en_la');
+                const la = getCardState(profile, entry.id, 'la_en');
+                return en.lastReviewed > 0 || la.lastReviewed > 0;
+              }).length
+            : 0;
+          const lessonSubText =
+            dueInLesson > 0
+              ? `${dueInLesson} due for review · ${studiedInLesson} / ${meta.entryCount} studied`
+              : studiedInLesson > 0
+                ? `All caught up · ${studiedInLesson} / ${meta.entryCount} studied`
+                : `New lesson · ${meta.entryCount} words to learn`;
 
           const vocabRows = lessonData
             ? lessonData.entries
@@ -581,7 +592,7 @@ async function renderDashboard() {
                 <div>
                   <div class="lesson-meta">Lesson ${meta.lessonNumber} · ${meta.entryCount} words</div>
                   <h3 class="lesson-title">${escapeHtml(meta.title)}</h3>
-                  <div class="lesson-sub">${dueInLesson} due for EN → LA recall</div>
+                  <div class="lesson-sub">${escapeHtml(lessonSubText)}</div>
                 </div>
                 <div class="lesson-progress-wrap">
                   <div class="lesson-progress-labels">
@@ -670,7 +681,7 @@ async function renderDashboard() {
         <p class="dashboard-lead">Master classical Latin nouns, stems, and English derivatives along the roads of the Roman Empire. Complete all three drills for a lesson to stamp its Imperial wax seal.</p>
       </div>
       ${
-        firstLesson && totalDue > 0
+        dueLesson && totalDue > 0
           ? `<button type="button" class="btn btn-primary" id="quick-review-btn">Review Due Cards (${totalDue})</button>`
           : ''
       }
@@ -757,7 +768,7 @@ async function renderDashboard() {
 
   // Wire Quick Review button
   document.getElementById('quick-review-btn')?.addEventListener('click', () => {
-    if (firstLesson) startDrill(firstLesson.id, 'flashcards');
+    if (dueLesson) startDrill(dueLesson.id, 'flashcards');
   });
 
   // Wire SVG map city clicks & keyboard activation

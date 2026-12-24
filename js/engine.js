@@ -155,7 +155,7 @@ export function scheduleCard(cardState, rating, now = Date.now()) {
       reps: 0,
       interval: 0,
       ease: Math.max(1.3, +(state.ease - 0.2).toFixed(2)),
-      due: now + TEN_MIN_MS,
+      due: now,
       lapses: state.lapses + 1,
       lastReviewed: now,
     };
@@ -194,13 +194,14 @@ export function previewIntervals(cardState, now = Date.now()) {
   };
 }
 
+export function isCardDue(cardState, now = Date.now()) {
+  return Boolean(cardState && cardState.lastReviewed > 0 && cardState.due <= now);
+}
+
 export function getDueEntries(entries, profile, direction = 'en_la', now = Date.now()) {
   const dirs = direction === 'mixed' ? ['en_la', 'la_en'] : [direction];
   return entries.filter((entry) =>
-    dirs.some((dir) => {
-      const state = getCardState(profile, entry.id, dir);
-      return state.due <= now;
-    })
+    dirs.some((dir) => isCardDue(getCardState(profile, entry.id, dir), now))
   );
 }
 
@@ -268,7 +269,7 @@ export function createFlashcardsSession(entries, profile, options = {}) {
     for (const dir of dirs) {
       const pair = { entry, dir };
       allPairs.push(pair);
-      if (getCardState(profile, entry.id, dir).due <= now) {
+      if (isCardDue(getCardState(profile, entry.id, dir), now)) {
         duePairs.push(pair);
       }
     }
@@ -396,7 +397,7 @@ export function renderFlashcardsDrill(container, ctx) {
           <button type="button" data-dir="mixed" class="${session.direction === 'mixed' ? 'is-active' : ''}">Mixed</button>
         </div>
         <div class="segmented" role="group" aria-label="Card selection">
-          <button type="button" data-filter="due" class="${session.deckFilter === 'due' ? 'is-active' : ''}">Due (${session.dueCount})</button>
+          <button type="button" data-filter="due" class="${session.deckFilter === 'due' ? 'is-active' : ''}" ${session.dueCount === 0 ? 'disabled' : ''}>Due (${session.dueCount})</button>
           <button type="button" data-filter="all" class="${session.deckFilter === 'all' ? 'is-active' : ''}">All (${session.totalPool})</button>
         </div>
       </div>
