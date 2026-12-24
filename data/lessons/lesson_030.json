@@ -1,0 +1,181 @@
+{
+  "id": "lesson_030",
+  "lessonNumber": 30,
+  "title": "Of Drink",
+  "city": "Capua",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l030_01",
+      "english": "Drink",
+      "nom": "Pōtus",
+      "gen": "Pōtūs",
+      "gender": "m",
+      "derivatives": [
+        "potable"
+      ],
+      "note": "4th-declension masculine noun (stem Pōt-)."
+    },
+    {
+      "id": "l030_02",
+      "english": "Draught",
+      "nom": "Haustus",
+      "gen": "Haustūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Haust-)."
+    },
+    {
+      "id": "l030_03",
+      "english": "Wine",
+      "nom": "Vīnum",
+      "gen": "Vīnī",
+      "gender": "n",
+      "derivatives": [
+        "vine"
+      ],
+      "note": "2nd-declension neuter noun (stem Vīn-)."
+    },
+    {
+      "id": "l030_04",
+      "english": "New Wine",
+      "nom": "Mustum",
+      "gen": "Mustī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Must-)."
+    },
+    {
+      "id": "l030_05",
+      "english": "White Wine",
+      "nom": "Vīnum Album",
+      "gen": "",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Neuter noun."
+    },
+    {
+      "id": "l030_06",
+      "english": "Claret",
+      "nom": "Vīnum Rubrum",
+      "gen": "",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Neuter noun."
+    },
+    {
+      "id": "l030_07",
+      "english": "Dead Wine",
+      "nom": "Vappa",
+      "gen": "Vappae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Vapp-)."
+    },
+    {
+      "id": "l030_08",
+      "english": "Mead",
+      "nom": "Mulsum",
+      "gen": "Mulsī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Muls-)."
+    },
+    {
+      "id": "l030_09",
+      "english": "Beer or Ale",
+      "nom": "Cĕrĕvīsia",
+      "gen": "Cĕrĕvīsiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Cĕrĕvīsi-)."
+    },
+    {
+      "id": "l030_10",
+      "english": "Dregs",
+      "nom": "Fæx",
+      "gen": "Fæcis",
+      "gender": "f",
+      "derivatives": [
+        "feces"
+      ],
+      "note": "3rd-declension feminine noun (stem Fæc-)."
+    },
+    {
+      "id": "l030_11",
+      "english": "Strong-water",
+      "nom": "Ăqua Ardens",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [
+        "ardent"
+      ],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l030_12",
+      "english": "Pot or Cup",
+      "nom": "Pōcŭlum",
+      "gen": "Pōcŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Pōcŭl-)."
+    },
+    {
+      "id": "l030_13",
+      "english": "Beaker or Bowl",
+      "nom": "Crātēr",
+      "gen": "Crātēris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Crātēr-)."
+    },
+    {
+      "id": "l030_14",
+      "english": "Jug or Cup",
+      "nom": "Scyphus",
+      "gen": "Scyphī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Scyph-)."
+    },
+    {
+      "id": "l030_15",
+      "english": "Bottle",
+      "nom": "Ŭter",
+      "gen": "Ŭtris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Ŭtr-)."
+    },
+    {
+      "id": "l030_16",
+      "english": "Chalice",
+      "nom": "Călix",
+      "gen": "Călĭcis",
+      "gender": "m",
+      "derivatives": [
+        "chalice"
+      ],
+      "note": "3rd-declension masculine noun (stem Călĭc-)."
+    },
+    {
+      "id": "l030_17",
+      "english": "Butler",
+      "nom": "Prōmus",
+      "gen": "Prōmī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Prōm-)."
+    },
+    {
+      "id": "l030_18",
+      "english": "Cup-bearer",
+      "nom": "Pincerna",
+      "gen": "Pincernae",
+      "gender": "m",
+      "derivatives": [],
+      "note": "1st-declension masculine noun (stem Pincern-)."
+    }
+  ]
+}

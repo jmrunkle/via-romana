@@ -1,0 +1,173 @@
+{
+  "id": "lesson_049",
+  "lessonNumber": 49,
+  "title": "Of the Faculties of the Soul (Part 5)",
+  "city": "Carthago",
+  "province": "Africa",
+  "entries": [
+    {
+      "id": "l049_01",
+      "english": "Faith or Belief",
+      "nom": "Fĭdes",
+      "gen": "Fĭdeī",
+      "gender": "f",
+      "derivatives": [
+        "faith",
+        "fidelity",
+        "fiduciary"
+      ],
+      "note": "5th-declension feminine noun (stem Fĭd-)."
+    },
+    {
+      "id": "l049_02",
+      "english": "Opinion",
+      "nom": "Ŏpīnio",
+      "gen": "Ŏpīniōnis",
+      "gender": "f",
+      "derivatives": [
+        "opinion"
+      ],
+      "note": "3rd-declension feminine noun (stem Ŏpīniōn-)."
+    },
+    {
+      "id": "l049_03",
+      "english": "Error or Mistake",
+      "nom": "Error",
+      "gen": "Errōris",
+      "gender": "m",
+      "derivatives": [
+        "erroneous"
+      ],
+      "note": "3rd-declension masculine noun (stem Errōr-)."
+    },
+    {
+      "id": "l049_04",
+      "english": "Suspicion",
+      "nom": "Suspīcio",
+      "gen": "Suspīciōnis",
+      "gender": "f",
+      "derivatives": [
+        "suspicion"
+      ],
+      "note": "3rd-declension feminine noun (stem Suspīciōn-)."
+    },
+    {
+      "id": "l049_05",
+      "english": "Doubting",
+      "nom": "Dŭbĭtātio",
+      "gen": "Dŭbĭtātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "doubt",
+        "dubious"
+      ],
+      "note": "3rd-declension feminine noun (stem Dŭbĭtātiōn-)."
+    },
+    {
+      "id": "l049_06",
+      "english": "Admiration",
+      "nom": "Admīrātio",
+      "gen": "Admīrātiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Admīrātiōn-)."
+    },
+    {
+      "id": "l049_07",
+      "english": "The Will",
+      "nom": "Vŏluntas",
+      "gen": "Vŏluntātis",
+      "gender": "f",
+      "derivatives": [
+        "voluntary",
+        "volunteer"
+      ],
+      "note": "3rd-declension feminine noun (stem Vŏluntāt-)."
+    },
+    {
+      "id": "l049_08",
+      "english": "Liberty",
+      "nom": "Lībertas",
+      "gen": "Lībertātis",
+      "gender": "f",
+      "derivatives": [
+        "liberty",
+        "liberal"
+      ],
+      "note": "3rd-declension feminine noun (stem Lībertāt-)."
+    },
+    {
+      "id": "l049_09",
+      "english": "The Affections or Passions",
+      "nom": "Affectus",
+      "gen": "Affectūs",
+      "gender": "m",
+      "derivatives": [
+        "affection",
+        "affect"
+      ],
+      "note": "4th-declension masculine noun (stem Affect-)."
+    },
+    {
+      "id": "l049_10",
+      "english": "Trust",
+      "nom": "Fĭdūcia",
+      "gen": "Fĭdūciae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Fĭdūci-)."
+    },
+    {
+      "id": "l049_11",
+      "english": "Love",
+      "nom": "Ămor",
+      "gen": "Ămōris",
+      "gender": "m",
+      "derivatives": [
+        "amorous",
+        "amiable"
+      ],
+      "note": "3rd-declension masculine noun (stem Ămōr-)."
+    },
+    {
+      "id": "l049_12",
+      "english": "Hatred",
+      "nom": "Ŏdium",
+      "gen": "Ŏdiī",
+      "gender": "n",
+      "derivatives": [
+        "odious"
+      ],
+      "note": "2nd-declension neuter noun (stem Ŏd-)."
+    },
+    {
+      "id": "l049_13",
+      "english": "Joy",
+      "nom": "Gaudium",
+      "gen": "Gaudiī",
+      "gender": "n",
+      "derivatives": [
+        "joy"
+      ],
+      "note": "2nd-declension neuter noun (stem Gaud-)."
+    },
+    {
+      "id": "l049_14",
+      "english": "Mirth",
+      "nom": "Lætĭtia",
+      "gen": "Lætĭtiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Lætĭti-)."
+    },
+    {
+      "id": "l049_15",
+      "english": "Sadness",
+      "nom": "Tristĭtia",
+      "gen": "Tristĭtiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Tristĭti-)."
+    }
+  ]
+}

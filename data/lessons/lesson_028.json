@@ -1,0 +1,155 @@
+{
+  "id": "lesson_028",
+  "lessonNumber": 28,
+  "title": "Of Meat (Part 3)",
+  "city": "Capua",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l028_01",
+      "english": "Bread or Loaf",
+      "nom": "Pānis",
+      "gen": "Pānis",
+      "gender": "m",
+      "derivatives": [
+        "ferment",
+        "biscuit"
+      ],
+      "note": "3rd-declension masculine noun (stem Pān-)."
+    },
+    {
+      "id": "l028_02",
+      "english": "Morsel",
+      "nom": "Buccea",
+      "gen": "Bucceae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Bucce-)."
+    },
+    {
+      "id": "l028_03",
+      "english": "Fine Flour",
+      "nom": "Pollen",
+      "gen": "Pollĭnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Pollĭn-)."
+    },
+    {
+      "id": "l028_04",
+      "english": "Unleavened Bread",
+      "nom": "Pānis Ăzymus",
+      "gen": "",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Masculine noun."
+    },
+    {
+      "id": "l028_05",
+      "english": "Leavened Bread",
+      "nom": "Pānis Fermentātus",
+      "gen": "",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Masculine noun."
+    },
+    {
+      "id": "l028_06",
+      "english": "Bisket",
+      "nom": "Pānis Biscoctus",
+      "gen": "",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Masculine noun."
+    },
+    {
+      "id": "l028_07",
+      "english": "Crumb",
+      "nom": "Mīca",
+      "gen": "Mīcae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Mīc-)."
+    },
+    {
+      "id": "l028_08",
+      "english": "Wafer",
+      "nom": "Crustŭlum",
+      "gen": "Crustŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Crustŭl-)."
+    },
+    {
+      "id": "l028_09",
+      "english": "Cake",
+      "nom": "Plăcenta",
+      "gen": "Plăcentae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Plăcent-)."
+    },
+    {
+      "id": "l028_10",
+      "english": "Bread-basket",
+      "nom": "Cănistrum",
+      "gen": "Cănistrī",
+      "gender": "n",
+      "derivatives": [
+        "canister"
+      ],
+      "note": "2nd-declension neuter noun (stem Cănistr-)."
+    },
+    {
+      "id": "l028_11",
+      "english": "Pottage or Broth",
+      "nom": "Juscŭlum",
+      "gen": "Juscŭlī",
+      "gender": "n",
+      "derivatives": [
+        "juice"
+      ],
+      "note": "2nd-declension neuter noun (stem Juscŭl-)."
+    },
+    {
+      "id": "l028_12",
+      "english": "Cream",
+      "nom": "Flos Lactis",
+      "gen": "Flōris Lactis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Flōris Lact-)."
+    },
+    {
+      "id": "l028_13",
+      "english": "Butter",
+      "nom": "Būtȳrum",
+      "gen": "Būtȳrī",
+      "gender": "n",
+      "derivatives": [
+        "butter"
+      ],
+      "note": "2nd-declension neuter noun (stem Būtȳr-)."
+    },
+    {
+      "id": "l028_14",
+      "english": "Cheese",
+      "nom": "Cāseus",
+      "gen": "Cāseī",
+      "gender": "m",
+      "derivatives": [
+        "cheese"
+      ],
+      "note": "5th-declension masculine noun (stem Cās-)."
+    },
+    {
+      "id": "l028_15",
+      "english": "Whey",
+      "nom": "Sĕrum",
+      "gen": "Sĕrī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Sĕr-)."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "lesson_074",
+  "lessonNumber": 74,
+  "title": "Of the Church and Ecclesiastical Matters (Part 5)",
+  "city": "Massilia",
+  "province": "Gallia",
+  "entries": [
+    {
+      "id": "l074_01",
+      "english": "Sacrament",
+      "nom": "Sacrāmentum",
+      "gen": "Sacrāmentī",
+      "gender": "n",
+      "derivatives": [
+        "sacrament"
+      ],
+      "note": "2nd-declension neuter noun (stem Sacrāment-)."
+    },
+    {
+      "id": "l074_02",
+      "english": "Baptism",
+      "nom": "Baptismus",
+      "gen": "Baptismī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Baptism-)."
+    },
+    {
+      "id": "l074_03",
+      "english": "Font or Baptistery",
+      "nom": "Baptistērium",
+      "gen": "Baptistēriī",
+      "gender": "n",
+      "derivatives": [
+        "baptistery"
+      ],
+      "note": "2nd-declension neuter noun (stem Baptistēr-)."
+    },
+    {
+      "id": "l074_04",
+      "english": "Godfather",
+      "nom": "Susceptor",
+      "gen": "Susceptōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Susceptōr-)."
+    },
+    {
+      "id": "l074_05",
+      "english": "Godmother",
+      "nom": "Susceptrix",
+      "gen": "Susceptrīcis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Susceptrīc-)."
+    },
+    {
+      "id": "l074_06",
+      "english": "Gossip (male)",
+      "nom": "Compăter",
+      "gen": "Compătris",
+      "gender": "m",
+      "derivatives": [
+        "gossip"
+      ],
+      "note": "3rd-declension masculine noun (stem Compătr-)."
+    },
+    {
+      "id": "l074_07",
+      "english": "Gossip (female)",
+      "nom": "Commăter",
+      "gen": "Commătris",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Commătr-)."
+    },
+    {
+      "id": "l074_08",
+      "english": "Circumcision",
+      "nom": "Circumcīsio",
+      "gen": "Circumcīsiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Circumcīsiōn-)."
+    },
+    {
+      "id": "l074_09",
+      "english": "Sacrifice",
+      "nom": "Sacrĭfĭcium",
+      "gen": "Sacrĭfĭciī",
+      "gender": "n",
+      "derivatives": [
+        "sacrifice"
+      ],
+      "note": "2nd-declension neuter noun (stem Sacrĭfĭc-)."
+    },
+    {
+      "id": "l074_10",
+      "english": "The Passover",
+      "nom": "Pascha",
+      "gen": "Paschătis",
+      "gender": "n",
+      "derivatives": [
+        "paschal"
+      ],
+      "note": "3rd-declension neuter noun (stem Paschăt-)."
+    },
+    {
+      "id": "l074_11",
+      "english": "The Eucharist",
+      "nom": "Eucharistia",
+      "gen": "Eucharistiae",
+      "gender": "f",
+      "derivatives": [
+        "Eucharist"
+      ],
+      "note": "1st-declension feminine noun (stem Eucharisti-)."
+    },
+    {
+      "id": "l074_12",
+      "english": "Consecration",
+      "nom": "Consĕcrātio",
+      "gen": "Consĕcrātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "consecration"
+      ],
+      "note": "3rd-declension feminine noun (stem Consĕcrātiōn-)."
+    },
+    {
+      "id": "l074_13",
+      "english": "Communion",
+      "nom": "Commūnio",
+      "gen": "Commūniōnis",
+      "gender": "f",
+      "derivatives": [
+        "communion",
+        "community",
+        "excommunication"
+      ],
+      "note": "3rd-declension feminine noun (stem Commūniōn-)."
+    },
+    {
+      "id": "l074_14",
+      "english": "Excommunication",
+      "nom": "Excommūnĭcātio",
+      "gen": "Excommūnĭcātiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Excommūnĭcātiōn-)."
+    },
+    {
+      "id": "l074_15",
+      "english": "Absolution",
+      "nom": "Absŏlūtio",
+      "gen": "Absŏlūtiōnis",
+      "gender": "f",
+      "derivatives": [
+        "absolution",
+        "absolve"
+      ],
+      "note": "3rd-declension feminine noun (stem Absŏlūtiōn-)."
+    }
+  ]
+}

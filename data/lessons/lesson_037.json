@@ -1,0 +1,171 @@
+{
+  "id": "lesson_037",
+  "lessonNumber": 37,
+  "title": "Of Buildings (Part 4)",
+  "city": "Pompeii",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l037_01",
+      "english": "Brick",
+      "nom": "Lăter",
+      "gen": "Lătĕris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Lătĕr-)."
+    },
+    {
+      "id": "l037_02",
+      "english": "Tile",
+      "nom": "Tēgŭla",
+      "gen": "Tēgŭlae",
+      "gender": "f",
+      "derivatives": [
+        "tile"
+      ],
+      "note": "1st-declension feminine noun (stem Tēgŭl-)."
+    },
+    {
+      "id": "l037_03",
+      "english": "Lime",
+      "nom": "Calx",
+      "gen": "Calcis",
+      "gender": "f",
+      "derivatives": [
+        "chalk",
+        "calcium"
+      ],
+      "note": "3rd-declension feminine noun (stem Calc-)."
+    },
+    {
+      "id": "l037_04",
+      "english": "Plaster or Parget",
+      "nom": "Tectōrium",
+      "gen": "Tectōriī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Tectōr-)."
+    },
+    {
+      "id": "l037_05",
+      "english": "Rubbish",
+      "nom": "Rūdus",
+      "gen": "Rūdĕris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Rūdĕr-)."
+    },
+    {
+      "id": "l037_06",
+      "english": "Foundation",
+      "nom": "Fundāmentum",
+      "gen": "Fundāmentī",
+      "gender": "n",
+      "derivatives": [
+        "foundation",
+        "fundamental"
+      ],
+      "note": "2nd-declension neuter noun (stem Fundāment-)."
+    },
+    {
+      "id": "l037_07",
+      "english": "Wall",
+      "nom": "Păries",
+      "gen": "Părĭĕtis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Părĭĕt-)."
+    },
+    {
+      "id": "l037_08",
+      "english": "Pillar",
+      "nom": "Cŏlumna",
+      "gen": "Cŏlumnae",
+      "gender": "f",
+      "derivatives": [
+        "column"
+      ],
+      "note": "1st-declension feminine noun (stem Cŏlumn-)."
+    },
+    {
+      "id": "l037_09",
+      "english": "Corner",
+      "nom": "Angŭlus",
+      "gen": "Angŭlī",
+      "gender": "m",
+      "derivatives": [
+        "angle"
+      ],
+      "note": "2nd-declension masculine noun (stem Angŭl-)."
+    },
+    {
+      "id": "l037_10",
+      "english": "Porch",
+      "nom": "Vestĭbŭlum",
+      "gen": "Vestĭbŭlī",
+      "gender": "n",
+      "derivatives": [
+        "vestibule"
+      ],
+      "note": "2nd-declension neuter noun (stem Vestĭbŭl-)."
+    },
+    {
+      "id": "l037_11",
+      "english": "Gate",
+      "nom": "Jānua",
+      "gen": "Jānuae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Jānu-)."
+    },
+    {
+      "id": "l037_12",
+      "english": "Door",
+      "nom": "Ostium",
+      "gen": "Ostiī",
+      "gender": "n",
+      "derivatives": [
+        "usher"
+      ],
+      "note": "2nd-declension neuter noun (stem Ost-)."
+    },
+    {
+      "id": "l037_13",
+      "english": "Latch",
+      "nom": "Claustrum",
+      "gen": "Claustrī",
+      "gender": "n",
+      "derivatives": [
+        "cloister"
+      ],
+      "note": "2nd-declension neuter noun (stem Claustr-)."
+    },
+    {
+      "id": "l037_14",
+      "english": "Bar",
+      "nom": "Rĕpāgŭlum",
+      "gen": "Rĕpāgŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Rĕpāgŭl-)."
+    },
+    {
+      "id": "l037_15",
+      "english": "Chink",
+      "nom": "Rīma",
+      "gen": "Rīmae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Rīm-)."
+    },
+    {
+      "id": "l037_16",
+      "english": "Back-door",
+      "nom": "Postīcum",
+      "gen": "Postīcī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Postīc-)."
+    }
+  ]
+}

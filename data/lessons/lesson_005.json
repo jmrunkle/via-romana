@@ -1,0 +1,131 @@
+{
+  "id": "lesson_005",
+  "lessonNumber": 5,
+  "title": "Of the Elements and Meteors (Part 4)",
+  "city": "Roma",
+  "province": "Italia",
+  "entries": [
+    {
+      "id": "l005_01",
+      "english": "Water",
+      "nom": "Aqua",
+      "gen": "Aquae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Aqu-)."
+    },
+    {
+      "id": "l005_02",
+      "english": "Bubble",
+      "nom": "Bulla",
+      "gen": "Bullae",
+      "gender": "f",
+      "derivatives": [
+        "bulletin"
+      ],
+      "note": "1st-declension feminine noun (stem Bull-)."
+    },
+    {
+      "id": "l005_03",
+      "english": "Well",
+      "nom": "Pŭteus",
+      "gen": "Pŭteī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "5th-declension masculine noun (stem Pŭt-)."
+    },
+    {
+      "id": "l005_04",
+      "english": "Fountain or Spring",
+      "nom": "Fons",
+      "gen": "Fontis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Font-)."
+    },
+    {
+      "id": "l005_05",
+      "english": "Stream",
+      "nom": "Fluentum",
+      "gen": "Fluentī",
+      "gender": "n",
+      "derivatives": [
+        "fluent"
+      ],
+      "note": "2nd-declension neuter noun (stem Fluent-)."
+    },
+    {
+      "id": "l005_06",
+      "english": "River",
+      "nom": "Flŭvius",
+      "gen": "Flŭviī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Flŭv-)."
+    },
+    {
+      "id": "l005_07",
+      "english": "Rivulet",
+      "nom": "Rīvus",
+      "gen": "Rīvī",
+      "gender": "m",
+      "derivatives": [
+        "derive"
+      ],
+      "note": "2nd-declension masculine noun (stem Rīv-)."
+    },
+    {
+      "id": "l005_08",
+      "english": "Brook",
+      "nom": "Torrens",
+      "gen": "Torrentis",
+      "gender": "m",
+      "derivatives": [
+        "torrent"
+      ],
+      "note": "3rd-declension masculine noun (stem Torrent-)."
+    },
+    {
+      "id": "l005_09",
+      "english": "Bank of a River",
+      "nom": "Rīpa",
+      "gen": "Rīpae",
+      "gender": "f",
+      "derivatives": [
+        "riparian"
+      ],
+      "note": "1st-declension feminine noun (stem Rīp-)."
+    },
+    {
+      "id": "l005_10",
+      "english": "Channel",
+      "nom": "Alveus",
+      "gen": "Alveī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "5th-declension masculine noun (stem Alv-)."
+    },
+    {
+      "id": "l005_11",
+      "english": "Pool or Pond",
+      "nom": "Stagnum",
+      "gen": "Stagnī",
+      "gender": "n",
+      "derivatives": [
+        "stagnant"
+      ],
+      "note": "2nd-declension neuter noun (stem Stagn-)."
+    },
+    {
+      "id": "l005_12",
+      "english": "Lake",
+      "nom": "Lăcus",
+      "gen": "Lăcūs",
+      "gender": "m",
+      "derivatives": [
+        "lake"
+      ],
+      "note": "4th-declension masculine noun (stem Lăc-)."
+    }
+  ]
+}

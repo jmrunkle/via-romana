@@ -1,0 +1,186 @@
+{
+  "id": "lesson_054",
+  "lessonNumber": 54,
+  "title": "Of Moral Virtues and Vices (Part 4)",
+  "city": "Alexandria",
+  "province": "Aegyptus",
+  "entries": [
+    {
+      "id": "l054_01",
+      "english": "Diligence",
+      "nom": "Dīlĭgentia",
+      "gen": "Dīlĭgentiae",
+      "gender": "f",
+      "derivatives": [
+        "diligence",
+        "diligent"
+      ],
+      "note": "1st-declension feminine noun (stem Dīlĭgenti-)."
+    },
+    {
+      "id": "l054_02",
+      "english": "Negligence",
+      "nom": "Neglĭgentia",
+      "gen": "Neglĭgentiae",
+      "gender": "f",
+      "derivatives": [
+        "negligence",
+        "neglect"
+      ],
+      "note": "1st-declension feminine noun (stem Neglĭgenti-)."
+    },
+    {
+      "id": "l054_03",
+      "english": "Idle",
+      "nom": "Ōtiōsus",
+      "gen": "Ōtiōsa, Ōtiōsum",
+      "gender": "adj",
+      "derivatives": [
+        "otiose"
+      ],
+      "note": "Latin adjective (Ōtiōsus, Ōtiōsa, Ōtiōsum)."
+    },
+    {
+      "id": "l054_04",
+      "english": "Idleness",
+      "nom": "Ignāvia",
+      "gen": "Ignāviae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Ignāvi-)."
+    },
+    {
+      "id": "l054_05",
+      "english": "Sloth",
+      "nom": "Pĭgrĭtia",
+      "gen": "Pĭgrĭtiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Pĭgrĭti-)."
+    },
+    {
+      "id": "l054_06",
+      "english": "Honour",
+      "nom": "Hŏnor",
+      "gen": "Hŏnōris",
+      "gender": "m",
+      "derivatives": [
+        "honorable"
+      ],
+      "note": "3rd-declension masculine noun (stem Hŏnōr-)."
+    },
+    {
+      "id": "l054_07",
+      "english": "Praise",
+      "nom": "Laus",
+      "gen": "Laudis",
+      "gender": "f",
+      "derivatives": [
+        "laud",
+        "laudable"
+      ],
+      "note": "3rd-declension feminine noun (stem Laud-)."
+    },
+    {
+      "id": "l054_08",
+      "english": "Dispraise",
+      "nom": "Vĭtŭpĕrium",
+      "gen": "Vĭtŭpĕriī",
+      "gender": "n",
+      "derivatives": [
+        "vituperation"
+      ],
+      "note": "2nd-declension neuter noun (stem Vĭtŭpĕr-)."
+    },
+    {
+      "id": "l054_09",
+      "english": "Fame",
+      "nom": "Fāma",
+      "gen": "Fāmae",
+      "gender": "f",
+      "derivatives": [
+        "fame",
+        "famous"
+      ],
+      "note": "1st-declension feminine noun (stem Fām-)."
+    },
+    {
+      "id": "l054_10",
+      "english": "Credit",
+      "nom": "Existĭmātio",
+      "gen": "Existĭmātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "esteem",
+        "estimate"
+      ],
+      "note": "3rd-declension feminine noun (stem Existĭmātiōn-)."
+    },
+    {
+      "id": "l054_11",
+      "english": "Disgrace",
+      "nom": "Dēdĕcus",
+      "gen": "Dēdĕcŏris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Dēdĕcŏr-)."
+    },
+    {
+      "id": "l054_12",
+      "english": "Reproach",
+      "nom": "Ignōmĭnia",
+      "gen": "Ignōmĭniae",
+      "gender": "f",
+      "derivatives": [
+        "ignominy",
+        "ignominious"
+      ],
+      "note": "1st-declension feminine noun (stem Ignōmĭni-)."
+    },
+    {
+      "id": "l054_13",
+      "english": "Magnanimity",
+      "nom": "Magnănĭmĭtas",
+      "gen": "Magnănĭmĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "magnanimity"
+      ],
+      "note": "3rd-declension feminine noun (stem Magnănĭmĭtāt-)."
+    },
+    {
+      "id": "l054_14",
+      "english": "Ambition",
+      "nom": "Ambĭtio",
+      "gen": "Ambĭtiōnis",
+      "gender": "f",
+      "derivatives": [
+        "ambition"
+      ],
+      "note": "3rd-declension feminine noun (stem Ambĭtiōn-)."
+    },
+    {
+      "id": "l054_15",
+      "english": "Haughtiness",
+      "nom": "Arrŏgantia",
+      "gen": "Arrŏgantiae",
+      "gender": "f",
+      "derivatives": [
+        "arrogance"
+      ],
+      "note": "1st-declension feminine noun (stem Arrŏganti-)."
+    },
+    {
+      "id": "l054_16",
+      "english": "Modesty",
+      "nom": "Mŏdestia",
+      "gen": "Mŏdestiae",
+      "gender": "f",
+      "derivatives": [
+        "modest",
+        "modesty"
+      ],
+      "note": "1st-declension feminine noun (stem Mŏdesti-)."
+    }
+  ]
+}

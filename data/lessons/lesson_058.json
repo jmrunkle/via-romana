@@ -1,0 +1,169 @@
+{
+  "id": "lesson_058",
+  "lessonNumber": 58,
+  "title": "Of Kindred and Affinity (Part 1)",
+  "city": "Alexandria",
+  "province": "Aegyptus",
+  "entries": [
+    {
+      "id": "l058_01",
+      "english": "Genealogy",
+      "nom": "Gĕnĕălŏgia",
+      "gen": "Gĕnĕălŏgiae",
+      "gender": "f",
+      "derivatives": [
+        "genealogy"
+      ],
+      "note": "1st-declension feminine noun (stem Gĕnĕălŏgi-)."
+    },
+    {
+      "id": "l058_02",
+      "english": "Ancestors",
+      "nom": "Mājōres",
+      "gen": "Mājōrum",
+      "gender": "m",
+      "derivatives": [
+        "atavism"
+      ],
+      "note": "Plural-only 3rd-declension masculine noun."
+    },
+    {
+      "id": "l058_03",
+      "english": "Posterity",
+      "nom": "Mĭnōres",
+      "gen": "Mĭnōrum",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension masculine noun."
+    },
+    {
+      "id": "l058_04",
+      "english": "Kindred by the Father",
+      "nom": "Agnātio",
+      "gen": "Agnātiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Agnātiōn-)."
+    },
+    {
+      "id": "l058_05",
+      "english": "Kindred by the Mother",
+      "nom": "Cognātio",
+      "gen": "Cognātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "cognate"
+      ],
+      "note": "3rd-declension feminine noun (stem Cognātiōn-)."
+    },
+    {
+      "id": "l058_06",
+      "english": "Mother",
+      "nom": "Māter",
+      "gen": "Mātris",
+      "gender": "f",
+      "derivatives": [
+        "maternal",
+        "matron"
+      ],
+      "note": "3rd-declension feminine noun (stem Mātr-)."
+    },
+    {
+      "id": "l058_07",
+      "english": "Grandfather",
+      "nom": "Ăvus",
+      "gen": "Ăvī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Ăv-)."
+    },
+    {
+      "id": "l058_08",
+      "english": "Grandmother",
+      "nom": "Ăvia",
+      "gen": "Ăviae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Ăvi-)."
+    },
+    {
+      "id": "l058_09",
+      "english": "Children",
+      "nom": "Lībĕri",
+      "gen": "Lībĕrōrum",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension masculine noun."
+    },
+    {
+      "id": "l058_10",
+      "english": "Daughter",
+      "nom": "Fīlia",
+      "gen": "Fīliae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Fīli-)."
+    },
+    {
+      "id": "l058_11",
+      "english": "Grandson",
+      "nom": "Nĕpos",
+      "gen": "Nĕpōtis",
+      "gender": "m",
+      "derivatives": [
+        "nepotism"
+      ],
+      "note": "3rd-declension masculine noun (stem Nĕpōt-)."
+    },
+    {
+      "id": "l058_12",
+      "english": "Granddaughter",
+      "nom": "Neptis",
+      "gen": "Neptis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Nept-)."
+    },
+    {
+      "id": "l058_13",
+      "english": "Great-grandchild",
+      "nom": "Prōnĕpos",
+      "gen": "Prōnĕpōtis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Prōnĕpōt-)."
+    },
+    {
+      "id": "l058_14",
+      "english": "Brother",
+      "nom": "Frāter",
+      "gen": "Frātris",
+      "gender": "m",
+      "derivatives": [
+        "fraternal",
+        "fraternity"
+      ],
+      "note": "3rd-declension masculine noun (stem Frātr-)."
+    },
+    {
+      "id": "l058_15",
+      "english": "Sister",
+      "nom": "Sŏror",
+      "gen": "Sŏrōris",
+      "gender": "f",
+      "derivatives": [
+        "sorority"
+      ],
+      "note": "3rd-declension feminine noun (stem Sŏrōr-)."
+    },
+    {
+      "id": "l058_16",
+      "english": "Twins",
+      "nom": "Gĕmelli",
+      "gen": "Gĕmellōrum",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension masculine noun."
+    }
+  ]
+}

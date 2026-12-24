@@ -1,0 +1,181 @@
+{
+  "id": "lesson_076",
+  "lessonNumber": 76,
+  "title": "Of Husbandry and Country Affairs (Part 1)",
+  "city": "Massilia",
+  "province": "Gallia",
+  "entries": [
+    {
+      "id": "l076_01",
+      "english": "The Country",
+      "nom": "Rūs",
+      "gen": "Rūris",
+      "gender": "n",
+      "derivatives": [
+        "rural"
+      ],
+      "note": "3rd-declension neuter noun (stem Rūr-)."
+    },
+    {
+      "id": "l076_02",
+      "english": "Countryman",
+      "nom": "Rustĭcus",
+      "gen": "Rustĭcī",
+      "gender": "m",
+      "derivatives": [
+        "rustic"
+      ],
+      "note": "2nd-declension masculine noun (stem Rustĭc-)."
+    },
+    {
+      "id": "l076_03",
+      "english": "Husbandman",
+      "nom": "Ăgrĭcŏla",
+      "gen": "Ăgrĭcŏlae",
+      "gender": "c",
+      "derivatives": [
+        "agriculture"
+      ],
+      "note": "1st-declension common-gender noun (stem Ăgrĭcŏl-)."
+    },
+    {
+      "id": "l076_04",
+      "english": "Farm",
+      "nom": "Fundus",
+      "gen": "Fundī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Fund-)."
+    },
+    {
+      "id": "l076_05",
+      "english": "Farm",
+      "nom": "Prædium",
+      "gen": "Prædiī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Præd-)."
+    },
+    {
+      "id": "l076_06",
+      "english": "Field",
+      "nom": "Ăger",
+      "gen": "Ăgrī",
+      "gender": "m",
+      "derivatives": [
+        "agrarian"
+      ],
+      "note": "2nd-declension masculine noun (stem Ăgr-)."
+    },
+    {
+      "id": "l076_07",
+      "english": "Steward or Bailiff",
+      "nom": "Villĭcus",
+      "gen": "Villĭcī",
+      "gender": "m",
+      "derivatives": [
+        "village",
+        "villa"
+      ],
+      "note": "2nd-declension masculine noun (stem Villĭc-)."
+    },
+    {
+      "id": "l076_08",
+      "english": "Labourer",
+      "nom": "Ŏpĕrārius",
+      "gen": "Ŏpĕrāriī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Ŏpĕrār-)."
+    },
+    {
+      "id": "l076_09",
+      "english": "Arable Land",
+      "nom": "Arvum",
+      "gen": "Arvī",
+      "gender": "n",
+      "derivatives": [
+        "arable"
+      ],
+      "note": "2nd-declension neuter noun (stem Arv-)."
+    },
+    {
+      "id": "l076_10",
+      "english": "Clod",
+      "nom": "Glēba",
+      "gen": "Glēbae",
+      "gender": "f",
+      "derivatives": [
+        "glebe"
+      ],
+      "note": "1st-declension feminine noun (stem Glēb-)."
+    },
+    {
+      "id": "l076_11",
+      "english": "Dung",
+      "nom": "Fĭmus",
+      "gen": "Fĭmī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Fĭm-)."
+    },
+    {
+      "id": "l076_12",
+      "english": "Plowman",
+      "nom": "Ărātor",
+      "gen": "Ărātōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Ărātōr-)."
+    },
+    {
+      "id": "l076_13",
+      "english": "Plow",
+      "nom": "Ărātrum",
+      "gen": "Ărātrī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Ărātr-)."
+    },
+    {
+      "id": "l076_14",
+      "english": "Yoke",
+      "nom": "Jŭgum",
+      "gen": "Jŭgī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Jŭg-)."
+    },
+    {
+      "id": "l076_15",
+      "english": "Goad",
+      "nom": "Stĭmŭlus",
+      "gen": "Stĭmŭlī",
+      "gender": "m",
+      "derivatives": [
+        "stimulate"
+      ],
+      "note": "2nd-declension masculine noun (stem Stĭmŭl-)."
+    },
+    {
+      "id": "l076_16",
+      "english": "Furrow",
+      "nom": "Sulcus",
+      "gen": "Sulcī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Sulc-)."
+    },
+    {
+      "id": "l076_17",
+      "english": "Sower",
+      "nom": "Sēmĭnātor",
+      "gen": "Sēmĭnātōris",
+      "gender": "m",
+      "derivatives": [
+        "seminary"
+      ],
+      "note": "3rd-declension masculine noun (stem Sēmĭnātōr-)."
+    }
+  ]
+}

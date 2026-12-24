@@ -1,0 +1,148 @@
+{
+  "id": "lesson_090",
+  "lessonNumber": 90,
+  "title": "Of Time and its Measures (Part 3)",
+  "city": "Londinium",
+  "province": "Britannia",
+  "entries": [
+    {
+      "id": "l090_01",
+      "english": "Sunday",
+      "nom": "Dies Dŏmĭnĭcus (vel Sōlis)",
+      "gen": "",
+      "gender": "",
+      "derivatives": [],
+      "note": "Latin phrase."
+    },
+    {
+      "id": "l090_02",
+      "english": "Monday",
+      "nom": "Dies Lūnae",
+      "gen": "",
+      "gender": "",
+      "derivatives": [],
+      "note": "Latin phrase."
+    },
+    {
+      "id": "l090_03",
+      "english": "Tuesday",
+      "nom": "Dies Martis",
+      "gen": "",
+      "gender": "",
+      "derivatives": [],
+      "note": "Latin phrase."
+    },
+    {
+      "id": "l090_04",
+      "english": "Wednesday",
+      "nom": "Dies Mercŭriī",
+      "gen": "",
+      "gender": "",
+      "derivatives": [],
+      "note": "Latin phrase."
+    },
+    {
+      "id": "l090_05",
+      "english": "Thursday",
+      "nom": "Dies Jŏvis",
+      "gen": "",
+      "gender": "",
+      "derivatives": [],
+      "note": "Latin phrase."
+    },
+    {
+      "id": "l090_06",
+      "english": "Friday",
+      "nom": "Dies Vĕnĕris",
+      "gen": "",
+      "gender": "",
+      "derivatives": [],
+      "note": "Latin phrase."
+    },
+    {
+      "id": "l090_07",
+      "english": "Saturday",
+      "nom": "Dies Sāturnī (aut Sabbătum)",
+      "gen": "",
+      "gender": "",
+      "derivatives": [],
+      "note": "Latin phrase."
+    },
+    {
+      "id": "l090_08",
+      "english": "Break of Day",
+      "nom": "Dīlūcŭlum",
+      "gen": "Dīlūcŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Dīlūcŭl-)."
+    },
+    {
+      "id": "l090_09",
+      "english": "The Morning",
+      "nom": "Aurōra",
+      "gen": "Aurōrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Aurōr-)."
+    },
+    {
+      "id": "l090_10",
+      "english": "The Evening",
+      "nom": "Vesper",
+      "gen": "Vespĕris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Vespĕr-)."
+    },
+    {
+      "id": "l090_11",
+      "english": "The Twilight",
+      "nom": "Crĕpuscŭlum",
+      "gen": "Crĕpuscŭlī",
+      "gender": "n",
+      "derivatives": [
+        "crepuscular"
+      ],
+      "note": "2nd-declension neuter noun (stem Crĕpuscŭl-)."
+    },
+    {
+      "id": "l090_12",
+      "english": "The Sun-rising",
+      "nom": "Exortus Sōlis",
+      "gen": "",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Masculine noun."
+    },
+    {
+      "id": "l090_13",
+      "english": "The Sun-setting",
+      "nom": "Occāsus",
+      "gen": "Occāsūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Occās-)."
+    },
+    {
+      "id": "l090_14",
+      "english": "A Night",
+      "nom": "Nox",
+      "gen": "Noctis",
+      "gender": "f",
+      "derivatives": [
+        "nocturnal"
+      ],
+      "note": "3rd-declension feminine noun (stem Noct-)."
+    },
+    {
+      "id": "l090_15",
+      "english": "Midnight",
+      "nom": "Nox Intempesta",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    }
+  ]
+}

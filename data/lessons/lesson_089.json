@@ -1,0 +1,117 @@
+{
+  "id": "lesson_089",
+  "lessonNumber": 89,
+  "title": "Of Time and its Measures (Part 2)",
+  "city": "Londinium",
+  "province": "Britannia",
+  "entries": [
+    {
+      "id": "l089_01",
+      "english": "January",
+      "nom": "Jānuārius",
+      "gen": "Jānuāriī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Jānuār-)."
+    },
+    {
+      "id": "l089_02",
+      "english": "February",
+      "nom": "Fĕbruārius",
+      "gen": "Fĕbruāriī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Fĕbruār-)."
+    },
+    {
+      "id": "l089_03",
+      "english": "March",
+      "nom": "Martius",
+      "gen": "Martiī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Mart-)."
+    },
+    {
+      "id": "l089_04",
+      "english": "April",
+      "nom": "Aprīlis",
+      "gen": "Aprīlis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Aprīl-)."
+    },
+    {
+      "id": "l089_05",
+      "english": "May",
+      "nom": "Māius",
+      "gen": "Māiī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Mā-)."
+    },
+    {
+      "id": "l089_06",
+      "english": "June",
+      "nom": "Jūnius",
+      "gen": "Jūniī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Jūn-)."
+    },
+    {
+      "id": "l089_07",
+      "english": "July",
+      "nom": "Jūlius",
+      "gen": "Jūliī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Jūl-)."
+    },
+    {
+      "id": "l089_08",
+      "english": "August",
+      "nom": "Augustus",
+      "gen": "Augustī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem August-)."
+    },
+    {
+      "id": "l089_09",
+      "english": "September",
+      "nom": "September",
+      "gen": "Septembris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Septembr-)."
+    },
+    {
+      "id": "l089_10",
+      "english": "October",
+      "nom": "Octōber",
+      "gen": "Octōbris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Octōbr-)."
+    },
+    {
+      "id": "l089_11",
+      "english": "November",
+      "nom": "Nŏvember",
+      "gen": "Nŏvembris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Nŏvembr-)."
+    },
+    {
+      "id": "l089_12",
+      "english": "December",
+      "nom": "Dĕcember",
+      "gen": "Dĕcembris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Dĕcembr-)."
+    }
+  ]
+}

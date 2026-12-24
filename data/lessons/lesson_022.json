@@ -1,0 +1,168 @@
+{
+  "id": "lesson_022",
+  "lessonNumber": 22,
+  "title": "Of Diseases (Part 1)",
+  "city": "Capua",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l022_01",
+      "english": "Disease",
+      "nom": "Morbus",
+      "gen": "Morbī",
+      "gender": "m",
+      "derivatives": [
+        "morbid"
+      ],
+      "note": "2nd-declension masculine noun (stem Morb-)."
+    },
+    {
+      "id": "l022_02",
+      "english": "Sick",
+      "nom": "Ægrōtus",
+      "gen": "Ægrōtī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Ægrōt-)."
+    },
+    {
+      "id": "l022_03",
+      "english": "Weak",
+      "nom": "Infirmus",
+      "gen": "Infirmī",
+      "gender": "m",
+      "derivatives": [
+        "infirm",
+        "infirmity"
+      ],
+      "note": "2nd-declension masculine noun (stem Infirm-)."
+    },
+    {
+      "id": "l022_04",
+      "english": "Pain",
+      "nom": "Dŏlor",
+      "gen": "Dŏlōris",
+      "gender": "m",
+      "derivatives": [
+        "dolorous"
+      ],
+      "note": "3rd-declension masculine noun (stem Dŏlōr-)."
+    },
+    {
+      "id": "l022_05",
+      "english": "Wound",
+      "nom": "Vulnus",
+      "gen": "Vulnĕris",
+      "gender": "n",
+      "derivatives": [
+        "vulnerable"
+      ],
+      "note": "3rd-declension neuter noun (stem Vulnĕr-)."
+    },
+    {
+      "id": "l022_06",
+      "english": "Bruise",
+      "nom": "Contūsio",
+      "gen": "Contūsiōnis",
+      "gender": "f",
+      "derivatives": [
+        "contusion"
+      ],
+      "note": "3rd-declension feminine noun (stem Contūsiōn-)."
+    },
+    {
+      "id": "l022_07",
+      "english": "Stroke or Blow",
+      "nom": "Plāga",
+      "gen": "Plāgae",
+      "gender": "f",
+      "derivatives": [
+        "plague"
+      ],
+      "note": "1st-declension feminine noun (stem Plāg-)."
+    },
+    {
+      "id": "l022_08",
+      "english": "Sore or Ulcer",
+      "nom": "Ulcus",
+      "gen": "Ulcĕris",
+      "gender": "n",
+      "derivatives": [
+        "ulcer"
+      ],
+      "note": "3rd-declension neuter noun (stem Ulcĕr-)."
+    },
+    {
+      "id": "l022_09",
+      "english": "Swelling",
+      "nom": "Tŭmor",
+      "gen": "Tŭmōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Tŭmōr-)."
+    },
+    {
+      "id": "l022_10",
+      "english": "Leprosy",
+      "nom": "Lĕpra",
+      "gen": "Lĕprae",
+      "gender": "f",
+      "derivatives": [
+        "leprosy",
+        "leper"
+      ],
+      "note": "1st-declension feminine noun (stem Lĕpr-)."
+    },
+    {
+      "id": "l022_11",
+      "english": "The Itch",
+      "nom": "Scăbiēs",
+      "gen": "Scăbiēī",
+      "gender": "f",
+      "derivatives": [],
+      "note": "5th-declension feminine noun (stem Scăbi-)."
+    },
+    {
+      "id": "l022_12",
+      "english": "Scab",
+      "nom": "Crusta",
+      "gen": "Crustae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Crust-)."
+    },
+    {
+      "id": "l022_13",
+      "english": "Scar",
+      "nom": "Cĭcātrix",
+      "gen": "Cĭcātrīcis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Cĭcātrīc-)."
+    },
+    {
+      "id": "l022_14",
+      "english": "The Plague",
+      "nom": "Pestis",
+      "gen": "Pestis",
+      "gender": "f",
+      "derivatives": [
+        "pest",
+        "pestilence"
+      ],
+      "note": "3rd-declension feminine noun (stem Pest-)."
+    },
+    {
+      "id": "l022_15",
+      "english": "Fever",
+      "nom": "Fēbris",
+      "gen": "Fēbris",
+      "gender": "f",
+      "derivatives": [
+        "fever",
+        "febrile"
+      ],
+      "note": "3rd-declension feminine noun (stem Fēbr-)."
+    }
+  ]
+}

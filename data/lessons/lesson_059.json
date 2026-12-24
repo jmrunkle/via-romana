@@ -1,0 +1,177 @@
+{
+  "id": "lesson_059",
+  "lessonNumber": 59,
+  "title": "Of Kindred and Affinity (Part 2)",
+  "city": "Alexandria",
+  "province": "Aegyptus",
+  "entries": [
+    {
+      "id": "l059_01",
+      "english": "Uncle by the Father",
+      "nom": "Patruus",
+      "gen": "Patruī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Patru-)."
+    },
+    {
+      "id": "l059_02",
+      "english": "Uncle by the Mother",
+      "nom": "Ăvuncŭlus",
+      "gen": "Ăvuncŭlī",
+      "gender": "m",
+      "derivatives": [
+        "avuncular"
+      ],
+      "note": "2nd-declension masculine noun (stem Ăvuncŭl-)."
+    },
+    {
+      "id": "l059_03",
+      "english": "Aunt by the Father",
+      "nom": "Ămĭta",
+      "gen": "Ămĭtae",
+      "gender": "f",
+      "derivatives": [
+        "aunt"
+      ],
+      "note": "1st-declension feminine noun (stem Ămĭt-)."
+    },
+    {
+      "id": "l059_04",
+      "english": "Aunt by the Mother",
+      "nom": "Mātertĕra",
+      "gen": "Mātertĕrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Mātertĕr-)."
+    },
+    {
+      "id": "l059_05",
+      "english": "Cousin (by the Father)",
+      "nom": "Patruēlis",
+      "gen": "Patruēlis",
+      "gender": "c",
+      "derivatives": [],
+      "note": "3rd-declension common-gender noun (stem Patruēl-)."
+    },
+    {
+      "id": "l059_06",
+      "english": "Cousin (by the Mother)",
+      "nom": "Consōbrīnus",
+      "gen": "Consōbrīnī",
+      "gender": "m",
+      "derivatives": [
+        "cousin"
+      ],
+      "note": "2nd-declension masculine noun (stem Consōbrīn-)."
+    },
+    {
+      "id": "l059_07",
+      "english": "Cousin, female (by the Mother)",
+      "nom": "Consōbrīna",
+      "gen": "Consōbrīnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Consōbrīn-)."
+    },
+    {
+      "id": "l059_08",
+      "english": "Affinity",
+      "nom": "Affīnĭtas",
+      "gen": "Affīnĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "affinity"
+      ],
+      "note": "3rd-declension feminine noun (stem Affīnĭtāt-)."
+    },
+    {
+      "id": "l059_09",
+      "english": "Kinsman by Marriage",
+      "nom": "Affīnis",
+      "gen": "Affīnis",
+      "gender": "c",
+      "derivatives": [],
+      "note": "3rd-declension common-gender noun (stem Affīn-)."
+    },
+    {
+      "id": "l059_10",
+      "english": "Wedlock",
+      "nom": "Conjŭgium",
+      "gen": "Conjŭgiī",
+      "gender": "n",
+      "derivatives": [
+        "conjugal"
+      ],
+      "note": "2nd-declension neuter noun (stem Conjŭg-)."
+    },
+    {
+      "id": "l059_11",
+      "english": "Marriage",
+      "nom": "Nuptiæ",
+      "gen": "Nuptiārum",
+      "gender": "f",
+      "derivatives": [
+        "nuptial"
+      ],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l059_12",
+      "english": "Espousals",
+      "nom": "Spōnsālia",
+      "gen": "Spōnsālium",
+      "gender": "n",
+      "derivatives": [
+        "spouse"
+      ],
+      "note": "Plural-only 3rd-declension neuter noun."
+    },
+    {
+      "id": "l059_13",
+      "english": "Husband",
+      "nom": "Mărītus",
+      "gen": "Mărītī",
+      "gender": "m",
+      "derivatives": [
+        "marital",
+        "marry"
+      ],
+      "note": "2nd-declension masculine noun (stem Mărīt-)."
+    },
+    {
+      "id": "l059_14",
+      "english": "Wife",
+      "nom": "Uxor",
+      "gen": "Uxōris",
+      "gender": "f",
+      "derivatives": [
+        "uxorious"
+      ],
+      "note": "3rd-declension feminine noun (stem Uxōr-)."
+    },
+    {
+      "id": "l059_15",
+      "english": "Single Person",
+      "nom": "Cœlebs",
+      "gen": "Cœlĭbis",
+      "gender": "m",
+      "derivatives": [
+        "celibate",
+        "celibacy"
+      ],
+      "note": "3rd-declension masculine noun (stem Cœlĭb-)."
+    },
+    {
+      "id": "l059_16",
+      "english": "Virgin",
+      "nom": "Virgo",
+      "gen": "Virgĭnis",
+      "gender": "f",
+      "derivatives": [
+        "virgin"
+      ],
+      "note": "3rd-declension feminine noun (stem Virgĭn-)."
+    }
+  ]
+}

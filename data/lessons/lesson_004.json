@@ -1,0 +1,149 @@
+{
+  "id": "lesson_004",
+  "lessonNumber": 4,
+  "title": "Of the Elements and Meteors (Part 3)",
+  "city": "Roma",
+  "province": "Italia",
+  "entries": [
+    {
+      "id": "l004_01",
+      "english": "Thunderbolt",
+      "nom": "Fulmen",
+      "gen": "Fulmĭnis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Fulmĭn-)."
+    },
+    {
+      "id": "l004_02",
+      "english": "Lightning",
+      "nom": "Fulgŭr",
+      "gen": "Fulgŭris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Fulgŭr-)."
+    },
+    {
+      "id": "l004_03",
+      "english": "Flash",
+      "nom": "Cŏruscātio",
+      "gen": "Cŏruscātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "coruscate"
+      ],
+      "note": "3rd-declension feminine noun (stem Cŏruscātiōn-)."
+    },
+    {
+      "id": "l004_04",
+      "english": "Storm",
+      "nom": "Prŏcella",
+      "gen": "Prŏcellae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Prŏcell-)."
+    },
+    {
+      "id": "l004_05",
+      "english": "Tempest",
+      "nom": "Tempestās",
+      "gen": "Tempestātis",
+      "gender": "f",
+      "derivatives": [
+        "tempest"
+      ],
+      "note": "3rd-declension feminine noun (stem Tempestāt-)."
+    },
+    {
+      "id": "l004_06",
+      "english": "Whirlwind",
+      "nom": "Turbo",
+      "gen": "Turbĭnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Turbĭn-)."
+    },
+    {
+      "id": "l004_07",
+      "english": "Gentle Wind",
+      "nom": "Aura",
+      "gen": "Aurae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Aur-)."
+    },
+    {
+      "id": "l004_08",
+      "english": "Wind",
+      "nom": "Ventus",
+      "gen": "Ventī",
+      "gender": "m",
+      "derivatives": [
+        "ventilate"
+      ],
+      "note": "2nd-declension masculine noun (stem Vent-)."
+    },
+    {
+      "id": "l004_09",
+      "english": "East Wind",
+      "nom": "Eurus",
+      "gen": "Eurī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Eur-)."
+    },
+    {
+      "id": "l004_10",
+      "english": "North Wind",
+      "nom": "Aquĭlo",
+      "gen": "Aquĭlōnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Aquĭlōn-)."
+    },
+    {
+      "id": "l004_11",
+      "english": "South Wind",
+      "nom": "Austĕr",
+      "gen": "Austrī",
+      "gender": "m",
+      "derivatives": [
+        "austral"
+      ],
+      "note": "2nd-declension masculine noun (stem Austr-)."
+    },
+    {
+      "id": "l004_12",
+      "english": "West Wind",
+      "nom": "Zĕphyrus",
+      "gen": "Zĕphyrī",
+      "gender": "m",
+      "derivatives": [
+        "zephyr"
+      ],
+      "note": "2nd-declension masculine noun (stem Zĕphyr-)."
+    },
+    {
+      "id": "l004_13",
+      "english": "Fair Weather",
+      "nom": "Sĕrēnĭtas",
+      "gen": "Sĕrēnĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "serenity"
+      ],
+      "note": "3rd-declension feminine noun (stem Sĕrēnĭtāt-)."
+    },
+    {
+      "id": "l004_14",
+      "english": "Calm Weather",
+      "nom": "Tranquillĭtas",
+      "gen": "Tranquillĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "tranquility"
+      ],
+      "note": "3rd-declension feminine noun (stem Tranquillĭtāt-)."
+    }
+  ]
+}

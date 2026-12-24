@@ -1,0 +1,192 @@
+{
+  "id": "lesson_073",
+  "lessonNumber": 73,
+  "title": "Of the Church and Ecclesiastical Matters (Part 4)",
+  "city": "Athenae",
+  "province": "Achaea",
+  "entries": [
+    {
+      "id": "l073_01",
+      "english": "Fasting",
+      "nom": "Jējūnium",
+      "gen": "Jējūniī",
+      "gender": "n",
+      "derivatives": [
+        "jejune"
+      ],
+      "note": "2nd-declension neuter noun (stem Jējūn-)."
+    },
+    {
+      "id": "l073_02",
+      "english": "Prayers",
+      "nom": "Prĕces",
+      "gen": "Prĕcum",
+      "gender": "f",
+      "derivatives": [
+        "prayer"
+      ],
+      "note": "Plural-only 3rd-declension feminine noun."
+    },
+    {
+      "id": "l073_03",
+      "english": "Liturgy",
+      "nom": "Lĭturgia",
+      "gen": "Lĭturgiae",
+      "gender": "f",
+      "derivatives": [
+        "liturgy",
+        "liturgical"
+      ],
+      "note": "1st-declension feminine noun (stem Lĭturgi-)."
+    },
+    {
+      "id": "l073_04",
+      "english": "Confession",
+      "nom": "Confessio",
+      "gen": "Confessiōnis",
+      "gender": "f",
+      "derivatives": [
+        "confession"
+      ],
+      "note": "3rd-declension feminine noun (stem Confessiōn-)."
+    },
+    {
+      "id": "l073_05",
+      "english": "Petition",
+      "nom": "Pĕtītio",
+      "gen": "Pĕtītiōnis",
+      "gender": "f",
+      "derivatives": [
+        "petition"
+      ],
+      "note": "3rd-declension feminine noun (stem Pĕtītiōn-)."
+    },
+    {
+      "id": "l073_06",
+      "english": "Deprecation",
+      "nom": "Dēprĕcātio",
+      "gen": "Dēprĕcātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "deprecate"
+      ],
+      "note": "3rd-declension feminine noun (stem Dēprĕcātiōn-)."
+    },
+    {
+      "id": "l073_07",
+      "english": "Blessing",
+      "nom": "Bĕnĕdictio",
+      "gen": "Bĕnĕdictiōnis",
+      "gender": "f",
+      "derivatives": [
+        "benediction"
+      ],
+      "note": "3rd-declension feminine noun (stem Bĕnĕdictiōn-)."
+    },
+    {
+      "id": "l073_08",
+      "english": "Singing",
+      "nom": "Cantio",
+      "gen": "Cantiōnis",
+      "gender": "f",
+      "derivatives": [
+        "incantation"
+      ],
+      "note": "3rd-declension feminine noun (stem Cantiōn-)."
+    },
+    {
+      "id": "l073_09",
+      "english": "Psalm",
+      "nom": "Psalmus",
+      "gen": "Psalmī",
+      "gender": "m",
+      "derivatives": [
+        "psalm"
+      ],
+      "note": "2nd-declension masculine noun (stem Psalm-)."
+    },
+    {
+      "id": "l073_10",
+      "english": "The Psalter",
+      "nom": "Psaltērium",
+      "gen": "Psaltēriī",
+      "gender": "n",
+      "derivatives": [
+        "Psalter"
+      ],
+      "note": "2nd-declension neuter noun (stem Psaltēr-)."
+    },
+    {
+      "id": "l073_11",
+      "english": "Hymn",
+      "nom": "Hymnus",
+      "gen": "Hymnī",
+      "gender": "m",
+      "derivatives": [
+        "hymn"
+      ],
+      "note": "2nd-declension masculine noun (stem Hymn-)."
+    },
+    {
+      "id": "l073_12",
+      "english": "Anthem or Antiphon",
+      "nom": "Antĭphōna",
+      "gen": "Antĭphōnae",
+      "gender": "f",
+      "derivatives": [
+        "antiphon",
+        "anthem"
+      ],
+      "note": "1st-declension feminine noun (stem Antĭphōn-)."
+    },
+    {
+      "id": "l073_13",
+      "english": "Song",
+      "nom": "Cantĭlēna",
+      "gen": "Cantĭlēnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Cantĭlēn-)."
+    },
+    {
+      "id": "l073_14",
+      "english": "Quire or Choir",
+      "nom": "Chŏrus",
+      "gen": "Chŏrī",
+      "gender": "m",
+      "derivatives": [
+        "choir"
+      ],
+      "note": "2nd-declension masculine noun (stem Chŏr-)."
+    },
+    {
+      "id": "l073_15",
+      "english": "Singing-man or Cantor",
+      "nom": "Cantor",
+      "gen": "Cantōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Cantōr-)."
+    },
+    {
+      "id": "l073_16",
+      "english": "Chanter or Precentor",
+      "nom": "Præcentor",
+      "gen": "Præcentōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Præcentōr-)."
+    },
+    {
+      "id": "l073_17",
+      "english": "Organ",
+      "nom": "Orgănum",
+      "gen": "Orgănī",
+      "gender": "n",
+      "derivatives": [
+        "organ"
+      ],
+      "note": "2nd-declension neuter noun (stem Orgăn-)."
+    }
+  ]
+}

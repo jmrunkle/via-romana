@@ -1,0 +1,106 @@
+{
+  "id": "lesson_075",
+  "lessonNumber": 75,
+  "title": "Of the Church and Ecclesiastical Matters (Part 6)",
+  "city": "Massilia",
+  "province": "Gallia",
+  "entries": [
+    {
+      "id": "l075_01",
+      "english": "Grave or Sepulchre",
+      "nom": "Sĕpulchrum",
+      "gen": "Sĕpulchrī",
+      "gender": "n",
+      "derivatives": [
+        "sepulchre"
+      ],
+      "note": "2nd-declension neuter noun (stem Sĕpulchr-)."
+    },
+    {
+      "id": "l075_02",
+      "english": "Bier",
+      "nom": "Fĕrĕtrum",
+      "gen": "Fĕrĕtrī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Fĕrĕtr-)."
+    },
+    {
+      "id": "l075_03",
+      "english": "Coffin",
+      "nom": "Căpŭlum",
+      "gen": "Căpŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Căpŭl-)."
+    },
+    {
+      "id": "l075_04",
+      "english": "Hearse or Cenotaph",
+      "nom": "Cĕnŏtăphium",
+      "gen": "Cĕnŏtăphiī",
+      "gender": "n",
+      "derivatives": [
+        "cenotaph"
+      ],
+      "note": "2nd-declension neuter noun (stem Cĕnŏtăph-)."
+    },
+    {
+      "id": "l075_05",
+      "english": "Monument",
+      "nom": "Mŏnŭmentum",
+      "gen": "Mŏnŭmentī",
+      "gender": "n",
+      "derivatives": [
+        "monument"
+      ],
+      "note": "2nd-declension neuter noun (stem Mŏnŭment-)."
+    },
+    {
+      "id": "l075_06",
+      "english": "Epitaph",
+      "nom": "Ĕpĭtăphium",
+      "gen": "Ĕpĭtăphiī",
+      "gender": "n",
+      "derivatives": [
+        "epitaph"
+      ],
+      "note": "2nd-declension neuter noun (stem Ĕpĭtăph-)."
+    },
+    {
+      "id": "l075_07",
+      "english": "Funeral",
+      "nom": "Fūnus",
+      "gen": "Fūnĕris",
+      "gender": "n",
+      "derivatives": [
+        "funeral",
+        "funereal"
+      ],
+      "note": "3rd-declension neuter noun (stem Fūnĕr-)."
+    },
+    {
+      "id": "l075_08",
+      "english": "Funeral Rites",
+      "nom": "Exequiæ",
+      "gen": "Exequiārum",
+      "gender": "f",
+      "derivatives": [
+        "exequies",
+        "obsequies"
+      ],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l075_09",
+      "english": "Burial",
+      "nom": "Sĕpultūra",
+      "gen": "Sĕpultūrae",
+      "gender": "f",
+      "derivatives": [
+        "sepulture"
+      ],
+      "note": "1st-declension feminine noun (stem Sĕpultūr-)."
+    }
+  ]
+}

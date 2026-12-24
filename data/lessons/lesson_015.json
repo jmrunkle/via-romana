@@ -1,0 +1,148 @@
+{
+  "id": "lesson_015",
+  "lessonNumber": 15,
+  "title": "Of the Parts of Man's Body (Part 6)",
+  "city": "Ostia",
+  "province": "Latium",
+  "entries": [
+    {
+      "id": "l015_01",
+      "english": "Hucklebone",
+      "nom": "Coxa",
+      "gen": "Coxae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Cox-)."
+    },
+    {
+      "id": "l015_02",
+      "english": "Hip",
+      "nom": "Coxendix",
+      "gen": "Coxendĭcis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Coxendĭc-)."
+    },
+    {
+      "id": "l015_03",
+      "english": "Flank",
+      "nom": "Īlia",
+      "gen": "Īlium",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension neuter noun."
+    },
+    {
+      "id": "l015_04",
+      "english": "Thigh",
+      "nom": "Fĕmur",
+      "gen": "Fĕmŏris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Fĕmŏr-)."
+    },
+    {
+      "id": "l015_05",
+      "english": "Knee",
+      "nom": "Gĕnu",
+      "gen": "indecl",
+      "gender": "n",
+      "derivatives": [
+        "genuflect"
+      ],
+      "note": "Neuter noun."
+    },
+    {
+      "id": "l015_06",
+      "english": "Ham",
+      "nom": "Pŏples",
+      "gen": "Pŏplĭtis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Pŏplĭt-)."
+    },
+    {
+      "id": "l015_07",
+      "english": "Leg",
+      "nom": "Crus",
+      "gen": "Crūris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Crūr-)."
+    },
+    {
+      "id": "l015_08",
+      "english": "Shin",
+      "nom": "Tībia",
+      "gen": "Tībiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Tībi-)."
+    },
+    {
+      "id": "l015_09",
+      "english": "Calf of the Leg",
+      "nom": "Sūra",
+      "gen": "Sūrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Sūr-)."
+    },
+    {
+      "id": "l015_10",
+      "english": "Ankle",
+      "nom": "Malleŏlus",
+      "gen": "Malleŏlī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Malleŏl-)."
+    },
+    {
+      "id": "l015_11",
+      "english": "Foot",
+      "nom": "Pēs",
+      "gen": "Pĕdis",
+      "gender": "m",
+      "derivatives": [
+        "recalcitrant"
+      ],
+      "note": "3rd-declension masculine noun (stem Pĕd-)."
+    },
+    {
+      "id": "l015_12",
+      "english": "Toe",
+      "nom": "Dĭgĭtus pĕdis",
+      "gen": "",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Masculine noun."
+    },
+    {
+      "id": "l015_13",
+      "english": "Great Toe",
+      "nom": "Hallux",
+      "gen": "Hallūcis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Hallūc-)."
+    },
+    {
+      "id": "l015_14",
+      "english": "Heel",
+      "nom": "Calx pĕdis",
+      "gen": "Calcis",
+      "gender": "c",
+      "derivatives": [],
+      "note": "3rd-declension common-gender noun (stem Calc-)."
+    },
+    {
+      "id": "l015_15",
+      "english": "Sole of the Foot",
+      "nom": "Planta pĕdis",
+      "gen": "Plantae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Plant-)."
+    }
+  ]
+}

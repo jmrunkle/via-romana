@@ -1,0 +1,163 @@
+{
+  "id": "lesson_025",
+  "lessonNumber": 25,
+  "title": "Of Diseases (Part 4)",
+  "city": "Capua",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l025_01",
+      "english": "Physician",
+      "nom": "Mĕdĭcus",
+      "gen": "Mĕdĭcī",
+      "gender": "m",
+      "derivatives": [
+        "medic",
+        "medical",
+        "remedy"
+      ],
+      "note": "2nd-declension masculine noun (stem Mĕdĭc-)."
+    },
+    {
+      "id": "l025_02",
+      "english": "Physick",
+      "nom": "Mĕdĭcīna",
+      "gen": "Mĕdĭcīnae",
+      "gender": "f",
+      "derivatives": [
+        "medicine"
+      ],
+      "note": "1st-declension feminine noun (stem Mĕdĭcīn-)."
+    },
+    {
+      "id": "l025_03",
+      "english": "Medicine",
+      "nom": "Mĕdĭcāmentum",
+      "gen": "Mĕdĭcāmentī",
+      "gender": "n",
+      "derivatives": [
+        "medicament"
+      ],
+      "note": "2nd-declension neuter noun (stem Mĕdĭcāment-)."
+    },
+    {
+      "id": "l025_04",
+      "english": "Remedy",
+      "nom": "Rĕmĕdium",
+      "gen": "Rĕmĕdiī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Rĕmĕd-)."
+    },
+    {
+      "id": "l025_05",
+      "english": "Apothecary",
+      "nom": "Pharmăcŏpōla",
+      "gen": "Pharmăcŏpōlae",
+      "gender": "m",
+      "derivatives": [
+        "pharmacy",
+        "pharmacist"
+      ],
+      "note": "1st-declension masculine noun (stem Pharmăcŏpōl-)."
+    },
+    {
+      "id": "l025_06",
+      "english": "Chirurgeon",
+      "nom": "Chīrurgus",
+      "gen": "Chīrurgī",
+      "gender": "m",
+      "derivatives": [
+        "surgeon"
+      ],
+      "note": "2nd-declension masculine noun (stem Chīrurg-)."
+    },
+    {
+      "id": "l025_07",
+      "english": "Blood-letting",
+      "nom": "Phlĕbŏtŏmia",
+      "gen": "Phlĕbŏtŏmiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Phlĕbŏtŏmi-)."
+    },
+    {
+      "id": "l025_08",
+      "english": "Vomit",
+      "nom": "Vŏmĭtus",
+      "gen": "Vŏmĭtūs",
+      "gender": "m",
+      "derivatives": [
+        "vomit"
+      ],
+      "note": "4th-declension masculine noun (stem Vŏmĭt-)."
+    },
+    {
+      "id": "l025_09",
+      "english": "Purging",
+      "nom": "Purgātio",
+      "gen": "Purgātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "purge"
+      ],
+      "note": "3rd-declension feminine noun (stem Purgātiōn-)."
+    },
+    {
+      "id": "l025_10",
+      "english": "Potion",
+      "nom": "Pōtio",
+      "gen": "Pōtiōnis",
+      "gender": "f",
+      "derivatives": [
+        "potion"
+      ],
+      "note": "3rd-declension feminine noun (stem Pōtiōn-)."
+    },
+    {
+      "id": "l025_11",
+      "english": "Syrup",
+      "nom": "Syrŭpus",
+      "gen": "Syrŭpī",
+      "gender": "m",
+      "derivatives": [
+        "syrup"
+      ],
+      "note": "2nd-declension masculine noun (stem Syrŭp-)."
+    },
+    {
+      "id": "l025_12",
+      "english": "Pill",
+      "nom": "Pĭlŭla",
+      "gen": "Pĭlŭlae",
+      "gender": "f",
+      "derivatives": [
+        "pill"
+      ],
+      "note": "1st-declension feminine noun (stem Pĭlŭl-)."
+    },
+    {
+      "id": "l025_13",
+      "english": "Plaster or Salve",
+      "nom": "Emplastrum",
+      "gen": "Emplastrī",
+      "gender": "n",
+      "derivatives": [
+        "plaster"
+      ],
+      "note": "2nd-declension neuter noun (stem Emplastr-)."
+    },
+    {
+      "id": "l025_14",
+      "english": "Ointment",
+      "nom": "Unguentum",
+      "gen": "Unguentī",
+      "gender": "n",
+      "derivatives": [
+        "unguent",
+        "ointment"
+      ],
+      "note": "2nd-declension neuter noun (stem Unguent-)."
+    }
+  ]
+}

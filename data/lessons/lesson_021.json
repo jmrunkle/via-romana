@@ -1,0 +1,109 @@
+{
+  "id": "lesson_021",
+  "lessonNumber": 21,
+  "title": "Of Some Accidents of the Body (Part 4)",
+  "city": "Ostia",
+  "province": "Latium",
+  "entries": [
+    {
+      "id": "l021_01",
+      "english": "Laughter",
+      "nom": "Rīsus",
+      "gen": "Rīsūs",
+      "gender": "m",
+      "derivatives": [
+        "ridiculous",
+        "ridicule"
+      ],
+      "note": "4th-declension masculine noun (stem Rīs-)."
+    },
+    {
+      "id": "l021_02",
+      "english": "Weeping",
+      "nom": "Flētus",
+      "gen": "Flētūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Flēt-)."
+    },
+    {
+      "id": "l021_03",
+      "english": "Whispering",
+      "nom": "Sŭsurrus",
+      "gen": "Sŭsurrī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Sŭsurr-)."
+    },
+    {
+      "id": "l021_04",
+      "english": "Singing",
+      "nom": "Cantus",
+      "gen": "Cantūs",
+      "gender": "m",
+      "derivatives": [
+        "chant",
+        "canticle"
+      ],
+      "note": "4th-declension masculine noun (stem Cant-)."
+    },
+    {
+      "id": "l021_05",
+      "english": "Sigh",
+      "nom": "Suspīrium",
+      "gen": "Suspīriī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Suspīr-)."
+    },
+    {
+      "id": "l021_06",
+      "english": "Snorting",
+      "nom": "Rhonchus",
+      "gen": "Rhonchī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Rhonch-)."
+    },
+    {
+      "id": "l021_07",
+      "english": "Blushing",
+      "nom": "Rŭbor",
+      "gen": "Rŭbōris",
+      "gender": "m",
+      "derivatives": [
+        "rubric"
+      ],
+      "note": "3rd-declension masculine noun (stem Rŭbōr-)."
+    },
+    {
+      "id": "l021_08",
+      "english": "Quaking or Trembling",
+      "nom": "Trĕmor",
+      "gen": "Trĕmōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Trĕmōr-)."
+    },
+    {
+      "id": "l021_09",
+      "english": "Gray Hairs",
+      "nom": "Cānĭtiēs",
+      "gen": "Cānĭtiēī",
+      "gender": "f",
+      "derivatives": [],
+      "note": "5th-declension feminine noun (stem Cānĭti-)."
+    },
+    {
+      "id": "l021_10",
+      "english": "Wrinkle",
+      "nom": "Rūga",
+      "gen": "Rūgae",
+      "gender": "f",
+      "derivatives": [
+        "corrugated"
+      ],
+      "note": "1st-declension feminine noun (stem Rūg-)."
+    }
+  ]
+}

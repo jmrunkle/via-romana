@@ -1,0 +1,155 @@
+{
+  "id": "lesson_064",
+  "lessonNumber": 64,
+  "title": "Of Household-stuff (Part 3)",
+  "city": "Athenae",
+  "province": "Achaea",
+  "entries": [
+    {
+      "id": "l064_01",
+      "english": "Candle",
+      "nom": "Lŭcerna",
+      "gen": "Lŭcernae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Lŭcern-)."
+    },
+    {
+      "id": "l064_02",
+      "english": "Candlestick",
+      "nom": "Candēlābrum",
+      "gen": "Candēlābrī",
+      "gender": "n",
+      "derivatives": [
+        "candle",
+        "candelabra"
+      ],
+      "note": "2nd-declension neuter noun (stem Candēlābr-)."
+    },
+    {
+      "id": "l064_03",
+      "english": "Lanthorn",
+      "nom": "Lāterna",
+      "gen": "Lāternae",
+      "gender": "f",
+      "derivatives": [
+        "lantern"
+      ],
+      "note": "1st-declension feminine noun (stem Lātern-)."
+    },
+    {
+      "id": "l064_04",
+      "english": "Torch",
+      "nom": "Fax",
+      "gen": "Făcis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Făc-)."
+    },
+    {
+      "id": "l064_05",
+      "english": "Lamp",
+      "nom": "Lampas",
+      "gen": "Lampădis",
+      "gender": "f",
+      "derivatives": [
+        "lamp"
+      ],
+      "note": "3rd-declension feminine noun (stem Lampăd-)."
+    },
+    {
+      "id": "l064_06",
+      "english": "Wax-taper",
+      "nom": "Cēreus",
+      "gen": "Cēreī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "5th-declension masculine noun (stem Cēr-)."
+    },
+    {
+      "id": "l064_07",
+      "english": "Bed",
+      "nom": "Lectus",
+      "gen": "Lectī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Lect-)."
+    },
+    {
+      "id": "l064_08",
+      "english": "Bedstead",
+      "nom": "Sponda",
+      "gen": "Spondae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Spond-)."
+    },
+    {
+      "id": "l064_09",
+      "english": "Curtain",
+      "nom": "Cortīna",
+      "gen": "Cortīnae",
+      "gender": "f",
+      "derivatives": [
+        "curtain"
+      ],
+      "note": "1st-declension feminine noun (stem Cortīn-)."
+    },
+    {
+      "id": "l064_10",
+      "english": "Hangings",
+      "nom": "Aulæa",
+      "gen": "Aulæōrum",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension neuter noun."
+    },
+    {
+      "id": "l064_11",
+      "english": "Blanket",
+      "nom": "Strāgŭlum",
+      "gen": "Strāgŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Strāgŭl-)."
+    },
+    {
+      "id": "l064_12",
+      "english": "Sheet",
+      "nom": "Lōdix",
+      "gen": "Lōdīcis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Lōdīc-)."
+    },
+    {
+      "id": "l064_13",
+      "english": "Pillow",
+      "nom": "Pulvīnar",
+      "gen": "Pulvīnāris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Pulvīnār-)."
+    },
+    {
+      "id": "l064_14",
+      "english": "Pallet-bed",
+      "nom": "Grabbātus",
+      "gen": "Grabbātī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Grabbāt-)."
+    },
+    {
+      "id": "l064_15",
+      "english": "Cradle",
+      "nom": "Cūnæ",
+      "gen": "Cūnārum",
+      "gender": "f",
+      "derivatives": [
+        "incunabula"
+      ],
+      "note": "Plural-only 1st-declension feminine noun."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "lesson_006",
+  "lessonNumber": 6,
+  "title": "Of the Elements and Meteors (Part 5)",
+  "city": "Roma",
+  "province": "Italia",
+  "entries": [
+    {
+      "id": "l006_01",
+      "english": "Marsh or Fen",
+      "nom": "Pălus",
+      "gen": "Pălūdis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Pălūd-)."
+    },
+    {
+      "id": "l006_02",
+      "english": "Sea",
+      "nom": "Măre",
+      "gen": "Măris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Măr-)."
+    },
+    {
+      "id": "l006_03",
+      "english": "Ocean",
+      "nom": "Ōceănus",
+      "gen": "Ōceănī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Ōceăn-)."
+    },
+    {
+      "id": "l006_04",
+      "english": "Wave",
+      "nom": "Fluctus",
+      "gen": "Fluctūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Fluct-)."
+    },
+    {
+      "id": "l006_05",
+      "english": "Tide",
+      "nom": "Æstus",
+      "gen": "Æstūs, m. (Æstus maris)",
+      "gender": "adj",
+      "derivatives": [
+        "estuary"
+      ],
+      "note": "Latin adjective (Æstus, Æstūs, m. (Æstus maris))."
+    },
+    {
+      "id": "l006_06",
+      "english": "The Flowing",
+      "nom": "Accessus",
+      "gen": "Accessūs",
+      "gender": "m",
+      "derivatives": [
+        "access"
+      ],
+      "note": "4th-declension masculine noun (stem Access-)."
+    },
+    {
+      "id": "l006_07",
+      "english": "The Ebb",
+      "nom": "Recessus",
+      "gen": "Recessūs",
+      "gender": "m",
+      "derivatives": [
+        "recess"
+      ],
+      "note": "4th-declension masculine noun (stem Recess-)."
+    },
+    {
+      "id": "l006_08",
+      "english": "Shore",
+      "nom": "Littus",
+      "gen": "Littŏris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Littŏr-)."
+    },
+    {
+      "id": "l006_09",
+      "english": "Ford or Shallow",
+      "nom": "Vădum",
+      "gen": "Vădī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Văd-)."
+    },
+    {
+      "id": "l006_10",
+      "english": "Deluge",
+      "nom": "Dīlŭvium",
+      "gen": "Dīlŭviī",
+      "gender": "n",
+      "derivatives": [
+        "deluge"
+      ],
+      "note": "2nd-declension neuter noun (stem Dīlŭv-)."
+    },
+    {
+      "id": "l006_11",
+      "english": "Whirlpool",
+      "nom": "Vortex",
+      "gen": "Vortĭcis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Vortĭc-)."
+    },
+    {
+      "id": "l006_12",
+      "english": "Bay",
+      "nom": "Sĭnus",
+      "gen": "Sĭnūs",
+      "gender": "m",
+      "derivatives": [
+        "insinuate"
+      ],
+      "note": "4th-declension masculine noun (stem Sĭn-)."
+    },
+    {
+      "id": "l006_13",
+      "english": "Depth",
+      "nom": "Prŏfundĭtās",
+      "gen": "Prŏfundĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "profundity",
+        "profound"
+      ],
+      "note": "3rd-declension feminine noun (stem Prŏfundĭtāt-)."
+    }
+  ]
+}

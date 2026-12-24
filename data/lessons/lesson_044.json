@@ -1,0 +1,143 @@
+{
+  "id": "lesson_044",
+  "lessonNumber": 44,
+  "title": "Of Created Spirits",
+  "city": "Carthago",
+  "province": "Africa",
+  "entries": [
+    {
+      "id": "l044_01",
+      "english": "Angel",
+      "nom": "Angĕlus",
+      "gen": "Angĕlī",
+      "gender": "m",
+      "derivatives": [
+        "angel",
+        "angelic"
+      ],
+      "note": "2nd-declension masculine noun (stem Angĕl-)."
+    },
+    {
+      "id": "l044_02",
+      "english": "Saint",
+      "nom": "Sanctus",
+      "gen": "Sanctī",
+      "gender": "m",
+      "derivatives": [
+        "sanctity"
+      ],
+      "note": "2nd-declension masculine noun (stem Sanct-)."
+    },
+    {
+      "id": "l044_03",
+      "english": "The Devil",
+      "nom": "Dĭăbŏlus",
+      "gen": "Dĭăbŏlī",
+      "gender": "m",
+      "derivatives": [
+        "devil",
+        "diabolical"
+      ],
+      "note": "2nd-declension masculine noun (stem Dĭăbŏl-)."
+    },
+    {
+      "id": "l044_04",
+      "english": "Fiend",
+      "nom": "Fŭria",
+      "gen": "Fŭriae",
+      "gender": "f",
+      "derivatives": [
+        "fury",
+        "furious"
+      ],
+      "note": "1st-declension feminine noun (stem Fŭri-)."
+    },
+    {
+      "id": "l044_05",
+      "english": "Apparition",
+      "nom": "Spectrum",
+      "gen": "Spectrī",
+      "gender": "n",
+      "derivatives": [
+        "spectre"
+      ],
+      "note": "2nd-declension neuter noun (stem Spectr-)."
+    },
+    {
+      "id": "l044_06",
+      "english": "Witch",
+      "nom": "Sāga",
+      "gen": "Sāgae",
+      "gender": "f",
+      "derivatives": [
+        "sagacious"
+      ],
+      "note": "1st-declension feminine noun (stem Sāg-)."
+    },
+    {
+      "id": "l044_07",
+      "english": "Conjurer or Exorcist",
+      "nom": "Exorcista",
+      "gen": "Exorcistae",
+      "gender": "m",
+      "derivatives": [],
+      "note": "1st-declension masculine noun (stem Exorcist-)."
+    },
+    {
+      "id": "l044_08",
+      "english": "Soul",
+      "nom": "Ănĭma",
+      "gen": "Ănĭmae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Ănĭm-)."
+    },
+    {
+      "id": "l044_09",
+      "english": "Vegetative Soul",
+      "nom": "Ănĭma Vĕgĕtātīva",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l044_10",
+      "english": "Sensitive Soul",
+      "nom": "Ănĭma Sensĭtīva",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l044_11",
+      "english": "Rational Soul",
+      "nom": "Ănĭma Rătiōnālis",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l044_12",
+      "english": "Man",
+      "nom": "Vir",
+      "gen": "Virī",
+      "gender": "m",
+      "derivatives": [
+        "virile"
+      ],
+      "note": "2nd-declension masculine noun (stem Vir-)."
+    },
+    {
+      "id": "l044_13",
+      "english": "Woman",
+      "nom": "Mŭlier",
+      "gen": "Mŭliĕris",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Mŭliĕr-)."
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "id": "lesson_068",
+  "lessonNumber": 68,
+  "title": "Of a School (Part 3)",
+  "city": "Athenae",
+  "province": "Achaea",
+  "entries": [
+    {
+      "id": "l068_01",
+      "english": "Character",
+      "nom": "Chăracter",
+      "gen": "Chăractēris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Chăractēr-)."
+    },
+    {
+      "id": "l068_02",
+      "english": "Point",
+      "nom": "Punctum",
+      "gen": "Punctī",
+      "gender": "n",
+      "derivatives": [
+        "punctuation"
+      ],
+      "note": "2nd-declension neuter noun (stem Punct-)."
+    },
+    {
+      "id": "l068_03",
+      "english": "Period",
+      "nom": "Pĕrĭŏdus",
+      "gen": "Pĕrĭŏdī",
+      "gender": "f",
+      "derivatives": [
+        "period"
+      ],
+      "note": "2nd-declension feminine noun (stem Pĕrĭŏd-)."
+    },
+    {
+      "id": "l068_04",
+      "english": "Letter",
+      "nom": "Lĭtĕra",
+      "gen": "Lĭtĕrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Lĭtĕr-)."
+    },
+    {
+      "id": "l068_05",
+      "english": "Syllable",
+      "nom": "Syllăba",
+      "gen": "Syllăbae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Syllăb-)."
+    },
+    {
+      "id": "l068_06",
+      "english": "Word",
+      "nom": "Vŏcābŭlum",
+      "gen": "Vŏcābŭlī",
+      "gender": "n",
+      "derivatives": [
+        "vocabulary"
+      ],
+      "note": "2nd-declension neuter noun (stem Vŏcābŭl-)."
+    },
+    {
+      "id": "l068_07",
+      "english": "Sentence",
+      "nom": "Sententia",
+      "gen": "Sententiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Sententi-)."
+    },
+    {
+      "id": "l068_08",
+      "english": "Accent",
+      "nom": "Accentus",
+      "gen": "Accentūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Accent-)."
+    },
+    {
+      "id": "l068_09",
+      "english": "Figure",
+      "nom": "Fĭgūra",
+      "gen": "Fĭgūrae",
+      "gender": "f",
+      "derivatives": [
+        "figure"
+      ],
+      "note": "1st-declension feminine noun (stem Fĭgūr-)."
+    },
+    {
+      "id": "l068_10",
+      "english": "Lesson",
+      "nom": "Lectio",
+      "gen": "Lectiōnis",
+      "gender": "f",
+      "derivatives": [
+        "lecture"
+      ],
+      "note": "3rd-declension feminine noun (stem Lectiōn-)."
+    },
+    {
+      "id": "l068_11",
+      "english": "Construing",
+      "nom": "Interprĕtātio",
+      "gen": "Interprĕtātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "interpretation"
+      ],
+      "note": "3rd-declension feminine noun (stem Interprĕtātiōn-)."
+    },
+    {
+      "id": "l068_12",
+      "english": "Parsing",
+      "nom": "Exāmĭnātio",
+      "gen": "Exāmĭnātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "examination"
+      ],
+      "note": "3rd-declension feminine noun (stem Exāmĭnātiōn-)."
+    },
+    {
+      "id": "l068_13",
+      "english": "Rule",
+      "nom": "Rēgŭla",
+      "gen": "Rēgŭlae",
+      "gender": "f",
+      "derivatives": [
+        "regular"
+      ],
+      "note": "1st-declension feminine noun (stem Rēgŭl-)."
+    },
+    {
+      "id": "l068_14",
+      "english": "Exception",
+      "nom": "Exceptio",
+      "gen": "Exceptiōnis",
+      "gender": "f",
+      "derivatives": [
+        "exception"
+      ],
+      "note": "3rd-declension feminine noun (stem Exceptiōn-)."
+    },
+    {
+      "id": "l068_15",
+      "english": "Exercise",
+      "nom": "Exercĭtium",
+      "gen": "Exercĭtiī",
+      "gender": "n",
+      "derivatives": [
+        "exercise"
+      ],
+      "note": "2nd-declension neuter noun (stem Exercĭt-)."
+    },
+    {
+      "id": "l068_16",
+      "english": "Theme",
+      "nom": "Thēma",
+      "gen": "Thēmătis",
+      "gender": "n",
+      "derivatives": [
+        "theme"
+      ],
+      "note": "3rd-declension neuter noun (stem Thēmăt-)."
+    }
+  ]
+}

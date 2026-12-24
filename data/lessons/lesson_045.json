@@ -1,0 +1,150 @@
+{
+  "id": "lesson_045",
+  "lessonNumber": 45,
+  "title": "Of the Faculties of the Soul (Part 1)",
+  "city": "Carthago",
+  "province": "Africa",
+  "entries": [
+    {
+      "id": "l045_01",
+      "english": "Sight",
+      "nom": "Vīsus",
+      "gen": "Vīsūs",
+      "gender": "m",
+      "derivatives": [
+        "vision",
+        "visible"
+      ],
+      "note": "4th-declension masculine noun (stem Vīs-)."
+    },
+    {
+      "id": "l045_02",
+      "english": "Light",
+      "nom": "Lux",
+      "gen": "Lūcis",
+      "gender": "f",
+      "derivatives": [
+        "lucid"
+      ],
+      "note": "3rd-declension feminine noun (stem Lūc-)."
+    },
+    {
+      "id": "l045_03",
+      "english": "Darkness",
+      "nom": "Tĕnĕbrae",
+      "gen": "Tĕnĕbrārum",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l045_04",
+      "english": "Shadow",
+      "nom": "Umbra",
+      "gen": "Umbrae",
+      "gender": "f",
+      "derivatives": [
+        "umbrella"
+      ],
+      "note": "1st-declension feminine noun (stem Umbr-)."
+    },
+    {
+      "id": "l045_05",
+      "english": "Colour",
+      "nom": "Cŏlor",
+      "gen": "Cŏlōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Cŏlōr-)."
+    },
+    {
+      "id": "l045_06",
+      "english": "White",
+      "nom": "Albus",
+      "gen": "Alba, Album",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Albus, Alba, Album)."
+    },
+    {
+      "id": "l045_07",
+      "english": "Black",
+      "nom": "Nĭger",
+      "gen": "Nĭgra, Nĭgrum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Nĭger, Nĭgra, Nĭgrum)."
+    },
+    {
+      "id": "l045_08",
+      "english": "Gray",
+      "nom": "Cānus",
+      "gen": "Cāna, Cānum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Cānus, Cāna, Cānum)."
+    },
+    {
+      "id": "l045_09",
+      "english": "Red",
+      "nom": "Rŭber",
+      "gen": "Rŭbra, Rŭbrum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Rŭber, Rŭbra, Rŭbrum)."
+    },
+    {
+      "id": "l045_10",
+      "english": "Yellow",
+      "nom": "Flāvus",
+      "gen": "Flāva, Flāvum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Flāvus, Flāva, Flāvum)."
+    },
+    {
+      "id": "l045_11",
+      "english": "Blue",
+      "nom": "Cærŭleus",
+      "gen": "Cærŭlea, Cærŭleum",
+      "gender": "adj",
+      "derivatives": [
+        "cerulean"
+      ],
+      "note": "Latin adjective (Cærŭleus, Cærŭlea, Cærŭleum)."
+    },
+    {
+      "id": "l045_12",
+      "english": "Purple",
+      "nom": "Purpŭreus",
+      "gen": "Purpŭrea, Purpŭreum",
+      "gender": "adj",
+      "derivatives": [
+        "purple"
+      ],
+      "note": "Latin adjective (Purpŭreus, Purpŭrea, Purpŭreum)."
+    },
+    {
+      "id": "l045_13",
+      "english": "Brown",
+      "nom": "Fuscus",
+      "gen": "Fusca, Fuscum",
+      "gender": "adj",
+      "derivatives": [
+        "obfuscate"
+      ],
+      "note": "Latin adjective (Fuscus, Fusca, Fuscum)."
+    },
+    {
+      "id": "l045_14",
+      "english": "Parti-coloured",
+      "nom": "Discŏlor",
+      "gen": "Discŏlōris",
+      "gender": "adj",
+      "derivatives": [
+        "discolored"
+      ],
+      "note": "Latin adjective (Discŏlor, Discŏlōris)."
+    }
+  ]
+}

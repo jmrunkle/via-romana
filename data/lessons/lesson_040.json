@@ -1,0 +1,164 @@
+{
+  "id": "lesson_040",
+  "lessonNumber": 40,
+  "title": "Of God (Part 1)",
+  "city": "Pompeii",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l040_01",
+      "english": "God",
+      "nom": "Deus",
+      "gen": "Deī",
+      "gender": "m",
+      "derivatives": [
+        "deity",
+        "divine"
+      ],
+      "note": "5th-declension masculine noun (stem De-)."
+    },
+    {
+      "id": "l040_02",
+      "english": "Godhead",
+      "nom": "Deĭtas",
+      "gen": "Deĭtātis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Deĭtāt-)."
+    },
+    {
+      "id": "l040_03",
+      "english": "Lord",
+      "nom": "Dŏmĭnus",
+      "gen": "Dŏmĭnī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Dŏmĭn-)."
+    },
+    {
+      "id": "l040_04",
+      "english": "Lordship",
+      "nom": "Dŏmĭnium",
+      "gen": "Dŏmĭniī",
+      "gender": "n",
+      "derivatives": [
+        "dominion",
+        "domain"
+      ],
+      "note": "2nd-declension neuter noun (stem Dŏmĭn-)."
+    },
+    {
+      "id": "l040_05",
+      "english": "Attribute",
+      "nom": "Attrĭbūtum",
+      "gen": "Attrĭbūtī",
+      "gender": "n",
+      "derivatives": [
+        "attribute"
+      ],
+      "note": "2nd-declension neuter noun (stem Attrĭbūt-)."
+    },
+    {
+      "id": "l040_06",
+      "english": "Infinite",
+      "nom": "Infīnītus",
+      "gen": "Infīnītī",
+      "gender": "m",
+      "derivatives": [
+        "infinite"
+      ],
+      "note": "2nd-declension masculine noun (stem Infīnīt-)."
+    },
+    {
+      "id": "l040_07",
+      "english": "Eternal",
+      "nom": "Æternus",
+      "gen": "Æternī",
+      "gender": "m",
+      "derivatives": [
+        "eternal",
+        "eternity"
+      ],
+      "note": "2nd-declension masculine noun (stem Ætern-)."
+    },
+    {
+      "id": "l040_08",
+      "english": "Blessed",
+      "nom": "Beātus",
+      "gen": "Beātī",
+      "gender": "m",
+      "derivatives": [
+        "beatitude",
+        "beatify"
+      ],
+      "note": "2nd-declension masculine noun (stem Beāt-)."
+    },
+    {
+      "id": "l040_09",
+      "english": "Perfect",
+      "nom": "Perfectus",
+      "gen": "Perfectī",
+      "gender": "m",
+      "derivatives": [
+        "perfect"
+      ],
+      "note": "2nd-declension masculine noun (stem Perfect-)."
+    },
+    {
+      "id": "l040_10",
+      "english": "Simple",
+      "nom": "Simplex",
+      "gen": "Simplĭcis",
+      "gender": "m",
+      "derivatives": [
+        "simple",
+        "simplicity"
+      ],
+      "note": "3rd-declension masculine noun (stem Simplĭc-)."
+    },
+    {
+      "id": "l040_11",
+      "english": "Immutable",
+      "nom": "Immūtābĭlis",
+      "gen": "Immūtābĭlis",
+      "gender": "m",
+      "derivatives": [
+        "immutable"
+      ],
+      "note": "3rd-declension masculine noun (stem Immūtābĭl-)."
+    },
+    {
+      "id": "l040_12",
+      "english": "Incomprehensible",
+      "nom": "Incomprĕhensĭbĭlis",
+      "gen": "Incomprĕhensĭbĭlis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Incomprĕhensĭbĭl-)."
+    },
+    {
+      "id": "l040_13",
+      "english": "Essence",
+      "nom": "Essentia",
+      "gen": "Essentiae",
+      "gender": "f",
+      "derivatives": [
+        "essence",
+        "essential"
+      ],
+      "note": "1st-declension feminine noun (stem Essenti-)."
+    },
+    {
+      "id": "l040_14",
+      "english": "Unity",
+      "nom": "Ūnĭtas",
+      "gen": "Ūnĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "unity",
+        "unite"
+      ],
+      "note": "3rd-declension feminine noun (stem Ūnĭtāt-)."
+    }
+  ]
+}

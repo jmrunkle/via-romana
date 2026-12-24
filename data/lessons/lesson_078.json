@@ -1,0 +1,179 @@
+{
+  "id": "lesson_078",
+  "lessonNumber": 78,
+  "title": "Of Husbandry and Country Affairs (Part 3)",
+  "city": "Massilia",
+  "province": "Gallia",
+  "entries": [
+    {
+      "id": "l078_01",
+      "english": "Granary",
+      "nom": "Grānārium",
+      "gen": "Grānāriī",
+      "gender": "n",
+      "derivatives": [
+        "granary"
+      ],
+      "note": "2nd-declension neuter noun (stem Grānār-)."
+    },
+    {
+      "id": "l078_02",
+      "english": "Bread-corn",
+      "nom": "Frūmentum",
+      "gen": "Frūmentī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Frūment-)."
+    },
+    {
+      "id": "l078_03",
+      "english": "Pasture",
+      "nom": "Pascuum",
+      "gen": "Pascuī",
+      "gender": "n",
+      "derivatives": [
+        "pasture",
+        "pastor"
+      ],
+      "note": "2nd-declension neuter noun (stem Pascu-)."
+    },
+    {
+      "id": "l078_04",
+      "english": "Meadow",
+      "nom": "Prātum",
+      "gen": "Prātī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Prāt-)."
+    },
+    {
+      "id": "l078_05",
+      "english": "Hay",
+      "nom": "Fœnum",
+      "gen": "Fœnī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Fœn-)."
+    },
+    {
+      "id": "l078_06",
+      "english": "Rake",
+      "nom": "Rastrum",
+      "gen": "Rastrī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Rastr-)."
+    },
+    {
+      "id": "l078_07",
+      "english": "Fork",
+      "nom": "Furca",
+      "gen": "Furcae",
+      "gender": "f",
+      "derivatives": [
+        "fork"
+      ],
+      "note": "1st-declension feminine noun (stem Furc-)."
+    },
+    {
+      "id": "l078_08",
+      "english": "Garden",
+      "nom": "Hortus",
+      "gen": "Hortī",
+      "gender": "m",
+      "derivatives": [
+        "horticulture"
+      ],
+      "note": "2nd-declension masculine noun (stem Hort-)."
+    },
+    {
+      "id": "l078_09",
+      "english": "Gardener",
+      "nom": "Hortŭlānus",
+      "gen": "Hortŭlānī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Hortŭlān-)."
+    },
+    {
+      "id": "l078_10",
+      "english": "Garden of Pleasure",
+      "nom": "Părădīsus",
+      "gen": "Părădīsī",
+      "gender": "m",
+      "derivatives": [
+        "paradise"
+      ],
+      "note": "2nd-declension masculine noun (stem Părădīs-)."
+    },
+    {
+      "id": "l078_11",
+      "english": "Orchard",
+      "nom": "Pōmārium",
+      "gen": "Pōmāriī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Pōmār-)."
+    },
+    {
+      "id": "l078_12",
+      "english": "Wall",
+      "nom": "Mūrus",
+      "gen": "Mūrī",
+      "gender": "m",
+      "derivatives": [
+        "mural"
+      ],
+      "note": "2nd-declension masculine noun (stem Mūr-)."
+    },
+    {
+      "id": "l078_13",
+      "english": "Hedge",
+      "nom": "Sēpes",
+      "gen": "Sēpis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Sēp-)."
+    },
+    {
+      "id": "l078_14",
+      "english": "Ditch",
+      "nom": "Fossa",
+      "gen": "Fossae",
+      "gender": "f",
+      "derivatives": [
+        "fossil"
+      ],
+      "note": "1st-declension feminine noun (stem Foss-)."
+    },
+    {
+      "id": "l078_15",
+      "english": "Spade",
+      "nom": "Lĭgo",
+      "gen": "Lĭgōnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Lĭgōn-)."
+    },
+    {
+      "id": "l078_16",
+      "english": "Wood",
+      "nom": "Sylva",
+      "gen": "Sylvae",
+      "gender": "f",
+      "derivatives": [
+        "sylvan"
+      ],
+      "note": "1st-declension feminine noun (stem Sylv-)."
+    },
+    {
+      "id": "l078_17",
+      "english": "Grove",
+      "nom": "Lūcus",
+      "gen": "Lūcī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Lūc-)."
+    }
+  ]
+}

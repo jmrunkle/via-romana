@@ -1,0 +1,172 @@
+{
+  "id": "lesson_029",
+  "lessonNumber": 29,
+  "title": "Of Meat (Part 4)",
+  "city": "Capua",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l029_01",
+      "english": "Beef",
+      "nom": "Căro Bŏvīna",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [
+        "bovine",
+        "veal",
+        "ovine",
+        "pork"
+      ],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l029_02",
+      "english": "Veal",
+      "nom": "Căro Vĭtŭlīna",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [
+        "porcine",
+        "feral",
+        "toast",
+        "fry"
+      ],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l029_03",
+      "english": "Mutton",
+      "nom": "Căro Ŏvīna",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l029_04",
+      "english": "Lamb",
+      "nom": "Căro Agnīna",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l029_05",
+      "english": "Pork",
+      "nom": "Căro Porcīna",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l029_06",
+      "english": "Venison",
+      "nom": "Căro Fĕrīna",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l029_07",
+      "english": "Bacon",
+      "nom": "Lardum",
+      "gen": "Lardī",
+      "gender": "n",
+      "derivatives": [
+        "lard"
+      ],
+      "note": "2nd-declension neuter noun (stem Lard-)."
+    },
+    {
+      "id": "l029_08",
+      "english": "Roast Meat",
+      "nom": "Căro Assa",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l029_09",
+      "english": "Boiled Meat",
+      "nom": "Căro Ēlixa",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l029_10",
+      "english": "Broiled Meat",
+      "nom": "Căro Tosta",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l029_11",
+      "english": "Fried Meat",
+      "nom": "Căro Frixa",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l029_12",
+      "english": "Sallet",
+      "nom": "Ăcētārium",
+      "gen": "Ăcētāriī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Ăcētār-)."
+    },
+    {
+      "id": "l029_13",
+      "english": "Vinegar",
+      "nom": "Ăcētum",
+      "gen": "Ăcētī",
+      "gender": "n",
+      "derivatives": [
+        "acetic"
+      ],
+      "note": "2nd-declension neuter noun (stem Ăcēt-)."
+    },
+    {
+      "id": "l029_14",
+      "english": "Oil",
+      "nom": "Ŏleum",
+      "gen": "Ŏleī",
+      "gender": "n",
+      "derivatives": [
+        "oil"
+      ],
+      "note": "5th-declension neuter noun (stem Ŏl-)."
+    },
+    {
+      "id": "l029_15",
+      "english": "Sauce",
+      "nom": "Intinctus",
+      "gen": "Intinctūs",
+      "gender": "m",
+      "derivatives": [
+        "tint",
+        "tincture"
+      ],
+      "note": "4th-declension masculine noun (stem Intinct-)."
+    },
+    {
+      "id": "l029_16",
+      "english": "Pickle",
+      "nom": "Mūria",
+      "gen": "Mūriae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Mūri-)."
+    }
+  ]
+}

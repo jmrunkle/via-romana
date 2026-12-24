@@ -1,0 +1,189 @@
+{
+  "id": "lesson_051",
+  "lessonNumber": 51,
+  "title": "Of Moral Virtues and Vices (Part 1)",
+  "city": "Carthago",
+  "province": "Africa",
+  "entries": [
+    {
+      "id": "l051_01",
+      "english": "Virtue",
+      "nom": "Virtus",
+      "gen": "Virtūtis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Virtūt-)."
+    },
+    {
+      "id": "l051_02",
+      "english": "Vice",
+      "nom": "Vĭtium",
+      "gen": "Vĭtiī",
+      "gender": "n",
+      "derivatives": [
+        "vice",
+        "vicious"
+      ],
+      "note": "2nd-declension neuter noun (stem Vĭt-)."
+    },
+    {
+      "id": "l051_03",
+      "english": "Godly",
+      "nom": "Pĭus",
+      "gen": "Pĭa, Pĭum",
+      "gender": "adj",
+      "derivatives": [
+        "pious"
+      ],
+      "note": "Latin adjective (Pĭus, Pĭa, Pĭum)."
+    },
+    {
+      "id": "l051_04",
+      "english": "Godliness",
+      "nom": "Pĭĕtas",
+      "gen": "Pĭĕtātis",
+      "gender": "f",
+      "derivatives": [
+        "piety",
+        "pity"
+      ],
+      "note": "3rd-declension feminine noun (stem Pĭĕtāt-)."
+    },
+    {
+      "id": "l051_05",
+      "english": "Ungodliness",
+      "nom": "Impĭĕtas",
+      "gen": "Impĭĕtātis",
+      "gender": "f",
+      "derivatives": [
+        "impiety"
+      ],
+      "note": "3rd-declension feminine noun (stem Impĭĕtāt-)."
+    },
+    {
+      "id": "l051_06",
+      "english": "Honest",
+      "nom": "Prŏbus",
+      "gen": "Prŏbī",
+      "gender": "m",
+      "derivatives": [
+        "prove",
+        "probe"
+      ],
+      "note": "2nd-declension masculine noun (stem Prŏb-)."
+    },
+    {
+      "id": "l051_07",
+      "english": "Honesty",
+      "nom": "Prŏbĭtas",
+      "gen": "Prŏbĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "probity"
+      ],
+      "note": "3rd-declension feminine noun (stem Prŏbĭtāt-)."
+    },
+    {
+      "id": "l051_08",
+      "english": "Good",
+      "nom": "Bŏnus",
+      "gen": "Bŏna, Bŏnum",
+      "gender": "adj",
+      "derivatives": [
+        "bounty"
+      ],
+      "note": "Latin adjective (Bŏnus, Bŏna, Bŏnum)."
+    },
+    {
+      "id": "l051_09",
+      "english": "Bad",
+      "nom": "Mălus",
+      "gen": "Măla, Mălum",
+      "gender": "adj",
+      "derivatives": [
+        "malice",
+        "malicious"
+      ],
+      "note": "Latin adjective (Mălus, Măla, Mălum)."
+    },
+    {
+      "id": "l051_10",
+      "english": "Manners",
+      "nom": "Mōres",
+      "gen": "Mōrum",
+      "gender": "m",
+      "derivatives": [
+        "moral",
+        "morality"
+      ],
+      "note": "Plural-only 3rd-declension masculine noun."
+    },
+    {
+      "id": "l051_11",
+      "english": "Custom",
+      "nom": "Consuētūdo",
+      "gen": "Consuētūdĭnis",
+      "gender": "f",
+      "derivatives": [
+        "custom",
+        "accustom"
+      ],
+      "note": "3rd-declension feminine noun (stem Consuētūdĭn-)."
+    },
+    {
+      "id": "l051_12",
+      "english": "Prosperity",
+      "nom": "Res Prospĕrae",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [
+        "prosper",
+        "prosperity",
+        "adversity"
+      ],
+      "note": "Plural-only feminine noun."
+    },
+    {
+      "id": "l051_13",
+      "english": "Adversity",
+      "nom": "Res Adversae",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only feminine noun."
+    },
+    {
+      "id": "l051_14",
+      "english": "Sin",
+      "nom": "Peccātum",
+      "gen": "Peccātī",
+      "gender": "n",
+      "derivatives": [
+        "impeccable"
+      ],
+      "note": "2nd-declension neuter noun (stem Peccāt-)."
+    },
+    {
+      "id": "l051_15",
+      "english": "Offence",
+      "nom": "Scandălum",
+      "gen": "Scandălī",
+      "gender": "n",
+      "derivatives": [
+        "scandal"
+      ],
+      "note": "2nd-declension neuter noun (stem Scandăl-)."
+    },
+    {
+      "id": "l051_16",
+      "english": "Oversight",
+      "nom": "Dēlictum",
+      "gen": "Dēlictī",
+      "gender": "n",
+      "derivatives": [
+        "delinquent"
+      ],
+      "note": "2nd-declension neuter noun (stem Dēlict-)."
+    }
+  ]
+}

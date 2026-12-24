@@ -1,0 +1,161 @@
+{
+  "id": "lesson_023",
+  "lessonNumber": 23,
+  "title": "Of Diseases (Part 2)",
+  "city": "Capua",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l023_01",
+      "english": "Small Pox",
+      "nom": "Văriŏlae",
+      "gen": "Văriŏlārum",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l023_02",
+      "english": "Consumption",
+      "nom": "Tābes",
+      "gen": "Tābis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Tāb-)."
+    },
+    {
+      "id": "l023_03",
+      "english": "Dropsy",
+      "nom": "Hydrops",
+      "gen": "Hydrōpis",
+      "gender": "m",
+      "derivatives": [
+        "dropsy"
+      ],
+      "note": "3rd-declension masculine noun (stem Hydrōp-)."
+    },
+    {
+      "id": "l023_04",
+      "english": "Falling Sickness",
+      "nom": "Ĕpĭlepsia",
+      "gen": "Ĕpĭlepsiae",
+      "gender": "f",
+      "derivatives": [
+        "epilepsy"
+      ],
+      "note": "1st-declension feminine noun (stem Ĕpĭlepsi-)."
+    },
+    {
+      "id": "l023_05",
+      "english": "Apoplexy",
+      "nom": "Ăpŏplexia",
+      "gen": "Ăpŏplexiae",
+      "gender": "f",
+      "derivatives": [
+        "apoplexy"
+      ],
+      "note": "1st-declension feminine noun (stem Ăpŏplexi-)."
+    },
+    {
+      "id": "l023_06",
+      "english": "Lethargy",
+      "nom": "Lēthargus",
+      "gen": "Lēthargī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Lētharg-)."
+    },
+    {
+      "id": "l023_07",
+      "english": "Amazedness",
+      "nom": "Stŭpor",
+      "gen": "Stŭpōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Stŭpōr-)."
+    },
+    {
+      "id": "l023_08",
+      "english": "Palsy",
+      "nom": "Părălysis",
+      "gen": "Părălysis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Părălys-)."
+    },
+    {
+      "id": "l023_09",
+      "english": "Numbness",
+      "nom": "Torpor",
+      "gen": "Torpōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Torpōr-)."
+    },
+    {
+      "id": "l023_10",
+      "english": "Cramp",
+      "nom": "Spasmus",
+      "gen": "Spasmī",
+      "gender": "m",
+      "derivatives": [
+        "spasm"
+      ],
+      "note": "2nd-declension masculine noun (stem Spasm-)."
+    },
+    {
+      "id": "l023_11",
+      "english": "Dizziness",
+      "nom": "Vertīgo",
+      "gen": "Vertīgĭnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Vertīgĭn-)."
+    },
+    {
+      "id": "l023_12",
+      "english": "Madness",
+      "nom": "Insānia",
+      "gen": "Insāniae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Insāni-)."
+    },
+    {
+      "id": "l023_13",
+      "english": "Dotage",
+      "nom": "Dēlīrium",
+      "gen": "Dēlīriī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Dēlīr-)."
+    },
+    {
+      "id": "l023_14",
+      "english": "Headache",
+      "nom": "Cĕphălalgia",
+      "gen": "Cĕphălalgiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Cĕphălalgi-)."
+    },
+    {
+      "id": "l023_15",
+      "english": "A Cold",
+      "nom": "Grăvēdo",
+      "gen": "Grăvēdĭnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Grăvēdĭn-)."
+    },
+    {
+      "id": "l023_16",
+      "english": "Cough",
+      "nom": "Tussis",
+      "gen": "Tussis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Tuss-)."
+    }
+  ]
+}

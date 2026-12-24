@@ -1,0 +1,152 @@
+{
+  "id": "lesson_003",
+  "lessonNumber": 3,
+  "title": "Of the Elements and Meteors (Part 2)",
+  "city": "Roma",
+  "province": "Italia",
+  "entries": [
+    {
+      "id": "l003_01",
+      "english": "Air",
+      "nom": "Aĕr",
+      "gen": "Aĕris",
+      "gender": "m",
+      "derivatives": [
+        "aerial"
+      ],
+      "note": "3rd-declension masculine noun (stem Aĕr-)."
+    },
+    {
+      "id": "l003_02",
+      "english": "Cloud",
+      "nom": "Nūbĕs",
+      "gen": "Nūbis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Nūb-)."
+    },
+    {
+      "id": "l003_03",
+      "english": "Mist",
+      "nom": "Něbŭla",
+      "gen": "Něbŭlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Něbŭl-)."
+    },
+    {
+      "id": "l003_04",
+      "english": "Shower",
+      "nom": "Imbĕr",
+      "gen": "Imbris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Imbr-)."
+    },
+    {
+      "id": "l003_05",
+      "english": "Rain",
+      "nom": "Plŭvia",
+      "gen": "Plŭviae",
+      "gender": "f",
+      "derivatives": [
+        "pluvial"
+      ],
+      "note": "1st-declension feminine noun (stem Plŭvi-)."
+    },
+    {
+      "id": "l003_06",
+      "english": "Rainbow",
+      "nom": "Iris",
+      "gen": "Irĭdis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Irĭd-)."
+    },
+    {
+      "id": "l003_07",
+      "english": "Drop",
+      "nom": "Gutta",
+      "gen": "Guttae",
+      "gender": "f",
+      "derivatives": [
+        "gutter"
+      ],
+      "note": "1st-declension feminine noun (stem Gutt-)."
+    },
+    {
+      "id": "l003_08",
+      "english": "Hail",
+      "nom": "Grando",
+      "gen": "Grandinis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Grandin-)."
+    },
+    {
+      "id": "l003_09",
+      "english": "Snow",
+      "nom": "Nix",
+      "gen": "Nivis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Niv-)."
+    },
+    {
+      "id": "l003_10",
+      "english": "Dew",
+      "nom": "Rōs",
+      "gen": "Rōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Rōr-)."
+    },
+    {
+      "id": "l003_11",
+      "english": "Frost",
+      "nom": "Gĕlŭ",
+      "gen": "indecl",
+      "gender": "n",
+      "derivatives": [
+        "detonate"
+      ],
+      "note": "Neuter noun."
+    },
+    {
+      "id": "l003_12",
+      "english": "Hoar-frost",
+      "nom": "Pruīna",
+      "gen": "Pruīnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Pruīn-)."
+    },
+    {
+      "id": "l003_13",
+      "english": "Ice",
+      "nom": "Glăciēs",
+      "gen": "Glăciēi",
+      "gender": "f",
+      "derivatives": [],
+      "note": "5th-declension feminine noun (stem Glăci-)."
+    },
+    {
+      "id": "l003_14",
+      "english": "Icicle",
+      "nom": "Stīria",
+      "gen": "Stīriae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Stīri-)."
+    },
+    {
+      "id": "l003_15",
+      "english": "Thunder",
+      "nom": "Tōnitrū",
+      "gen": "indecl",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Neuter noun."
+    }
+  ]
+}

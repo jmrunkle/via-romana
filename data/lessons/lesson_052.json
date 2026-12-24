@@ -1,0 +1,167 @@
+{
+  "id": "lesson_052",
+  "lessonNumber": 52,
+  "title": "Of Moral Virtues and Vices (Part 2)",
+  "city": "Carthago",
+  "province": "Africa",
+  "entries": [
+    {
+      "id": "l052_01",
+      "english": "Villainy or Wickedness",
+      "nom": "Scĕlus",
+      "gen": "Scĕlĕris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Scĕlĕr-)."
+    },
+    {
+      "id": "l052_02",
+      "english": "Happiness",
+      "nom": "Fēlīcĭtas",
+      "gen": "Fēlīcĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "felicity"
+      ],
+      "note": "3rd-declension feminine noun (stem Fēlīcĭtāt-)."
+    },
+    {
+      "id": "l052_03",
+      "english": "Misery",
+      "nom": "Mĭsĕria",
+      "gen": "Mĭsĕriae",
+      "gender": "f",
+      "derivatives": [
+        "misery",
+        "miserable"
+      ],
+      "note": "1st-declension feminine noun (stem Mĭsĕri-)."
+    },
+    {
+      "id": "l052_04",
+      "english": "Reward",
+      "nom": "Præmium",
+      "gen": "Præmiī",
+      "gender": "n",
+      "derivatives": [
+        "premium"
+      ],
+      "note": "2nd-declension neuter noun (stem Præm-)."
+    },
+    {
+      "id": "l052_05",
+      "english": "Punishment",
+      "nom": "Pœna",
+      "gen": "Pœnae",
+      "gender": "f",
+      "derivatives": [
+        "penal",
+        "penalty"
+      ],
+      "note": "1st-declension feminine noun (stem Pœn-)."
+    },
+    {
+      "id": "l052_06",
+      "english": "Temperance",
+      "nom": "Tempĕrantia",
+      "gen": "Tempĕrantiae",
+      "gender": "f",
+      "derivatives": [
+        "temperance",
+        "temper"
+      ],
+      "note": "1st-declension feminine noun (stem Tempĕranti-)."
+    },
+    {
+      "id": "l052_07",
+      "english": "Sobriety",
+      "nom": "Sōbrĭĕtas",
+      "gen": "Sōbrĭĕtātis",
+      "gender": "f",
+      "derivatives": [
+        "sober",
+        "sobriety"
+      ],
+      "note": "3rd-declension feminine noun (stem Sōbrĭĕtāt-)."
+    },
+    {
+      "id": "l052_08",
+      "english": "Glutton",
+      "nom": "Hēluo",
+      "gen": "Hēluōnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Hēluōn-)."
+    },
+    {
+      "id": "l052_09",
+      "english": "Gluttony",
+      "nom": "Inglŭviēs",
+      "gen": "Inglŭviēī",
+      "gender": "f",
+      "derivatives": [],
+      "note": "5th-declension feminine noun (stem Inglŭvi-)."
+    },
+    {
+      "id": "l052_10",
+      "english": "Drunkenness",
+      "nom": "Ēbrĭĕtas",
+      "gen": "Ēbrĭĕtātis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Ēbrĭĕtāt-)."
+    },
+    {
+      "id": "l052_11",
+      "english": "Drunken",
+      "nom": "Ēbrius",
+      "gen": "Ēbria, Ēbrium",
+      "gender": "adj",
+      "derivatives": [
+        "inebriated"
+      ],
+      "note": "Latin adjective (Ēbrius, Ēbria, Ēbrium)."
+    },
+    {
+      "id": "l052_12",
+      "english": "Cleanliness",
+      "nom": "Munditiēs",
+      "gen": "Munditiēī",
+      "gender": "f",
+      "derivatives": [],
+      "note": "5th-declension feminine noun (stem Munditi-)."
+    },
+    {
+      "id": "l052_13",
+      "english": "Chastity",
+      "nom": "Castĭtas",
+      "gen": "Castĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "chaste",
+        "chastity"
+      ],
+      "note": "3rd-declension feminine noun (stem Castĭtāt-)."
+    },
+    {
+      "id": "l052_14",
+      "english": "Lust",
+      "nom": "Lĭbīdo",
+      "gen": "Lĭbīdĭnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Lĭbīdĭn-)."
+    },
+    {
+      "id": "l052_15",
+      "english": "Adultery",
+      "nom": "Adultĕrium",
+      "gen": "Adultĕriī",
+      "gender": "n",
+      "derivatives": [
+        "adultery"
+      ],
+      "note": "2nd-declension neuter noun (stem Adultĕr-)."
+    }
+  ]
+}

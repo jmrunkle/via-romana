@@ -1,0 +1,133 @@
+{
+  "id": "lesson_042",
+  "lessonNumber": 42,
+  "title": "Of God (Part 3)",
+  "city": "Pompeii",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l042_01",
+      "english": "Incarnation",
+      "nom": "Incarnātio",
+      "gen": "Incarnātiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Incarnātiōn-)."
+    },
+    {
+      "id": "l042_02",
+      "english": "Conception",
+      "nom": "Conceptio",
+      "gen": "Conceptiōnis",
+      "gender": "f",
+      "derivatives": [
+        "conception",
+        "conceive"
+      ],
+      "note": "3rd-declension feminine noun (stem Conceptiōn-)."
+    },
+    {
+      "id": "l042_03",
+      "english": "Nativity",
+      "nom": "Nātīvĭtas",
+      "gen": "Nātīvĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "nativity",
+        "native"
+      ],
+      "note": "3rd-declension feminine noun (stem Nātīvĭtāt-)."
+    },
+    {
+      "id": "l042_04",
+      "english": "Temptation",
+      "nom": "Tentātio",
+      "gen": "Tentātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "temptation",
+        "tempt"
+      ],
+      "note": "3rd-declension feminine noun (stem Tentātiōn-)."
+    },
+    {
+      "id": "l042_05",
+      "english": "Transfiguration",
+      "nom": "Transfĭgūrātio",
+      "gen": "Transfĭgūrātiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Transfĭgūrātiōn-)."
+    },
+    {
+      "id": "l042_06",
+      "english": "The Cross",
+      "nom": "Crux",
+      "gen": "Crŭcis",
+      "gender": "f",
+      "derivatives": [
+        "cross",
+        "crucial",
+        "crusade",
+        "crucifixion"
+      ],
+      "note": "3rd-declension feminine noun (stem Crŭc-)."
+    },
+    {
+      "id": "l042_07",
+      "english": "Crucifixion",
+      "nom": "Crŭcĭfixio",
+      "gen": "Crŭcĭfixiōnis",
+      "gender": "f",
+      "derivatives": [
+        "crucifix"
+      ],
+      "note": "3rd-declension feminine noun (stem Crŭcĭfixiōn-)."
+    },
+    {
+      "id": "l042_08",
+      "english": "Miracle",
+      "nom": "Mīrācŭlum",
+      "gen": "Mīrācŭlī",
+      "gender": "n",
+      "derivatives": [
+        "miracle",
+        "admire"
+      ],
+      "note": "2nd-declension neuter noun (stem Mīrācŭl-)."
+    },
+    {
+      "id": "l042_09",
+      "english": "Resurrection",
+      "nom": "Rĕsurrectio",
+      "gen": "Rĕsurrectiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Rĕsurrectiōn-)."
+    },
+    {
+      "id": "l042_10",
+      "english": "Ascension",
+      "nom": "Ascensio",
+      "gen": "Ascensiōnis",
+      "gender": "f",
+      "derivatives": [
+        "ascension",
+        "ascend"
+      ],
+      "note": "3rd-declension feminine noun (stem Ascensiōn-)."
+    },
+    {
+      "id": "l042_11",
+      "english": "Intercession",
+      "nom": "Intercessio",
+      "gen": "Intercessiōnis",
+      "gender": "f",
+      "derivatives": [
+        "intercession",
+        "intercede"
+      ],
+      "note": "3rd-declension feminine noun (stem Intercessiōn-)."
+    }
+  ]
+}

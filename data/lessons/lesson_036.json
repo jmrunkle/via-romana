@@ -1,0 +1,166 @@
+{
+  "id": "lesson_036",
+  "lessonNumber": 36,
+  "title": "Of Buildings (Part 3)",
+  "city": "Pompeii",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l036_01",
+      "english": "Hall",
+      "nom": "Aula",
+      "gen": "Aulae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Aul-)."
+    },
+    {
+      "id": "l036_02",
+      "english": "Kitchen",
+      "nom": "Cŭlīna",
+      "gen": "Cŭlīnae",
+      "gender": "f",
+      "derivatives": [
+        "culinary"
+      ],
+      "note": "1st-declension feminine noun (stem Cŭlīn-)."
+    },
+    {
+      "id": "l036_03",
+      "english": "Dining-room",
+      "nom": "Pransōrium",
+      "gen": "Pransōriī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Pransōr-)."
+    },
+    {
+      "id": "l036_04",
+      "english": "Bedchamber",
+      "nom": "Cŭbĭcŭlum",
+      "gen": "Cŭbĭcŭlī",
+      "gender": "n",
+      "derivatives": [
+        "cubicle"
+      ],
+      "note": "2nd-declension neuter noun (stem Cŭbĭcŭl-)."
+    },
+    {
+      "id": "l036_05",
+      "english": "Inner Room",
+      "nom": "Pĕnĕtrāle",
+      "gen": "Pĕnĕtrālis",
+      "gender": "n",
+      "derivatives": [
+        "penetrate"
+      ],
+      "note": "3rd-declension neuter noun (stem Pĕnĕtrāl-)."
+    },
+    {
+      "id": "l036_06",
+      "english": "Closet",
+      "nom": "Conclāve",
+      "gen": "Conclāvis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Conclāv-)."
+    },
+    {
+      "id": "l036_07",
+      "english": "Study",
+      "nom": "Mūsēum",
+      "gen": "Mūsēī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "5th-declension neuter noun (stem Mūs-)."
+    },
+    {
+      "id": "l036_08",
+      "english": "Privy",
+      "nom": "Lātrīna",
+      "gen": "Lātrīnae",
+      "gender": "f",
+      "derivatives": [
+        "latrine"
+      ],
+      "note": "1st-declension feminine noun (stem Lātrīn-)."
+    },
+    {
+      "id": "l036_09",
+      "english": "Cellar",
+      "nom": "Cella",
+      "gen": "Cellae",
+      "gender": "f",
+      "derivatives": [
+        "cell",
+        "cellar"
+      ],
+      "note": "1st-declension feminine noun (stem Cell-)."
+    },
+    {
+      "id": "l036_10",
+      "english": "Buttery or Store-house",
+      "nom": "Promptuārium",
+      "gen": "Promptuāriī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Promptuār-)."
+    },
+    {
+      "id": "l036_11",
+      "english": "Larder",
+      "nom": "Carnārium",
+      "gen": "Carnāriī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Carnār-)."
+    },
+    {
+      "id": "l036_12",
+      "english": "Garret or Upper Room",
+      "nom": "Cœnācŭlum",
+      "gen": "Cœnācŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Cœnācŭl-)."
+    },
+    {
+      "id": "l036_13",
+      "english": "Gallery",
+      "nom": "Pergŭla",
+      "gen": "Pergŭlae",
+      "gender": "f",
+      "derivatives": [
+        "pergola"
+      ],
+      "note": "1st-declension feminine noun (stem Pergŭl-)."
+    },
+    {
+      "id": "l036_14",
+      "english": "Bake-house",
+      "nom": "Pistrīnum",
+      "gen": "Pistrīnī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Pistrīn-)."
+    },
+    {
+      "id": "l036_15",
+      "english": "Mill",
+      "nom": "Mŏla",
+      "gen": "Mŏlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Mŏl-)."
+    },
+    {
+      "id": "l036_16",
+      "english": "Pigeon-house",
+      "nom": "Cŏlumbārium",
+      "gen": "Cŏlumbāriī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Cŏlumbār-)."
+    }
+  ]
+}

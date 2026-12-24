@@ -134,20 +134,839 @@
     {
       "id": "lesson_002",
       "lessonNumber": 2,
-      "title": "Of the Elements",
+      "title": "Of the Elements and Meteors (Part 1)",
+      "city": "Roma",
+      "province": "Italia",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_002.json"
+    },
+    {
+      "id": "lesson_003",
+      "lessonNumber": 3,
+      "title": "Of the Elements and Meteors (Part 2)",
+      "city": "Roma",
+      "province": "Italia",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_003.json"
+    },
+    {
+      "id": "lesson_004",
+      "lessonNumber": 4,
+      "title": "Of the Elements and Meteors (Part 3)",
       "city": "Roma",
       "province": "Italia",
       "entryCount": 14,
-      "file": "data/lessons/lesson_002.json"
+      "file": "data/lessons/lesson_004.json"
+    },
+    {
+      "id": "lesson_005",
+      "lessonNumber": 5,
+      "title": "Of the Elements and Meteors (Part 4)",
+      "city": "Roma",
+      "province": "Italia",
+      "entryCount": 12,
+      "file": "data/lessons/lesson_005.json"
+    },
+    {
+      "id": "lesson_006",
+      "lessonNumber": 6,
+      "title": "Of the Elements and Meteors (Part 5)",
+      "city": "Roma",
+      "province": "Italia",
+      "entryCount": 13,
+      "file": "data/lessons/lesson_006.json"
+    },
+    {
+      "id": "lesson_007",
+      "lessonNumber": 7,
+      "title": "Of the Elements and Meteors (Part 6)",
+      "city": "Roma",
+      "province": "Italia",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_007.json"
+    },
+    {
+      "id": "lesson_008",
+      "lessonNumber": 8,
+      "title": "Of Stones and Metals (Part 1)",
+      "city": "Roma",
+      "province": "Italia",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_008.json"
+    },
+    {
+      "id": "lesson_009",
+      "lessonNumber": 9,
+      "title": "Of Stones and Metals (Part 2)",
+      "city": "Roma",
+      "province": "Italia",
+      "entryCount": 12,
+      "file": "data/lessons/lesson_009.json"
+    },
+    {
+      "id": "lesson_010",
+      "lessonNumber": 10,
+      "title": "Of the Parts of Man's Body (Part 1)",
+      "city": "Roma",
+      "province": "Italia",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_010.json"
+    },
+    {
+      "id": "lesson_011",
+      "lessonNumber": 11,
+      "title": "Of the Parts of Man's Body (Part 2)",
+      "city": "Roma",
+      "province": "Italia",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_011.json"
     },
     {
       "id": "lesson_012",
       "lessonNumber": 12,
-      "title": "Of Waters & the Sea",
+      "title": "Of the Parts of Man's Body (Part 3)",
       "city": "Ostia",
       "province": "Latium",
-      "entryCount": 12,
+      "entryCount": 15,
       "file": "data/lessons/lesson_012.json"
+    },
+    {
+      "id": "lesson_013",
+      "lessonNumber": 13,
+      "title": "Of the Parts of Man's Body (Part 4)",
+      "city": "Ostia",
+      "province": "Latium",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_013.json"
+    },
+    {
+      "id": "lesson_014",
+      "lessonNumber": 14,
+      "title": "Of the Parts of Man's Body (Part 5)",
+      "city": "Ostia",
+      "province": "Latium",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_014.json"
+    },
+    {
+      "id": "lesson_015",
+      "lessonNumber": 15,
+      "title": "Of the Parts of Man's Body (Part 6)",
+      "city": "Ostia",
+      "province": "Latium",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_015.json"
+    },
+    {
+      "id": "lesson_016",
+      "lessonNumber": 16,
+      "title": "Of the Parts of Man's Body (Part 7)",
+      "city": "Ostia",
+      "province": "Latium",
+      "entryCount": 19,
+      "file": "data/lessons/lesson_016.json"
+    },
+    {
+      "id": "lesson_017",
+      "lessonNumber": 17,
+      "title": "Of the Parts of Man's Body (Part 8)",
+      "city": "Ostia",
+      "province": "Latium",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_017.json"
+    },
+    {
+      "id": "lesson_018",
+      "lessonNumber": 18,
+      "title": "Of Some Accidents of the Body (Part 1)",
+      "city": "Ostia",
+      "province": "Latium",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_018.json"
+    },
+    {
+      "id": "lesson_019",
+      "lessonNumber": 19,
+      "title": "Of Some Accidents of the Body (Part 2)",
+      "city": "Ostia",
+      "province": "Latium",
+      "entryCount": 14,
+      "file": "data/lessons/lesson_019.json"
+    },
+    {
+      "id": "lesson_020",
+      "lessonNumber": 20,
+      "title": "Of Some Accidents of the Body (Part 3)",
+      "city": "Ostia",
+      "province": "Latium",
+      "entryCount": 13,
+      "file": "data/lessons/lesson_020.json"
+    },
+    {
+      "id": "lesson_021",
+      "lessonNumber": 21,
+      "title": "Of Some Accidents of the Body (Part 4)",
+      "city": "Ostia",
+      "province": "Latium",
+      "entryCount": 10,
+      "file": "data/lessons/lesson_021.json"
+    },
+    {
+      "id": "lesson_022",
+      "lessonNumber": 22,
+      "title": "Of Diseases (Part 1)",
+      "city": "Capua",
+      "province": "Campania",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_022.json"
+    },
+    {
+      "id": "lesson_023",
+      "lessonNumber": 23,
+      "title": "Of Diseases (Part 2)",
+      "city": "Capua",
+      "province": "Campania",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_023.json"
+    },
+    {
+      "id": "lesson_024",
+      "lessonNumber": 24,
+      "title": "Of Diseases (Part 3)",
+      "city": "Capua",
+      "province": "Campania",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_024.json"
+    },
+    {
+      "id": "lesson_025",
+      "lessonNumber": 25,
+      "title": "Of Diseases (Part 4)",
+      "city": "Capua",
+      "province": "Campania",
+      "entryCount": 14,
+      "file": "data/lessons/lesson_025.json"
+    },
+    {
+      "id": "lesson_026",
+      "lessonNumber": 26,
+      "title": "Of Meat (Part 1)",
+      "city": "Capua",
+      "province": "Campania",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_026.json"
+    },
+    {
+      "id": "lesson_027",
+      "lessonNumber": 27,
+      "title": "Of Meat (Part 2)",
+      "city": "Capua",
+      "province": "Campania",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_027.json"
+    },
+    {
+      "id": "lesson_028",
+      "lessonNumber": 28,
+      "title": "Of Meat (Part 3)",
+      "city": "Capua",
+      "province": "Campania",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_028.json"
+    },
+    {
+      "id": "lesson_029",
+      "lessonNumber": 29,
+      "title": "Of Meat (Part 4)",
+      "city": "Capua",
+      "province": "Campania",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_029.json"
+    },
+    {
+      "id": "lesson_030",
+      "lessonNumber": 30,
+      "title": "Of Drink",
+      "city": "Capua",
+      "province": "Campania",
+      "entryCount": 18,
+      "file": "data/lessons/lesson_030.json"
+    },
+    {
+      "id": "lesson_031",
+      "lessonNumber": 31,
+      "title": "Of Apparel (Part 1)",
+      "city": "Capua",
+      "province": "Campania",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_031.json"
+    },
+    {
+      "id": "lesson_032",
+      "lessonNumber": 32,
+      "title": "Of Apparel (Part 2)",
+      "city": "Pompeii",
+      "province": "Campania",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_032.json"
+    },
+    {
+      "id": "lesson_033",
+      "lessonNumber": 33,
+      "title": "Of Apparel (Part 3)",
+      "city": "Pompeii",
+      "province": "Campania",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_033.json"
+    },
+    {
+      "id": "lesson_034",
+      "lessonNumber": 34,
+      "title": "Of Buildings (Part 1)",
+      "city": "Pompeii",
+      "province": "Campania",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_034.json"
+    },
+    {
+      "id": "lesson_035",
+      "lessonNumber": 35,
+      "title": "Of Buildings (Part 2)",
+      "city": "Pompeii",
+      "province": "Campania",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_035.json"
+    },
+    {
+      "id": "lesson_036",
+      "lessonNumber": 36,
+      "title": "Of Buildings (Part 3)",
+      "city": "Pompeii",
+      "province": "Campania",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_036.json"
+    },
+    {
+      "id": "lesson_037",
+      "lessonNumber": 37,
+      "title": "Of Buildings (Part 4)",
+      "city": "Pompeii",
+      "province": "Campania",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_037.json"
+    },
+    {
+      "id": "lesson_038",
+      "lessonNumber": 38,
+      "title": "Of Buildings (Part 5)",
+      "city": "Pompeii",
+      "province": "Campania",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_038.json"
+    },
+    {
+      "id": "lesson_039",
+      "lessonNumber": 39,
+      "title": "Of Buildings (Part 6)",
+      "city": "Pompeii",
+      "province": "Campania",
+      "entryCount": 12,
+      "file": "data/lessons/lesson_039.json"
+    },
+    {
+      "id": "lesson_040",
+      "lessonNumber": 40,
+      "title": "Of God (Part 1)",
+      "city": "Pompeii",
+      "province": "Campania",
+      "entryCount": 14,
+      "file": "data/lessons/lesson_040.json"
+    },
+    {
+      "id": "lesson_041",
+      "lessonNumber": 41,
+      "title": "Of God (Part 2)",
+      "city": "Pompeii",
+      "province": "Campania",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_041.json"
+    },
+    {
+      "id": "lesson_042",
+      "lessonNumber": 42,
+      "title": "Of God (Part 3)",
+      "city": "Pompeii",
+      "province": "Campania",
+      "entryCount": 11,
+      "file": "data/lessons/lesson_042.json"
+    },
+    {
+      "id": "lesson_043",
+      "lessonNumber": 43,
+      "title": "Of God (Part 4)",
+      "city": "Carthago",
+      "province": "Africa",
+      "entryCount": 12,
+      "file": "data/lessons/lesson_043.json"
+    },
+    {
+      "id": "lesson_044",
+      "lessonNumber": 44,
+      "title": "Of Created Spirits",
+      "city": "Carthago",
+      "province": "Africa",
+      "entryCount": 13,
+      "file": "data/lessons/lesson_044.json"
+    },
+    {
+      "id": "lesson_045",
+      "lessonNumber": 45,
+      "title": "Of the Faculties of the Soul (Part 1)",
+      "city": "Carthago",
+      "province": "Africa",
+      "entryCount": 14,
+      "file": "data/lessons/lesson_045.json"
+    },
+    {
+      "id": "lesson_046",
+      "lessonNumber": 46,
+      "title": "Of the Faculties of the Soul (Part 2)",
+      "city": "Carthago",
+      "province": "Africa",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_046.json"
+    },
+    {
+      "id": "lesson_047",
+      "lessonNumber": 47,
+      "title": "Of the Faculties of the Soul (Part 3)",
+      "city": "Carthago",
+      "province": "Africa",
+      "entryCount": 19,
+      "file": "data/lessons/lesson_047.json"
+    },
+    {
+      "id": "lesson_048",
+      "lessonNumber": 48,
+      "title": "Of the Faculties of the Soul (Part 4)",
+      "city": "Carthago",
+      "province": "Africa",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_048.json"
+    },
+    {
+      "id": "lesson_049",
+      "lessonNumber": 49,
+      "title": "Of the Faculties of the Soul (Part 5)",
+      "city": "Carthago",
+      "province": "Africa",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_049.json"
+    },
+    {
+      "id": "lesson_050",
+      "lessonNumber": 50,
+      "title": "Of the Faculties of the Soul (Part 6)",
+      "city": "Carthago",
+      "province": "Africa",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_050.json"
+    },
+    {
+      "id": "lesson_051",
+      "lessonNumber": 51,
+      "title": "Of Moral Virtues and Vices (Part 1)",
+      "city": "Carthago",
+      "province": "Africa",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_051.json"
+    },
+    {
+      "id": "lesson_052",
+      "lessonNumber": 52,
+      "title": "Of Moral Virtues and Vices (Part 2)",
+      "city": "Carthago",
+      "province": "Africa",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_052.json"
+    },
+    {
+      "id": "lesson_053",
+      "lessonNumber": 53,
+      "title": "Of Moral Virtues and Vices (Part 3)",
+      "city": "Alexandria",
+      "province": "Aegyptus",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_053.json"
+    },
+    {
+      "id": "lesson_054",
+      "lessonNumber": 54,
+      "title": "Of Moral Virtues and Vices (Part 4)",
+      "city": "Alexandria",
+      "province": "Aegyptus",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_054.json"
+    },
+    {
+      "id": "lesson_055",
+      "lessonNumber": 55,
+      "title": "Of Moral Virtues and Vices (Part 5)",
+      "city": "Alexandria",
+      "province": "Aegyptus",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_055.json"
+    },
+    {
+      "id": "lesson_056",
+      "lessonNumber": 56,
+      "title": "Of Moral Virtues and Vices (Part 6)",
+      "city": "Alexandria",
+      "province": "Aegyptus",
+      "entryCount": 18,
+      "file": "data/lessons/lesson_056.json"
+    },
+    {
+      "id": "lesson_057",
+      "lessonNumber": 57,
+      "title": "Of Moral Virtues and Vices (Part 7)",
+      "city": "Alexandria",
+      "province": "Aegyptus",
+      "entryCount": 18,
+      "file": "data/lessons/lesson_057.json"
+    },
+    {
+      "id": "lesson_058",
+      "lessonNumber": 58,
+      "title": "Of Kindred and Affinity (Part 1)",
+      "city": "Alexandria",
+      "province": "Aegyptus",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_058.json"
+    },
+    {
+      "id": "lesson_059",
+      "lessonNumber": 59,
+      "title": "Of Kindred and Affinity (Part 2)",
+      "city": "Alexandria",
+      "province": "Aegyptus",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_059.json"
+    },
+    {
+      "id": "lesson_060",
+      "lessonNumber": 60,
+      "title": "Of Kindred and Affinity (Part 3)",
+      "city": "Alexandria",
+      "province": "Aegyptus",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_060.json"
+    },
+    {
+      "id": "lesson_061",
+      "lessonNumber": 61,
+      "title": "Of Kindred and Affinity (Part 4)",
+      "city": "Alexandria",
+      "province": "Aegyptus",
+      "entryCount": 13,
+      "file": "data/lessons/lesson_061.json"
+    },
+    {
+      "id": "lesson_062",
+      "lessonNumber": 62,
+      "title": "Of Household-stuff (Part 1)",
+      "city": "Alexandria",
+      "province": "Aegyptus",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_062.json"
+    },
+    {
+      "id": "lesson_063",
+      "lessonNumber": 63,
+      "title": "Of Household-stuff (Part 2)",
+      "city": "Alexandria",
+      "province": "Aegyptus",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_063.json"
+    },
+    {
+      "id": "lesson_064",
+      "lessonNumber": 64,
+      "title": "Of Household-stuff (Part 3)",
+      "city": "Athenae",
+      "province": "Achaea",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_064.json"
+    },
+    {
+      "id": "lesson_065",
+      "lessonNumber": 65,
+      "title": "Of Household-stuff (Part 4)",
+      "city": "Athenae",
+      "province": "Achaea",
+      "entryCount": 14,
+      "file": "data/lessons/lesson_065.json"
+    },
+    {
+      "id": "lesson_066",
+      "lessonNumber": 66,
+      "title": "Of a School (Part 1)",
+      "city": "Athenae",
+      "province": "Achaea",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_066.json"
+    },
+    {
+      "id": "lesson_067",
+      "lessonNumber": 67,
+      "title": "Of a School (Part 2)",
+      "city": "Athenae",
+      "province": "Achaea",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_067.json"
+    },
+    {
+      "id": "lesson_068",
+      "lessonNumber": 68,
+      "title": "Of a School (Part 3)",
+      "city": "Athenae",
+      "province": "Achaea",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_068.json"
+    },
+    {
+      "id": "lesson_069",
+      "lessonNumber": 69,
+      "title": "Of a School (Part 4)",
+      "city": "Athenae",
+      "province": "Achaea",
+      "entryCount": 18,
+      "file": "data/lessons/lesson_069.json"
+    },
+    {
+      "id": "lesson_070",
+      "lessonNumber": 70,
+      "title": "Of the Church and Ecclesiastical Matters (Part 1)",
+      "city": "Athenae",
+      "province": "Achaea",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_070.json"
+    },
+    {
+      "id": "lesson_071",
+      "lessonNumber": 71,
+      "title": "Of the Church and Ecclesiastical Matters (Part 2)",
+      "city": "Athenae",
+      "province": "Achaea",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_071.json"
+    },
+    {
+      "id": "lesson_072",
+      "lessonNumber": 72,
+      "title": "Of the Church and Ecclesiastical Matters (Part 3)",
+      "city": "Athenae",
+      "province": "Achaea",
+      "entryCount": 14,
+      "file": "data/lessons/lesson_072.json"
+    },
+    {
+      "id": "lesson_073",
+      "lessonNumber": 73,
+      "title": "Of the Church and Ecclesiastical Matters (Part 4)",
+      "city": "Athenae",
+      "province": "Achaea",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_073.json"
+    },
+    {
+      "id": "lesson_074",
+      "lessonNumber": 74,
+      "title": "Of the Church and Ecclesiastical Matters (Part 5)",
+      "city": "Massilia",
+      "province": "Gallia",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_074.json"
+    },
+    {
+      "id": "lesson_075",
+      "lessonNumber": 75,
+      "title": "Of the Church and Ecclesiastical Matters (Part 6)",
+      "city": "Massilia",
+      "province": "Gallia",
+      "entryCount": 9,
+      "file": "data/lessons/lesson_075.json"
+    },
+    {
+      "id": "lesson_076",
+      "lessonNumber": 76,
+      "title": "Of Husbandry and Country Affairs (Part 1)",
+      "city": "Massilia",
+      "province": "Gallia",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_076.json"
+    },
+    {
+      "id": "lesson_077",
+      "lessonNumber": 77,
+      "title": "Of Husbandry and Country Affairs (Part 2)",
+      "city": "Massilia",
+      "province": "Gallia",
+      "entryCount": 18,
+      "file": "data/lessons/lesson_077.json"
+    },
+    {
+      "id": "lesson_078",
+      "lessonNumber": 78,
+      "title": "Of Husbandry and Country Affairs (Part 3)",
+      "city": "Massilia",
+      "province": "Gallia",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_078.json"
+    },
+    {
+      "id": "lesson_079",
+      "lessonNumber": 79,
+      "title": "Of Warfare (Part 1)",
+      "city": "Massilia",
+      "province": "Gallia",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_079.json"
+    },
+    {
+      "id": "lesson_080",
+      "lessonNumber": 80,
+      "title": "Of Warfare (Part 2)",
+      "city": "Massilia",
+      "province": "Gallia",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_080.json"
+    },
+    {
+      "id": "lesson_081",
+      "lessonNumber": 81,
+      "title": "Of Warfare (Part 3)",
+      "city": "Massilia",
+      "province": "Gallia",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_081.json"
+    },
+    {
+      "id": "lesson_082",
+      "lessonNumber": 82,
+      "title": "Of Warfare (Part 4)",
+      "city": "Massilia",
+      "province": "Gallia",
+      "entryCount": 12,
+      "file": "data/lessons/lesson_082.json"
+    },
+    {
+      "id": "lesson_083",
+      "lessonNumber": 83,
+      "title": "Of Shipping and Navigation (Part 1)",
+      "city": "Massilia",
+      "province": "Gallia",
+      "entryCount": 16,
+      "file": "data/lessons/lesson_083.json"
+    },
+    {
+      "id": "lesson_084",
+      "lessonNumber": 84,
+      "title": "Of Shipping and Navigation (Part 2)",
+      "city": "Londinium",
+      "province": "Britannia",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_084.json"
+    },
+    {
+      "id": "lesson_085",
+      "lessonNumber": 85,
+      "title": "Of Arts Liberal and Mechanic (Part 1)",
+      "city": "Londinium",
+      "province": "Britannia",
+      "entryCount": 18,
+      "file": "data/lessons/lesson_085.json"
+    },
+    {
+      "id": "lesson_086",
+      "lessonNumber": 86,
+      "title": "Of Arts Liberal and Mechanic (Part 2)",
+      "city": "Londinium",
+      "province": "Britannia",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_086.json"
+    },
+    {
+      "id": "lesson_087",
+      "lessonNumber": 87,
+      "title": "Of Arts Liberal and Mechanic (Part 3)",
+      "city": "Londinium",
+      "province": "Britannia",
+      "entryCount": 17,
+      "file": "data/lessons/lesson_087.json"
+    },
+    {
+      "id": "lesson_088",
+      "lessonNumber": 88,
+      "title": "Of Time and its Measures (Part 1)",
+      "city": "Londinium",
+      "province": "Britannia",
+      "entryCount": 14,
+      "file": "data/lessons/lesson_088.json"
+    },
+    {
+      "id": "lesson_089",
+      "lessonNumber": 89,
+      "title": "Of Time and its Measures (Part 2)",
+      "city": "Londinium",
+      "province": "Britannia",
+      "entryCount": 12,
+      "file": "data/lessons/lesson_089.json"
+    },
+    {
+      "id": "lesson_090",
+      "lessonNumber": 90,
+      "title": "Of Time and its Measures (Part 3)",
+      "city": "Londinium",
+      "province": "Britannia",
+      "entryCount": 15,
+      "file": "data/lessons/lesson_090.json"
+    },
+    {
+      "id": "lesson_091",
+      "lessonNumber": 91,
+      "title": "Of Time and its Measures (Part 4)",
+      "city": "Londinium",
+      "province": "Britannia",
+      "entryCount": 14,
+      "file": "data/lessons/lesson_091.json"
+    },
+    {
+      "id": "lesson_092",
+      "lessonNumber": 92,
+      "title": "Of Time and its Measures (Part 5)",
+      "city": "Londinium",
+      "province": "Britannia",
+      "entryCount": 14,
+      "file": "data/lessons/lesson_092.json"
+    },
+    {
+      "id": "lesson_093",
+      "lessonNumber": 93,
+      "title": "Of Number (Part 1)",
+      "city": "Londinium",
+      "province": "Britannia",
+      "entryCount": 22,
+      "file": "data/lessons/lesson_093.json"
+    },
+    {
+      "id": "lesson_094",
+      "lessonNumber": 94,
+      "title": "Of Number (Part 2)",
+      "city": "Londinium",
+      "province": "Britannia",
+      "entryCount": 23,
+      "file": "data/lessons/lesson_094.json"
     }
   ]
 }

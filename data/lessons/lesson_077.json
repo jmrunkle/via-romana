@@ -1,0 +1,187 @@
+{
+  "id": "lesson_077",
+  "lessonNumber": 77,
+  "title": "Of Husbandry and Country Affairs (Part 2)",
+  "city": "Massilia",
+  "province": "Gallia",
+  "entries": [
+    {
+      "id": "l077_01",
+      "english": "Seed",
+      "nom": "Sēmen",
+      "gen": "Sēmĭnis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Sēmĭn-)."
+    },
+    {
+      "id": "l077_02",
+      "english": "Standing Corn",
+      "nom": "Sĕges",
+      "gen": "Sĕgĕtis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Sĕgĕt-)."
+    },
+    {
+      "id": "l077_03",
+      "english": "Ear of Corn",
+      "nom": "Spīca",
+      "gen": "Spīcae",
+      "gender": "f",
+      "derivatives": [
+        "spike"
+      ],
+      "note": "1st-declension feminine noun (stem Spīc-)."
+    },
+    {
+      "id": "l077_04",
+      "english": "Blade",
+      "nom": "Culmus",
+      "gen": "Culmī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Culm-)."
+    },
+    {
+      "id": "l077_05",
+      "english": "Harvest",
+      "nom": "Messis",
+      "gen": "Messis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Mess-)."
+    },
+    {
+      "id": "l077_06",
+      "english": "Sheaf of Corn",
+      "nom": "Fascis",
+      "gen": "Fascis",
+      "gender": "m",
+      "derivatives": [
+        "fascicle"
+      ],
+      "note": "3rd-declension masculine noun (stem Fasc-)."
+    },
+    {
+      "id": "l077_07",
+      "english": "Gleaning",
+      "nom": "Spīcĭlĕgium",
+      "gen": "Spīcĭlĕgiī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Spīcĭlĕg-)."
+    },
+    {
+      "id": "l077_08",
+      "english": "Reaper",
+      "nom": "Messor",
+      "gen": "Messōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Messōr-)."
+    },
+    {
+      "id": "l077_09",
+      "english": "Sickle",
+      "nom": "Falx",
+      "gen": "Falcis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Falc-)."
+    },
+    {
+      "id": "l077_10",
+      "english": "Stubble",
+      "nom": "Stĭpŭla",
+      "gen": "Stĭpŭlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Stĭpŭl-)."
+    },
+    {
+      "id": "l077_11",
+      "english": "Wain or Cart",
+      "nom": "Plaustrum",
+      "gen": "Plaustrī",
+      "gender": "n",
+      "derivatives": [
+        "vehicle",
+        "vehement"
+      ],
+      "note": "2nd-declension neuter noun (stem Plaustr-)."
+    },
+    {
+      "id": "l077_12",
+      "english": "Wheel",
+      "nom": "Rŏta",
+      "gen": "Rŏtae",
+      "gender": "f",
+      "derivatives": [
+        "rotate",
+        "rotary"
+      ],
+      "note": "1st-declension feminine noun (stem Rŏt-)."
+    },
+    {
+      "id": "l077_13",
+      "english": "Barn",
+      "nom": "Horreum",
+      "gen": "Horreī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "5th-declension neuter noun (stem Horr-)."
+    },
+    {
+      "id": "l077_14",
+      "english": "Threshing-floor",
+      "nom": "Ārea",
+      "gen": "Āreae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Āre-)."
+    },
+    {
+      "id": "l077_15",
+      "english": "Fan",
+      "nom": "Vannus",
+      "gen": "Vannī",
+      "gender": "f",
+      "derivatives": [
+        "fan",
+        "winnow"
+      ],
+      "note": "2nd-declension feminine noun (stem Vann-)."
+    },
+    {
+      "id": "l077_16",
+      "english": "Sieve",
+      "nom": "Crībrum",
+      "gen": "Crībrī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Crībr-)."
+    },
+    {
+      "id": "l077_17",
+      "english": "Straw",
+      "nom": "Strāmen",
+      "gen": "Strāmĭnis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Strāmĭn-)."
+    },
+    {
+      "id": "l077_18",
+      "english": "Grain",
+      "nom": "Grānum",
+      "gen": "Grānī",
+      "gender": "n",
+      "derivatives": [
+        "grain",
+        "granary"
+      ],
+      "note": "2nd-declension neuter noun (stem Grān-)."
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "lesson_082",
+  "lessonNumber": 82,
+  "title": "Of Warfare (Part 4)",
+  "city": "Massilia",
+  "province": "Gallia",
+  "entries": [
+    {
+      "id": "l082_01",
+      "english": "Sword",
+      "nom": "Glădius",
+      "gen": "Glădiī",
+      "gender": "m",
+      "derivatives": [
+        "gladiator"
+      ],
+      "note": "2nd-declension masculine noun (stem Glăd-)."
+    },
+    {
+      "id": "l082_02",
+      "english": "Dart",
+      "nom": "Tēlum",
+      "gen": "Tēlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Tēl-)."
+    },
+    {
+      "id": "l082_03",
+      "english": "Pike or Spear",
+      "nom": "Hasta",
+      "gen": "Hastae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Hast-)."
+    },
+    {
+      "id": "l082_04",
+      "english": "Bow",
+      "nom": "Arcus",
+      "gen": "Arcūs",
+      "gender": "m",
+      "derivatives": [
+        "arc",
+        "arch"
+      ],
+      "note": "4th-declension masculine noun (stem Arc-)."
+    },
+    {
+      "id": "l082_05",
+      "english": "Arrow",
+      "nom": "Săgitta",
+      "gen": "Săgittae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Săgitt-)."
+    },
+    {
+      "id": "l082_06",
+      "english": "Quiver",
+      "nom": "Phărĕtra",
+      "gen": "Phărĕtrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Phărĕtr-)."
+    },
+    {
+      "id": "l082_07",
+      "english": "Sling",
+      "nom": "Funda",
+      "gen": "Fundae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Fund-)."
+    },
+    {
+      "id": "l082_08",
+      "english": "Club",
+      "nom": "Clāva",
+      "gen": "Clāvae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Clāv-)."
+    },
+    {
+      "id": "l082_09",
+      "english": "Helmet",
+      "nom": "Gălea",
+      "gen": "Găleae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Găle-)."
+    },
+    {
+      "id": "l082_10",
+      "english": "Breast-plate",
+      "nom": "Thōrax",
+      "gen": "Thōrācis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Thōrāc-)."
+    },
+    {
+      "id": "l082_11",
+      "english": "Buckler",
+      "nom": "Clŭpeus",
+      "gen": "Clŭpeī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "5th-declension masculine noun (stem Clŭp-)."
+    },
+    {
+      "id": "l082_12",
+      "english": "Shield",
+      "nom": "Scūtum",
+      "gen": "Scūtī",
+      "gender": "n",
+      "derivatives": [
+        "escutcheon"
+      ],
+      "note": "2nd-declension neuter noun (stem Scūt-)."
+    }
+  ]
+}

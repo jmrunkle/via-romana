@@ -1,0 +1,169 @@
+{
+  "id": "lesson_014",
+  "lessonNumber": 14,
+  "title": "Of the Parts of Man's Body (Part 5)",
+  "city": "Ostia",
+  "province": "Latium",
+  "entries": [
+    {
+      "id": "l014_01",
+      "english": "Neck",
+      "nom": "Collum",
+      "gen": "Collī",
+      "gender": "n",
+      "derivatives": [
+        "collar"
+      ],
+      "note": "2nd-declension neuter noun (stem Coll-)."
+    },
+    {
+      "id": "l014_02",
+      "english": "Throat",
+      "nom": "Guttur",
+      "gen": "Guttŭris",
+      "gender": "n",
+      "derivatives": [
+        "guttural"
+      ],
+      "note": "3rd-declension neuter noun (stem Guttŭr-)."
+    },
+    {
+      "id": "l014_03",
+      "english": "Shoulder",
+      "nom": "Hŭmĕrus",
+      "gen": "Hŭmĕrī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Hŭmĕr-)."
+    },
+    {
+      "id": "l014_04",
+      "english": "Shoulder-blade",
+      "nom": "Scăpŭla",
+      "gen": "Scăpŭlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Scăpŭl-)."
+    },
+    {
+      "id": "l014_05",
+      "english": "Back",
+      "nom": "Dorsum",
+      "gen": "Dorsī",
+      "gender": "n",
+      "derivatives": [
+        "dorsal"
+      ],
+      "note": "2nd-declension neuter noun (stem Dors-)."
+    },
+    {
+      "id": "l014_06",
+      "english": "Breast",
+      "nom": "Pectus",
+      "gen": "Pectŏris",
+      "gender": "n",
+      "derivatives": [
+        "pectoral"
+      ],
+      "note": "3rd-declension neuter noun (stem Pectŏr-)."
+    },
+    {
+      "id": "l014_07",
+      "english": "Pap",
+      "nom": "Mamma",
+      "gen": "Mammae",
+      "gender": "f",
+      "derivatives": [
+        "mammal"
+      ],
+      "note": "1st-declension feminine noun (stem Mamm-)."
+    },
+    {
+      "id": "l014_08",
+      "english": "Nipple",
+      "nom": "Păpilla",
+      "gen": "Păpillae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Păpill-)."
+    },
+    {
+      "id": "l014_09",
+      "english": "Bosom",
+      "nom": "Sĭnus",
+      "gen": "Sĭnūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Sĭn-)."
+    },
+    {
+      "id": "l014_10",
+      "english": "Udder",
+      "nom": "Ūber",
+      "gen": "Ūbĕris",
+      "gender": "n",
+      "derivatives": [
+        "exuberant"
+      ],
+      "note": "3rd-declension neuter noun (stem Ūbĕr-)."
+    },
+    {
+      "id": "l014_11",
+      "english": "Side",
+      "nom": "Lătus",
+      "gen": "Lătĕris",
+      "gender": "n",
+      "derivatives": [
+        "lateral"
+      ],
+      "note": "3rd-declension neuter noun (stem Lătĕr-)."
+    },
+    {
+      "id": "l014_12",
+      "english": "Backbone",
+      "nom": "Spīna",
+      "gen": "Spīnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Spīn-)."
+    },
+    {
+      "id": "l014_13",
+      "english": "Rib",
+      "nom": "Costa",
+      "gen": "Costae",
+      "gender": "f",
+      "derivatives": [
+        "coast"
+      ],
+      "note": "1st-declension feminine noun (stem Cost-)."
+    },
+    {
+      "id": "l014_14",
+      "english": "Loin",
+      "nom": "Lumbus",
+      "gen": "Lumbī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Lumb-)."
+    },
+    {
+      "id": "l014_15",
+      "english": "Belly",
+      "nom": "Venter",
+      "gen": "Ventris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Ventr-)."
+    },
+    {
+      "id": "l014_16",
+      "english": "Navel",
+      "nom": "Umbĭlīcus",
+      "gen": "Umbĭlīcī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Umbĭlīc-)."
+    }
+  ]
+}

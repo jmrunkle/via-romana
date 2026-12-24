@@ -1,0 +1,155 @@
+{
+  "id": "lesson_011",
+  "lessonNumber": 11,
+  "title": "Of the Parts of Man's Body (Part 2)",
+  "city": "Roma",
+  "province": "Italia",
+  "entries": [
+    {
+      "id": "l011_01",
+      "english": "Brain",
+      "nom": "Cĕrĕbrum",
+      "gen": "Cĕrĕbrī",
+      "gender": "n",
+      "derivatives": [
+        "cerebral"
+      ],
+      "note": "2nd-declension neuter noun (stem Cĕrĕbr-)."
+    },
+    {
+      "id": "l011_02",
+      "english": "Marrow",
+      "nom": "Mĕdulla",
+      "gen": "Mĕdullae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Mĕdull-)."
+    },
+    {
+      "id": "l011_03",
+      "english": "Fat or Grease",
+      "nom": "Ădeps",
+      "gen": "Ădĭpis",
+      "gender": "c",
+      "derivatives": [],
+      "note": "3rd-declension common-gender noun (stem Ădĭp-)."
+    },
+    {
+      "id": "l011_04",
+      "english": "Tallow or Suet",
+      "nom": "Sēbum",
+      "gen": "Sēbī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Sēb-)."
+    },
+    {
+      "id": "l011_05",
+      "english": "Blood",
+      "nom": "Sanguis",
+      "gen": "Sanguĭnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Sanguĭn-)."
+    },
+    {
+      "id": "l011_06",
+      "english": "Milk",
+      "nom": "Lac",
+      "gen": "Lactis",
+      "gender": "n",
+      "derivatives": [
+        "lactose"
+      ],
+      "note": "3rd-declension neuter noun (stem Lact-)."
+    },
+    {
+      "id": "l011_07",
+      "english": "Gall",
+      "nom": "Fel",
+      "gen": "Fellis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Fell-)."
+    },
+    {
+      "id": "l011_08",
+      "english": "Choler",
+      "nom": "Bīlis flāva",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [
+        "bile",
+        "melancholy"
+      ],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l011_09",
+      "english": "Melancholy",
+      "nom": "Bīlis ātra",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l011_10",
+      "english": "Phlegm",
+      "nom": "Pītuīta",
+      "gen": "Pītuītae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Pītuīt-)."
+    },
+    {
+      "id": "l011_11",
+      "english": "Snot",
+      "nom": "Mūcus",
+      "gen": "Mūcī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Mūc-)."
+    },
+    {
+      "id": "l011_12",
+      "english": "Urine",
+      "nom": "Ūrīna",
+      "gen": "Ūrīnae",
+      "gender": "f",
+      "derivatives": [
+        "urine"
+      ],
+      "note": "1st-declension feminine noun (stem Ūrīn-)."
+    },
+    {
+      "id": "l011_13",
+      "english": "Dung",
+      "nom": "Stercus",
+      "gen": "Stercŏris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Stercŏr-)."
+    },
+    {
+      "id": "l011_14",
+      "english": "Sweat",
+      "nom": "Sūdor",
+      "gen": "Sūdōris",
+      "gender": "m",
+      "derivatives": [
+        "exude"
+      ],
+      "note": "3rd-declension masculine noun (stem Sūdōr-)."
+    },
+    {
+      "id": "l011_15",
+      "english": "Spittle",
+      "nom": "Sălīva",
+      "gen": "Sălīvae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Sălīv-)."
+    }
+  ]
+}

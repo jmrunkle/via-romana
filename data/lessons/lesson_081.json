@@ -1,0 +1,158 @@
+{
+  "id": "lesson_081",
+  "lessonNumber": 81,
+  "title": "Of Warfare (Part 3)",
+  "city": "Massilia",
+  "province": "Gallia",
+  "entries": [
+    {
+      "id": "l081_01",
+      "english": "Slaughter",
+      "nom": "Strāges",
+      "gen": "Strāgis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Strāg-)."
+    },
+    {
+      "id": "l081_02",
+      "english": "Prisoner",
+      "nom": "Captīvus",
+      "gen": "Captīvī",
+      "gender": "m",
+      "derivatives": [
+        "captive",
+        "captivity"
+      ],
+      "note": "2nd-declension masculine noun (stem Captīv-)."
+    },
+    {
+      "id": "l081_03",
+      "english": "Plundering",
+      "nom": "Dīreptio",
+      "gen": "Dīreptiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Dīreptiōn-)."
+    },
+    {
+      "id": "l081_04",
+      "english": "Spoil",
+      "nom": "Spŏlia",
+      "gen": "Spŏliōrum",
+      "gender": "n",
+      "derivatives": [
+        "spoil",
+        "despoil"
+      ],
+      "note": "Plural-only 3rd-declension neuter noun."
+    },
+    {
+      "id": "l081_05",
+      "english": "Prey or Booty",
+      "nom": "Præda",
+      "gen": "Prædae",
+      "gender": "f",
+      "derivatives": [
+        "prey",
+        "predator"
+      ],
+      "note": "1st-declension feminine noun (stem Præd-)."
+    },
+    {
+      "id": "l081_06",
+      "english": "Siege",
+      "nom": "Obsĭdio",
+      "gen": "Obsĭdiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Obsĭdiōn-)."
+    },
+    {
+      "id": "l081_07",
+      "english": "Hostage",
+      "nom": "Obses",
+      "gen": "Obsĭdis",
+      "gender": "c",
+      "derivatives": [],
+      "note": "3rd-declension common-gender noun (stem Obsĭd-)."
+    },
+    {
+      "id": "l081_08",
+      "english": "The Camp",
+      "nom": "Castra",
+      "gen": "Castrōrum",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension neuter noun."
+    },
+    {
+      "id": "l081_09",
+      "english": "Garrison",
+      "nom": "Præsĭdium",
+      "gen": "Præsĭdiī",
+      "gender": "n",
+      "derivatives": [
+        "preside",
+        "president"
+      ],
+      "note": "2nd-declension neuter noun (stem Præsĭd-)."
+    },
+    {
+      "id": "l081_10",
+      "english": "Bulwark",
+      "nom": "Agger",
+      "gen": "Aggĕris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Aggĕr-)."
+    },
+    {
+      "id": "l081_11",
+      "english": "Fort or Out-work",
+      "nom": "Prōpugnācŭlum",
+      "gen": "Prōpugnācŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Prōpugnācŭl-)."
+    },
+    {
+      "id": "l081_12",
+      "english": "Forage",
+      "nom": "Pābŭlum",
+      "gen": "Pābŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Pābŭl-)."
+    },
+    {
+      "id": "l081_13",
+      "english": "Dagger",
+      "nom": "Pŭgio",
+      "gen": "Pŭgiōnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Pŭgiōn-)."
+    },
+    {
+      "id": "l081_14",
+      "english": "Scabbard",
+      "nom": "Vāgīna",
+      "gen": "Vāgīnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Vāgīn-)."
+    },
+    {
+      "id": "l081_15",
+      "english": "Belt",
+      "nom": "Balteus",
+      "gen": "Balteī",
+      "gender": "m",
+      "derivatives": [
+        "belt"
+      ],
+      "note": "5th-declension masculine noun (stem Balt-)."
+    }
+  ]
+}

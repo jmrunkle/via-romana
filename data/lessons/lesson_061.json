@@ -1,0 +1,142 @@
+{
+  "id": "lesson_061",
+  "lessonNumber": 61,
+  "title": "Of Kindred and Affinity (Part 4)",
+  "city": "Alexandria",
+  "province": "Aegyptus",
+  "entries": [
+    {
+      "id": "l061_01",
+      "english": "Heir",
+      "nom": "Hæres",
+      "gen": "Hærēdis",
+      "gender": "m",
+      "derivatives": [
+        "heir",
+        "heredity"
+      ],
+      "note": "3rd-declension masculine noun (stem Hærēd-)."
+    },
+    {
+      "id": "l061_02",
+      "english": "Co-heir",
+      "nom": "Cohæres",
+      "gen": "Cohærēdis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Cohærēd-)."
+    },
+    {
+      "id": "l061_03",
+      "english": "Inheritance",
+      "nom": "Hærēdĭtas",
+      "gen": "Hærēdĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "heritage"
+      ],
+      "note": "3rd-declension feminine noun (stem Hærēdĭtāt-)."
+    },
+    {
+      "id": "l061_04",
+      "english": "Orphan",
+      "nom": "Orphănus",
+      "gen": "Orphănī",
+      "gender": "m",
+      "derivatives": [
+        "orphan"
+      ],
+      "note": "2nd-declension masculine noun (stem Orphăn-)."
+    },
+    {
+      "id": "l061_05",
+      "english": "Master",
+      "nom": "Hĕrus",
+      "gen": "Hĕrī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Hĕr-)."
+    },
+    {
+      "id": "l061_06",
+      "english": "Dame",
+      "nom": "Hĕra",
+      "gen": "Hĕrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Hĕr-)."
+    },
+    {
+      "id": "l061_07",
+      "english": "Servant",
+      "nom": "Fămŭlus",
+      "gen": "Fămŭlī",
+      "gender": "m",
+      "derivatives": [
+        "family"
+      ],
+      "note": "2nd-declension masculine noun (stem Fămŭl-)."
+    },
+    {
+      "id": "l061_08",
+      "english": "Master of the House",
+      "nom": "Pătĕrfămĭlias",
+      "gen": "",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Masculine noun."
+    },
+    {
+      "id": "l061_09",
+      "english": "Mistress of the House",
+      "nom": "Mātĕrfămĭlias",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l061_10",
+      "english": "Woman in Childbed",
+      "nom": "Puerpĕra",
+      "gen": "Puerpĕrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Puerpĕr-)."
+    },
+    {
+      "id": "l061_11",
+      "english": "Midwife",
+      "nom": "Obstĕtrix",
+      "gen": "Obstĕtrīcis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Obstĕtrīc-)."
+    },
+    {
+      "id": "l061_12",
+      "english": "Nurse",
+      "nom": "Nūtrix",
+      "gen": "Nūtrīcis",
+      "gender": "f",
+      "derivatives": [
+        "nurse",
+        "nourish"
+      ],
+      "note": "3rd-declension feminine noun (stem Nūtrīc-)."
+    },
+    {
+      "id": "l061_13",
+      "english": "Host or Guest",
+      "nom": "Hospes",
+      "gen": "Hospĭtis",
+      "gender": "c",
+      "derivatives": [
+        "host",
+        "hospitality",
+        "hospital"
+      ],
+      "note": "3rd-declension common-gender noun (stem Hospĭt-)."
+    }
+  ]
+}

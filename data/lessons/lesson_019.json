@@ -1,0 +1,142 @@
+{
+  "id": "lesson_019",
+  "lessonNumber": 19,
+  "title": "Of Some Accidents of the Body (Part 2)",
+  "city": "Ostia",
+  "province": "Latium",
+  "entries": [
+    {
+      "id": "l019_01",
+      "english": "Blind",
+      "nom": "Caecus",
+      "gen": "Caecī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Caec-)."
+    },
+    {
+      "id": "l019_02",
+      "english": "Purblind",
+      "nom": "Myops",
+      "gen": "Myōpis",
+      "gender": "m",
+      "derivatives": [
+        "myopia",
+        "myopic"
+      ],
+      "note": "3rd-declension masculine noun (stem Myōp-)."
+    },
+    {
+      "id": "l019_03",
+      "english": "One-eyed",
+      "nom": "Luscus",
+      "gen": "Luscī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Lusc-)."
+    },
+    {
+      "id": "l019_04",
+      "english": "Blear-eyed",
+      "nom": "Lippus",
+      "gen": "Lippī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Lipp-)."
+    },
+    {
+      "id": "l019_05",
+      "english": "Squint-eyed",
+      "nom": "Strābo",
+      "gen": "Strābōnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Strābōn-)."
+    },
+    {
+      "id": "l019_06",
+      "english": "Deaf",
+      "nom": "Surdus",
+      "gen": "Surdī",
+      "gender": "m",
+      "derivatives": [
+        "absurd"
+      ],
+      "note": "2nd-declension masculine noun (stem Surd-)."
+    },
+    {
+      "id": "l019_07",
+      "english": "Stammering",
+      "nom": "Balbus",
+      "gen": "Balbī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Balb-)."
+    },
+    {
+      "id": "l019_08",
+      "english": "Lisping",
+      "nom": "Blæsus",
+      "gen": "Blæsī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Blæs-)."
+    },
+    {
+      "id": "l019_09",
+      "english": "Toothless",
+      "nom": "Ēdentŭlus",
+      "gen": "Ēdentŭlī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Ēdentŭl-)."
+    },
+    {
+      "id": "l019_10",
+      "english": "Dumb",
+      "nom": "Mūtus",
+      "gen": "Mūtī",
+      "gender": "m",
+      "derivatives": [
+        "mute"
+      ],
+      "note": "2nd-declension masculine noun (stem Mūt-)."
+    },
+    {
+      "id": "l019_11",
+      "english": "Long-tongued",
+      "nom": "Linguax",
+      "gen": "Linguācis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Linguāc-)."
+    },
+    {
+      "id": "l019_12",
+      "english": "Left-handed",
+      "nom": "Scævus",
+      "gen": "Scævī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Scæv-)."
+    },
+    {
+      "id": "l019_13",
+      "english": "Lame",
+      "nom": "Claudus",
+      "gen": "Claudī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Claud-)."
+    },
+    {
+      "id": "l019_14",
+      "english": "Maimed",
+      "nom": "Mancus",
+      "gen": "Mancī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Manc-)."
+    }
+  ]
+}

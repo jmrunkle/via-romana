@@ -1,0 +1,159 @@
+{
+  "id": "lesson_072",
+  "lessonNumber": 72,
+  "title": "Of the Church and Ecclesiastical Matters (Part 3)",
+  "city": "Athenae",
+  "province": "Achaea",
+  "entries": [
+    {
+      "id": "l072_01",
+      "english": "Testament",
+      "nom": "Testāmentum",
+      "gen": "Testāmentī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Testāment-)."
+    },
+    {
+      "id": "l072_02",
+      "english": "Verse",
+      "nom": "Versus",
+      "gen": "Versūs",
+      "gender": "m",
+      "derivatives": [
+        "verse"
+      ],
+      "note": "4th-declension masculine noun (stem Vers-)."
+    },
+    {
+      "id": "l072_03",
+      "english": "Prophet",
+      "nom": "Prŏphēta",
+      "gen": "Prŏphētae",
+      "gender": "m",
+      "derivatives": [
+        "prophet"
+      ],
+      "note": "1st-declension masculine noun (stem Prŏphēt-)."
+    },
+    {
+      "id": "l072_04",
+      "english": "Prophecy",
+      "nom": "Prŏphētia",
+      "gen": "Prŏphētiae",
+      "gender": "f",
+      "derivatives": [
+        "prophecy"
+      ],
+      "note": "1st-declension feminine noun (stem Prŏphēti-)."
+    },
+    {
+      "id": "l072_05",
+      "english": "Apostle",
+      "nom": "Ăpostŏlus",
+      "gen": "Ăpostŏlī",
+      "gender": "m",
+      "derivatives": [
+        "apostle",
+        "apostolic"
+      ],
+      "note": "2nd-declension masculine noun (stem Ăpostŏl-)."
+    },
+    {
+      "id": "l072_06",
+      "english": "Evangelist",
+      "nom": "Ēvangĕlista",
+      "gen": "Ēvangĕlistae",
+      "gender": "m",
+      "derivatives": [],
+      "note": "1st-declension masculine noun (stem Ēvangĕlist-)."
+    },
+    {
+      "id": "l072_07",
+      "english": "The Gospel",
+      "nom": "Ēvangĕlium",
+      "gen": "Ēvangĕliī",
+      "gender": "n",
+      "derivatives": [
+        "Gospel"
+      ],
+      "note": "2nd-declension neuter noun (stem Ēvangĕl-)."
+    },
+    {
+      "id": "l072_08",
+      "english": "Martyr",
+      "nom": "Martyr",
+      "gen": "Martyris",
+      "gender": "c",
+      "derivatives": [],
+      "note": "3rd-declension common-gender noun (stem Martyr-)."
+    },
+    {
+      "id": "l072_09",
+      "english": "Monk",
+      "nom": "Mŏnăchus",
+      "gen": "Mŏnăchī",
+      "gender": "m",
+      "derivatives": [
+        "monk",
+        "monastic"
+      ],
+      "note": "2nd-declension masculine noun (stem Mŏnăch-)."
+    },
+    {
+      "id": "l072_10",
+      "english": "Nun",
+      "nom": "Mŏniālis",
+      "gen": "Mŏniālis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Mŏniāl-)."
+    },
+    {
+      "id": "l072_11",
+      "english": "Abbot",
+      "nom": "Abbas",
+      "gen": "Abbātis",
+      "gender": "m",
+      "derivatives": [
+        "abbot",
+        "abbey"
+      ],
+      "note": "3rd-declension masculine noun (stem Abbāt-)."
+    },
+    {
+      "id": "l072_12",
+      "english": "Hermit",
+      "nom": "Ĕrēmīta",
+      "gen": "Ĕrēmītae",
+      "gender": "m",
+      "derivatives": [
+        "hermit"
+      ],
+      "note": "1st-declension masculine noun (stem Ĕrēmīt-)."
+    },
+    {
+      "id": "l072_13",
+      "english": "Dean",
+      "nom": "Dĕcānus",
+      "gen": "Dĕcānī",
+      "gender": "m",
+      "derivatives": [
+        "dean"
+      ],
+      "note": "2nd-declension masculine noun (stem Dĕcān-)."
+    },
+    {
+      "id": "l072_14",
+      "english": "The Pope",
+      "nom": "Pāpa",
+      "gen": "Pāpae",
+      "gender": "m",
+      "derivatives": [
+        "pope",
+        "papal"
+      ],
+      "note": "1st-declension masculine noun (stem Pāp-)."
+    }
+  ]
+}

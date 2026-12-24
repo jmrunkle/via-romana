@@ -1,0 +1,140 @@
+{
+  "id": "lesson_020",
+  "lessonNumber": 20,
+  "title": "Of Some Accidents of the Body (Part 3)",
+  "city": "Ostia",
+  "province": "Latium",
+  "entries": [
+    {
+      "id": "l020_01",
+      "english": "Sleep",
+      "nom": "Somnus",
+      "gen": "Somnī",
+      "gender": "m",
+      "derivatives": [
+        "somnolent"
+      ],
+      "note": "2nd-declension masculine noun (stem Somn-)."
+    },
+    {
+      "id": "l020_02",
+      "english": "Watching",
+      "nom": "Vĭgĭlia",
+      "gen": "Vĭgĭliae",
+      "gender": "f",
+      "derivatives": [
+        "vigil"
+      ],
+      "note": "1st-declension feminine noun (stem Vĭgĭli-)."
+    },
+    {
+      "id": "l020_03",
+      "english": "Dream",
+      "nom": "Insomnium",
+      "gen": "Insomniī",
+      "gender": "n",
+      "derivatives": [
+        "insomnia"
+      ],
+      "note": "2nd-declension neuter noun (stem Insomn-)."
+    },
+    {
+      "id": "l020_04",
+      "english": "Panting",
+      "nom": "Anhēlĭtus",
+      "gen": "Anhēlĭtūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Anhēlĭt-)."
+    },
+    {
+      "id": "l020_05",
+      "english": "Hiccough",
+      "nom": "Singultus",
+      "gen": "Singultūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Singult-)."
+    },
+    {
+      "id": "l020_06",
+      "english": "Sneezing",
+      "nom": "Sternūtātio",
+      "gen": "Sternūtātiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Sternūtātiōn-)."
+    },
+    {
+      "id": "l020_07",
+      "english": "Yawning",
+      "nom": "Oscĭtātio",
+      "gen": "Oscĭtātiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Oscĭtātiōn-)."
+    },
+    {
+      "id": "l020_08",
+      "english": "Stretching",
+      "nom": "Pandĭcŭlātio",
+      "gen": "Pandĭcŭlātiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Pandĭcŭlātiōn-)."
+    },
+    {
+      "id": "l020_09",
+      "english": "Hunger",
+      "nom": "Fămēs",
+      "gen": "Fămis",
+      "gender": "f",
+      "derivatives": [
+        "famine"
+      ],
+      "note": "3rd-declension feminine noun (stem Făm-)."
+    },
+    {
+      "id": "l020_10",
+      "english": "Thirst",
+      "nom": "Sĭtis",
+      "gen": "Sĭtis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Sĭt-)."
+    },
+    {
+      "id": "l020_11",
+      "english": "Loathing",
+      "nom": "Fastīdium",
+      "gen": "Fastīdiī",
+      "gender": "n",
+      "derivatives": [
+        "fastidious"
+      ],
+      "note": "2nd-declension neuter noun (stem Fastīd-)."
+    },
+    {
+      "id": "l020_12",
+      "english": "Voice",
+      "nom": "Vox",
+      "gen": "Vōcis",
+      "gender": "f",
+      "derivatives": [
+        "vocal"
+      ],
+      "note": "3rd-declension feminine noun (stem Vōc-)."
+    },
+    {
+      "id": "l020_13",
+      "english": "Speech",
+      "nom": "Sermo",
+      "gen": "Sermōnis",
+      "gender": "m",
+      "derivatives": [
+        "sermon"
+      ],
+      "note": "3rd-declension masculine noun (stem Sermōn-)."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "lesson_017",
+  "lessonNumber": 17,
+  "title": "Of the Parts of Man's Body (Part 8)",
+  "city": "Ostia",
+  "province": "Latium",
+  "entries": [
+    {
+      "id": "l017_01",
+      "english": "Gullet",
+      "nom": "Gŭla",
+      "gen": "Gŭlae",
+      "gender": "f",
+      "derivatives": [
+        "gullet"
+      ],
+      "note": "1st-declension feminine noun (stem Gŭl-)."
+    },
+    {
+      "id": "l017_02",
+      "english": "Windpipe",
+      "nom": "Aspĕra Artēria",
+      "gen": "Aspĕrae Artēriae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Aspĕrae Artēri-)."
+    },
+    {
+      "id": "l017_03",
+      "english": "Lungs or Lights",
+      "nom": "Pulmo",
+      "gen": "Pulmōnis",
+      "gender": "m",
+      "derivatives": [
+        "pulmonary"
+      ],
+      "note": "3rd-declension masculine noun (stem Pulmōn-)."
+    },
+    {
+      "id": "l017_04",
+      "english": "Breath",
+      "nom": "Spīrĭtus",
+      "gen": "Spīrĭtūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Spīrĭt-)."
+    },
+    {
+      "id": "l017_05",
+      "english": "Midriff",
+      "nom": "Diăphragma",
+      "gen": "Diăphragmătis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Diăphragmăt-)."
+    },
+    {
+      "id": "l017_06",
+      "english": "Heart",
+      "nom": "Cor",
+      "gen": "Cordis",
+      "gender": "n",
+      "derivatives": [
+        "cordial"
+      ],
+      "note": "3rd-declension neuter noun (stem Cord-)."
+    },
+    {
+      "id": "l017_07",
+      "english": "Stomach",
+      "nom": "Ventrĭcŭlus",
+      "gen": "Ventrĭcŭlī",
+      "gender": "m",
+      "derivatives": [
+        "ventricle"
+      ],
+      "note": "2nd-declension masculine noun (stem Ventrĭcŭl-)."
+    },
+    {
+      "id": "l017_08",
+      "english": "Mouth of the Stomach",
+      "nom": "Stŏmăchus",
+      "gen": "Stŏmăchī",
+      "gender": "m",
+      "derivatives": [
+        "stomach"
+      ],
+      "note": "2nd-declension masculine noun (stem Stŏmăch-)."
+    },
+    {
+      "id": "l017_09",
+      "english": "Bowels",
+      "nom": "Viscĕra",
+      "gen": "Viscĕrum",
+      "gender": "n",
+      "derivatives": [
+        "visceral"
+      ],
+      "note": "Plural-only 3rd-declension neuter noun."
+    },
+    {
+      "id": "l017_10",
+      "english": "Small Guts",
+      "nom": "Lactes",
+      "gen": "Lactium",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension feminine noun."
+    },
+    {
+      "id": "l017_11",
+      "english": "Gut",
+      "nom": "Intestīnum",
+      "gen": "Intestīnī",
+      "gender": "n",
+      "derivatives": [
+        "intestine"
+      ],
+      "note": "2nd-declension neuter noun (stem Intestīn-)."
+    },
+    {
+      "id": "l017_12",
+      "english": "Liver",
+      "nom": "Jĕcur",
+      "gen": "Jĕcŏris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Jĕcŏr-)."
+    },
+    {
+      "id": "l017_13",
+      "english": "Spleen or Milt",
+      "nom": "Lien",
+      "gen": "Liēnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Liēn-)."
+    },
+    {
+      "id": "l017_14",
+      "english": "Mesentery",
+      "nom": "Mĕsentĕrium",
+      "gen": "Mĕsentĕriī",
+      "gender": "n",
+      "derivatives": [
+        "mesentery"
+      ],
+      "note": "2nd-declension neuter noun (stem Mĕsentĕr-)."
+    },
+    {
+      "id": "l017_15",
+      "english": "Caul",
+      "nom": "Ōmentum",
+      "gen": "Ōmentī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Ōment-)."
+    },
+    {
+      "id": "l017_16",
+      "english": "Kidney",
+      "nom": "Ren",
+      "gen": "Rēnis",
+      "gender": "m",
+      "derivatives": [
+        "renal"
+      ],
+      "note": "3rd-declension masculine noun (stem Rēn-)."
+    },
+    {
+      "id": "l017_17",
+      "english": "Bladder",
+      "nom": "Vēsīca",
+      "gen": "Vēsīcae",
+      "gender": "f",
+      "derivatives": [
+        "vesicle"
+      ],
+      "note": "1st-declension feminine noun (stem Vēsīc-)."
+    }
+  ]
+}

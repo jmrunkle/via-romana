@@ -1,0 +1,147 @@
+{
+  "id": "lesson_091",
+  "lessonNumber": 91,
+  "title": "Of Time and its Measures (Part 4)",
+  "city": "Londinium",
+  "province": "Britannia",
+  "entries": [
+    {
+      "id": "l091_01",
+      "english": "Cock-crowing",
+      "nom": "Gallĭcĭnium",
+      "gen": "Gallĭcĭniī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Gallĭcĭn-)."
+    },
+    {
+      "id": "l091_02",
+      "english": "Hour",
+      "nom": "Hōra",
+      "gen": "Hōrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Hōr-)."
+    },
+    {
+      "id": "l091_03",
+      "english": "Half an Hour",
+      "nom": "Sēmĭhōra",
+      "gen": "Sēmĭhōrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Sēmĭhōr-)."
+    },
+    {
+      "id": "l091_04",
+      "english": "Quarter of an Hour",
+      "nom": "Quadrans",
+      "gen": "Quadrantis",
+      "gender": "m",
+      "derivatives": [
+        "quadrant"
+      ],
+      "note": "3rd-declension masculine noun (stem Quadrant-)."
+    },
+    {
+      "id": "l091_05",
+      "english": "Minute",
+      "nom": "Mĭnūtum",
+      "gen": "Mĭnūtī",
+      "gender": "n",
+      "derivatives": [
+        "minute"
+      ],
+      "note": "2nd-declension neuter noun (stem Mĭnūt-)."
+    },
+    {
+      "id": "l091_06",
+      "english": "Moment",
+      "nom": "Mōmentum",
+      "gen": "Mōmentī",
+      "gender": "n",
+      "derivatives": [
+        "moment",
+        "momentous"
+      ],
+      "note": "2nd-declension neuter noun (stem Mōment-)."
+    },
+    {
+      "id": "l091_07",
+      "english": "Hour-glass",
+      "nom": "Clepsydra",
+      "gen": "Clepsydrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Clepsydr-)."
+    },
+    {
+      "id": "l091_08",
+      "english": "Clock",
+      "nom": "Hōrŏlŏgium",
+      "gen": "Hōrŏlŏgiī",
+      "gender": "n",
+      "derivatives": [
+        "style"
+      ],
+      "note": "2nd-declension neuter noun (stem Hōrŏlŏg-)."
+    },
+    {
+      "id": "l091_09",
+      "english": "Sun-dial",
+      "nom": "Hōrŏlŏgium Sōlārium",
+      "gen": "",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Neuter noun."
+    },
+    {
+      "id": "l091_10",
+      "english": "Point of a Dial",
+      "nom": "Stȳlus",
+      "gen": "Stȳlī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Stȳl-)."
+    },
+    {
+      "id": "l091_11",
+      "english": "Working-day",
+      "nom": "Dies Prōfestus",
+      "gen": "",
+      "gender": "m",
+      "derivatives": [
+        "feast",
+        "festival"
+      ],
+      "note": "Masculine noun."
+    },
+    {
+      "id": "l091_12",
+      "english": "Holy-day",
+      "nom": "Dies Festus",
+      "gen": "",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Masculine noun."
+    },
+    {
+      "id": "l091_13",
+      "english": "Christmas",
+      "nom": "Nātālis Christī",
+      "gen": "",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Masculine noun."
+    },
+    {
+      "id": "l091_14",
+      "english": "Whitsuntide",
+      "nom": "Pentēcostē",
+      "gen": "Pentēcostēs",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "id": "lesson_034",
+  "lessonNumber": 34,
+  "title": "Of Buildings (Part 1)",
+  "city": "Pompeii",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l034_01",
+      "english": "Building",
+      "nom": "Ædĭfĭcium",
+      "gen": "Ædĭfĭciī",
+      "gender": "n",
+      "derivatives": [
+        "edifice"
+      ],
+      "note": "2nd-declension neuter noun (stem Ædĭfĭc-)."
+    },
+    {
+      "id": "l034_02",
+      "english": "City",
+      "nom": "Urbs",
+      "gen": "Urbis",
+      "gender": "f",
+      "derivatives": [
+        "urban"
+      ],
+      "note": "3rd-declension feminine noun (stem Urb-)."
+    },
+    {
+      "id": "l034_03",
+      "english": "Gate",
+      "nom": "Porta",
+      "gen": "Portae",
+      "gender": "f",
+      "derivatives": [
+        "portal"
+      ],
+      "note": "1st-declension feminine noun (stem Port-)."
+    },
+    {
+      "id": "l034_04",
+      "english": "Tower",
+      "nom": "Turris",
+      "gen": "Turris",
+      "gender": "f",
+      "derivatives": [
+        "tower",
+        "turret"
+      ],
+      "note": "3rd-declension feminine noun (stem Turr-)."
+    },
+    {
+      "id": "l034_05",
+      "english": "Castle",
+      "nom": "Arx",
+      "gen": "Arcis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Arc-)."
+    },
+    {
+      "id": "l034_06",
+      "english": "House",
+      "nom": "Dŏmus",
+      "gen": "Dŏmūs",
+      "gender": "f",
+      "derivatives": [
+        "domestic"
+      ],
+      "note": "4th-declension feminine noun (stem Dŏm-)."
+    },
+    {
+      "id": "l034_07",
+      "english": "Palace",
+      "nom": "Pălātium",
+      "gen": "Pălātiī",
+      "gender": "n",
+      "derivatives": [
+        "palace"
+      ],
+      "note": "2nd-declension neuter noun (stem Pălāt-)."
+    },
+    {
+      "id": "l034_08",
+      "english": "Cottage",
+      "nom": "Căsa",
+      "gen": "Căsae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Căs-)."
+    },
+    {
+      "id": "l034_09",
+      "english": "Conduit",
+      "nom": "Ăquæductus",
+      "gen": "Ăquæductūs",
+      "gender": "m",
+      "derivatives": [
+        "aqueduct"
+      ],
+      "note": "4th-declension masculine noun (stem Ăquæduct-)."
+    },
+    {
+      "id": "l034_10",
+      "english": "Hospital",
+      "nom": "Ptōchŏtrŏphium",
+      "gen": "Ptōchŏtrŏphiī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Ptōchŏtrŏph-)."
+    },
+    {
+      "id": "l034_11",
+      "english": "College",
+      "nom": "Collēgium",
+      "gen": "Collēgiī",
+      "gender": "n",
+      "derivatives": [
+        "college",
+        "colleague"
+      ],
+      "note": "2nd-declension neuter noun (stem Collēg-)."
+    },
+    {
+      "id": "l034_12",
+      "english": "Library",
+      "nom": "Bibliŏthēca",
+      "gen": "Bibliŏthēcae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Bibliŏthēc-)."
+    },
+    {
+      "id": "l034_13",
+      "english": "Court",
+      "nom": "Cūria",
+      "gen": "Cūriae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Cūri-)."
+    },
+    {
+      "id": "l034_14",
+      "english": "Monastery",
+      "nom": "Mŏnastērium",
+      "gen": "Mŏnastēriī",
+      "gender": "n",
+      "derivatives": [
+        "monastery"
+      ],
+      "note": "2nd-declension neuter noun (stem Mŏnastēr-)."
+    },
+    {
+      "id": "l034_15",
+      "english": "Cloisters",
+      "nom": "Pĕristȳlium",
+      "gen": "Pĕristȳliī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Pĕristȳl-)."
+    },
+    {
+      "id": "l034_16",
+      "english": "Play-house",
+      "nom": "Thĕātrum",
+      "gen": "Thĕātrī",
+      "gender": "n",
+      "derivatives": [
+        "theater"
+      ],
+      "note": "2nd-declension neuter noun (stem Thĕātr-)."
+    }
+  ]
+}

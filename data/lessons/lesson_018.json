@@ -1,0 +1,182 @@
+{
+  "id": "lesson_018",
+  "lessonNumber": 18,
+  "title": "Of Some Accidents of the Body (Part 1)",
+  "city": "Ostia",
+  "province": "Latium",
+  "entries": [
+    {
+      "id": "l018_01",
+      "english": "Look",
+      "nom": "Aspectus",
+      "gen": "Aspectūs",
+      "gender": "m",
+      "derivatives": [
+        "aspect"
+      ],
+      "note": "4th-declension masculine noun (stem Aspect-)."
+    },
+    {
+      "id": "l018_02",
+      "english": "Paleness",
+      "nom": "Pallor",
+      "gen": "Pallōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Pallōr-)."
+    },
+    {
+      "id": "l018_03",
+      "english": "Beauty",
+      "nom": "Pulchrĭtūdo",
+      "gen": "Pulchrĭtūdĭnis",
+      "gender": "f",
+      "derivatives": [
+        "pulchritude"
+      ],
+      "note": "3rd-declension feminine noun (stem Pulchrĭtūdĭn-)."
+    },
+    {
+      "id": "l018_04",
+      "english": "Fair or Handsome",
+      "nom": "Formōsus",
+      "gen": "Formōsī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Formōs-)."
+    },
+    {
+      "id": "l018_05",
+      "english": "Ill-favored or Ugly",
+      "nom": "Dēformis",
+      "gen": "Dēformis",
+      "gender": "m",
+      "derivatives": [
+        "deformed"
+      ],
+      "note": "3rd-declension masculine noun (stem Dēform-)."
+    },
+    {
+      "id": "l018_06",
+      "english": "Gross",
+      "nom": "Crassus",
+      "gen": "Crassī",
+      "gender": "m",
+      "derivatives": [
+        "crass"
+      ],
+      "note": "2nd-declension masculine noun (stem Crass-)."
+    },
+    {
+      "id": "l018_07",
+      "english": "Slender",
+      "nom": "Grăcĭlis",
+      "gen": "Grăcĭlis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Grăcĭl-)."
+    },
+    {
+      "id": "l018_08",
+      "english": "Fat",
+      "nom": "Pinguis",
+      "gen": "Pinguis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Pingu-)."
+    },
+    {
+      "id": "l018_09",
+      "english": "Lean",
+      "nom": "Măcer",
+      "gen": "Măcrī",
+      "gender": "m",
+      "derivatives": [
+        "meager"
+      ],
+      "note": "2nd-declension masculine noun (stem Măcr-)."
+    },
+    {
+      "id": "l018_10",
+      "english": "Sound or Hale",
+      "nom": "Sānus",
+      "gen": "Sānī",
+      "gender": "m",
+      "derivatives": [
+        "sane",
+        "sanity"
+      ],
+      "note": "2nd-declension masculine noun (stem Sān-)."
+    },
+    {
+      "id": "l018_11",
+      "english": "Lusty",
+      "nom": "Vălĭdus",
+      "gen": "Vălĭdī",
+      "gender": "m",
+      "derivatives": [
+        "valid"
+      ],
+      "note": "2nd-declension masculine noun (stem Vălĭd-)."
+    },
+    {
+      "id": "l018_12",
+      "english": "Tall",
+      "nom": "Prōcērus",
+      "gen": "Prōcērī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Prōcēr-)."
+    },
+    {
+      "id": "l018_13",
+      "english": "Low",
+      "nom": "Hŭmĭlis",
+      "gen": "Hŭmĭlis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Hŭmĭl-)."
+    },
+    {
+      "id": "l018_14",
+      "english": "Giant",
+      "nom": "Gĭgas",
+      "gen": "Gĭgantis",
+      "gender": "m",
+      "derivatives": [
+        "giant",
+        "gigantic"
+      ],
+      "note": "3rd-declension masculine noun (stem Gĭgant-)."
+    },
+    {
+      "id": "l018_15",
+      "english": "Dwarf",
+      "nom": "Nānus",
+      "gen": "Nānī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Nān-)."
+    },
+    {
+      "id": "l018_16",
+      "english": "Bald",
+      "nom": "Calvus",
+      "gen": "Calvī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Calv-)."
+    },
+    {
+      "id": "l018_17",
+      "english": "Curled",
+      "nom": "Crispus",
+      "gen": "Crispī",
+      "gender": "m",
+      "derivatives": [
+        "crisp"
+      ],
+      "note": "2nd-declension masculine noun (stem Crisp-)."
+    }
+  ]
+}

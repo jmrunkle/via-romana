@@ -1,0 +1,175 @@
+{
+  "id": "lesson_027",
+  "lessonNumber": 27,
+  "title": "Of Meat (Part 2)",
+  "city": "Capua",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l027_01",
+      "english": "Table",
+      "nom": "Mensa",
+      "gen": "Mensae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Mens-)."
+    },
+    {
+      "id": "l027_02",
+      "english": "Table-cloth",
+      "nom": "Mappa",
+      "gen": "Mappae",
+      "gender": "f",
+      "derivatives": [
+        "map"
+      ],
+      "note": "1st-declension feminine noun (stem Mapp-)."
+    },
+    {
+      "id": "l027_03",
+      "english": "Napkin or Towel",
+      "nom": "Mantēlium",
+      "gen": "Mantēliī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Mantēl-)."
+    },
+    {
+      "id": "l027_04",
+      "english": "Ewer",
+      "nom": "Ăquālis",
+      "gen": "Ăquālis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Ăquāl-)."
+    },
+    {
+      "id": "l027_05",
+      "english": "Basin",
+      "nom": "Pelvis",
+      "gen": "Pelvis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Pelv-)."
+    },
+    {
+      "id": "l027_06",
+      "english": "Square Trencher",
+      "nom": "Quādra",
+      "gen": "Quādrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Quādr-)."
+    },
+    {
+      "id": "l027_07",
+      "english": "Round Trencher or Plate",
+      "nom": "Orbis",
+      "gen": "Orbis",
+      "gender": "m",
+      "derivatives": [
+        "orb",
+        "orbit"
+      ],
+      "note": "3rd-declension masculine noun (stem Orb-)."
+    },
+    {
+      "id": "l027_08",
+      "english": "Salt-cellar",
+      "nom": "Sālīnum",
+      "gen": "Sālīnī",
+      "gender": "n",
+      "derivatives": [
+        "saline"
+      ],
+      "note": "2nd-declension neuter noun (stem Sālīn-)."
+    },
+    {
+      "id": "l027_09",
+      "english": "Salt",
+      "nom": "Sāl",
+      "gen": "Sălis",
+      "gender": "m",
+      "derivatives": [
+        "salary"
+      ],
+      "note": "3rd-declension masculine noun (stem Săl-)."
+    },
+    {
+      "id": "l027_10",
+      "english": "Knife",
+      "nom": "Culter",
+      "gen": "Cultrī",
+      "gender": "m",
+      "derivatives": [
+        "coulter"
+      ],
+      "note": "2nd-declension masculine noun (stem Cultr-)."
+    },
+    {
+      "id": "l027_11",
+      "english": "Edge",
+      "nom": "Ăcies",
+      "gen": "Ăciēī",
+      "gender": "f",
+      "derivatives": [],
+      "note": "5th-declension feminine noun (stem Ăci-)."
+    },
+    {
+      "id": "l027_12",
+      "english": "Carver",
+      "nom": "Structor",
+      "gen": "Structōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Structōr-)."
+    },
+    {
+      "id": "l027_13",
+      "english": "Dish",
+      "nom": "Discus",
+      "gen": "Discī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Disc-)."
+    },
+    {
+      "id": "l027_14",
+      "english": "Porringer",
+      "nom": "Cătillus",
+      "gen": "Cătillī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Cătill-)."
+    },
+    {
+      "id": "l027_15",
+      "english": "Platter",
+      "nom": "Pătĭna",
+      "gen": "Pătĭnae",
+      "gender": "f",
+      "derivatives": [
+        "paten"
+      ],
+      "note": "1st-declension feminine noun (stem Pătĭn-)."
+    },
+    {
+      "id": "l027_16",
+      "english": "Saucer",
+      "nom": "Ăcētābŭlum",
+      "gen": "Ăcētābŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Ăcētābŭl-)."
+    },
+    {
+      "id": "l027_17",
+      "english": "Spoon",
+      "nom": "Cochleāre",
+      "gen": "Cochleāris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Cochleār-)."
+    }
+  ]
+}

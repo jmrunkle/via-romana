@@ -1,0 +1,170 @@
+{
+  "id": "lesson_033",
+  "lessonNumber": 33,
+  "title": "Of Apparel (Part 3)",
+  "city": "Pompeii",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l033_01",
+      "english": "Apron",
+      "nom": "Præcinctōrium",
+      "gen": "Præcinctōriī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Præcinctōr-)."
+    },
+    {
+      "id": "l033_02",
+      "english": "Stockings",
+      "nom": "Tĭbiālia",
+      "gen": "Tĭbiālium",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension neuter noun."
+    },
+    {
+      "id": "l033_03",
+      "english": "Boot",
+      "nom": "Ŏcrea",
+      "gen": "Ŏcreae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Ŏcre-)."
+    },
+    {
+      "id": "l033_04",
+      "english": "Spur",
+      "nom": "Calcar",
+      "gen": "Calcāris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Calcār-)."
+    },
+    {
+      "id": "l033_05",
+      "english": "Shoe",
+      "nom": "Calceus",
+      "gen": "Calceī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "5th-declension masculine noun (stem Calc-)."
+    },
+    {
+      "id": "l033_06",
+      "english": "Shoe-latchet",
+      "nom": "Corrĭgia",
+      "gen": "Corrĭgiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Corrĭgi-)."
+    },
+    {
+      "id": "l033_07",
+      "english": "Slipper",
+      "nom": "Crĕpĭda",
+      "gen": "Crĕpĭdae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Crĕpĭd-)."
+    },
+    {
+      "id": "l033_08",
+      "english": "Sole or Sandal",
+      "nom": "Sŏlea",
+      "gen": "Sŏleae",
+      "gender": "f",
+      "derivatives": [
+        "sole"
+      ],
+      "note": "1st-declension feminine noun (stem Sŏle-)."
+    },
+    {
+      "id": "l033_09",
+      "english": "Socks",
+      "nom": "Socci",
+      "gen": "Soccōrum",
+      "gender": "m",
+      "derivatives": [
+        "sock"
+      ],
+      "note": "Plural-only 3rd-declension masculine noun."
+    },
+    {
+      "id": "l033_10",
+      "english": "Buskin",
+      "nom": "Cŏthurnus",
+      "gen": "Cŏthurnī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Cŏthurn-)."
+    },
+    {
+      "id": "l033_11",
+      "english": "Glove",
+      "nom": "Chīrŏthēca",
+      "gen": "Chīrŏthēcae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Chīrŏthēc-)."
+    },
+    {
+      "id": "l033_12",
+      "english": "Hook or Clasp",
+      "nom": "Uncus",
+      "gen": "Uncī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Unc-)."
+    },
+    {
+      "id": "l033_13",
+      "english": "Eye (of a Hook)",
+      "nom": "Ŏcellus",
+      "gen": "Ŏcellī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Ŏcell-)."
+    },
+    {
+      "id": "l033_14",
+      "english": "Ring",
+      "nom": "Annŭlus",
+      "gen": "Annŭlī",
+      "gender": "m",
+      "derivatives": [
+        "annular"
+      ],
+      "note": "2nd-declension masculine noun (stem Annŭl-)."
+    },
+    {
+      "id": "l033_15",
+      "english": "Veil",
+      "nom": "Vēlum",
+      "gen": "Vēlī",
+      "gender": "n",
+      "derivatives": [
+        "veil"
+      ],
+      "note": "2nd-declension neuter noun (stem Vēl-)."
+    },
+    {
+      "id": "l033_16",
+      "english": "Handkerchief",
+      "nom": "Sūdārium",
+      "gen": "Sūdāriī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Sūdār-)."
+    },
+    {
+      "id": "l033_17",
+      "english": "Pocket or Purse",
+      "nom": "Lŏcŭlus",
+      "gen": "Lŏcŭlī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Lŏcŭl-)."
+    }
+  ]
+}

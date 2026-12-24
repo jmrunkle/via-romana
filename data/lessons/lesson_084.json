@@ -1,0 +1,169 @@
+{
+  "id": "lesson_084",
+  "lessonNumber": 84,
+  "title": "Of Shipping and Navigation (Part 2)",
+  "city": "Londinium",
+  "province": "Britannia",
+  "entries": [
+    {
+      "id": "l084_01",
+      "english": "Sail-yard",
+      "nom": "Antenna",
+      "gen": "Antennae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Antenn-)."
+    },
+    {
+      "id": "l084_02",
+      "english": "Rope",
+      "nom": "Fūnis",
+      "gen": "Fūnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Fūn-)."
+    },
+    {
+      "id": "l084_03",
+      "english": "Cable",
+      "nom": "Rŭdens",
+      "gen": "Rŭdentis",
+      "gender": "c",
+      "derivatives": [],
+      "note": "3rd-declension common-gender noun (stem Rŭdent-)."
+    },
+    {
+      "id": "l084_04",
+      "english": "Anchor",
+      "nom": "Anchŏra",
+      "gen": "Anchŏrae",
+      "gender": "f",
+      "derivatives": [
+        "anchor"
+      ],
+      "note": "1st-declension feminine noun (stem Anchŏr-)."
+    },
+    {
+      "id": "l084_05",
+      "english": "Ballast",
+      "nom": "Săburra",
+      "gen": "Săburrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Săburr-)."
+    },
+    {
+      "id": "l084_06",
+      "english": "Master of a Ship",
+      "nom": "Nauclērus",
+      "gen": "Nauclērī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Nauclēr-)."
+    },
+    {
+      "id": "l084_07",
+      "english": "Pilot",
+      "nom": "Gŭbernātor",
+      "gen": "Gŭbernātōris",
+      "gender": "m",
+      "derivatives": [
+        "governor"
+      ],
+      "note": "3rd-declension masculine noun (stem Gŭbernātōr-)."
+    },
+    {
+      "id": "l084_08",
+      "english": "Mariner",
+      "nom": "Nauta",
+      "gen": "Nautae",
+      "gender": "m",
+      "derivatives": [],
+      "note": "1st-declension masculine noun (stem Naut-)."
+    },
+    {
+      "id": "l084_09",
+      "english": "Passenger",
+      "nom": "Vector",
+      "gen": "Vectōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Vectōr-)."
+    },
+    {
+      "id": "l084_10",
+      "english": "Fare or Freight",
+      "nom": "Naulum",
+      "gen": "Naulī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Naul-)."
+    },
+    {
+      "id": "l084_11",
+      "english": "Shipwreck",
+      "nom": "Naufrăgium",
+      "gen": "Naufrăgiī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Naufrăg-)."
+    },
+    {
+      "id": "l084_12",
+      "english": "Shipwright",
+      "nom": "Naupēgus",
+      "gen": "Naupēgī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Naupēg-)."
+    },
+    {
+      "id": "l084_13",
+      "english": "Sea-fight",
+      "nom": "Naumăchia",
+      "gen": "Naumăchiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Naumăchi-)."
+    },
+    {
+      "id": "l084_14",
+      "english": "Merchant",
+      "nom": "Mercātor",
+      "gen": "Mercātōris",
+      "gender": "m",
+      "derivatives": [
+        "merchant",
+        "mercantile"
+      ],
+      "note": "3rd-declension masculine noun (stem Mercātōr-)."
+    },
+    {
+      "id": "l084_15",
+      "english": "The Sink",
+      "nom": "Sentīna",
+      "gen": "Sentīnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Sentīn-)."
+    },
+    {
+      "id": "l084_16",
+      "english": "The Compass",
+      "nom": "Pyxĭdŭla Nautĭca",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l084_17",
+      "english": "The Flag",
+      "nom": "Ăplustre",
+      "gen": "Ăplustris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Ăplustr-)."
+    }
+  ]
+}

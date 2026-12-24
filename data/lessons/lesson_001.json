@@ -11,8 +11,10 @@
       "nom": "Aethēr",
       "gen": "Aethēris",
       "gender": "m",
-      "derivatives": ["ether", "ethereal"],
-      "note": "The clear space high above the clouds."
+      "derivatives": [
+        "ether"
+      ],
+      "note": "3rd-declension masculine noun (stem Aethēr-)."
     },
     {
       "id": "l001_02",
@@ -20,8 +22,11 @@
       "nom": "Stella",
       "gen": "Stellae",
       "gender": "f",
-      "derivatives": ["stellar", "constellation", "interstellar"],
-      "note": "A single star shining in the night sky."
+      "derivatives": [
+        "stellar",
+        "constellation"
+      ],
+      "note": "1st-declension feminine noun (stem Stell-)."
     },
     {
       "id": "l001_03",
@@ -29,17 +34,19 @@
       "nom": "Sīdus",
       "gen": "Sīdĕris",
       "gender": "n",
-      "derivatives": ["sidereal", "consider", "desire"],
-      "note": "A group or figure of stars; stem sīder- gives sidereal (measured by the stars)."
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Sīdĕr-)."
     },
     {
       "id": "l001_04",
-      "english": "A Blazing-star (Comet)",
+      "english": "A Comet or Blazing-star",
       "nom": "Cŏmeta",
       "gen": "Cŏmetae",
       "gender": "m",
-      "derivatives": ["comet", "cometary"],
-      "note": "Literally a 'long-haired' star trailing a bright tail; 1st-declension masculine."
+      "derivatives": [
+        "comet"
+      ],
+      "note": "1st-declension masculine noun (stem Cŏmet-)."
     },
     {
       "id": "l001_05",
@@ -47,8 +54,10 @@
       "nom": "Plănēta",
       "gen": "Plănētae",
       "gender": "m",
-      "derivatives": ["planet", "planetary", "planetarium"],
-      "note": "A 'wandering' star moving against the fixed stars; 1st-declension masculine."
+      "derivatives": [
+        "planet"
+      ],
+      "note": "1st-declension masculine noun (stem Plănēt-)."
     },
     {
       "id": "l001_06",
@@ -56,8 +65,8 @@
       "nom": "Sāturnus",
       "gen": "Sāturnī",
       "gender": "m",
-      "derivatives": ["Saturn", "Saturday", "saturnine"],
-      "note": "The outermost classical planet, named for the Roman god of time and harvest."
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Sāturn-)."
     },
     {
       "id": "l001_07",
@@ -65,8 +74,8 @@
       "nom": "Jūpitēr",
       "gen": "Jŏvis",
       "gender": "m",
-      "derivatives": ["jovial", "Jovian"],
-      "note": "Largest of the planets; its oblique stem Jŏv- yields English jovial and Jovian."
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Jŏv-)."
     },
     {
       "id": "l001_08",
@@ -74,8 +83,8 @@
       "nom": "Mars",
       "gen": "Martis",
       "gender": "m",
-      "derivatives": ["martial", "Martian", "March"],
-      "note": "The red planet; stem Mart- yields martial, Martian, and the month of March."
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Mart-)."
     },
     {
       "id": "l001_09",
@@ -83,17 +92,22 @@
       "nom": "Sōl",
       "gen": "Sōlis",
       "gender": "m",
-      "derivatives": ["solar", "solstice", "parasol"],
-      "note": "The daytime luminary; stem sōl- gives solar and solstice ('sun-standing')."
+      "derivatives": [
+        "solar",
+        "solstice"
+      ],
+      "note": "3rd-declension masculine noun (stem Sōl-)."
     },
     {
       "id": "l001_10",
-      "english": "Venus",
+      "english": "The Morning-star",
       "nom": "Vēnŭs",
-      "gen": "Vĕnĕris",
+      "gen": "Vēnĕris",
       "gender": "f",
-      "derivatives": ["venerate", "venerable", "venereal"],
-      "note": "The brightest planet (Morning and Evening Star); 3rd-declension stem Vĕnĕr-."
+      "derivatives": [
+        "venereal"
+      ],
+      "note": "3rd-declension feminine noun (stem Vēnĕr-)."
     },
     {
       "id": "l001_11",
@@ -101,8 +115,10 @@
       "nom": "Mercūrius",
       "gen": "Mercūriī",
       "gender": "m",
-      "derivatives": ["mercurial", "Mercury"],
-      "note": "The swiftest inner planet, named for the fleet-footed messenger."
+      "derivatives": [
+        "mercurial"
+      ],
+      "note": "2nd-declension masculine noun (stem Mercūr-)."
     },
     {
       "id": "l001_12",
@@ -110,35 +126,38 @@
       "nom": "Lūna",
       "gen": "Lūnae",
       "gender": "f",
-      "derivatives": ["lunar", "lunatic", "sublunary"],
-      "note": "The ruler of the night sky; stem lūn- gives lunar and sublunary."
+      "derivatives": [
+        "lunar",
+        "lunatic"
+      ],
+      "note": "1st-declension feminine noun (stem Lūn-)."
     },
     {
       "id": "l001_13",
-      "english": "The New Moon",
+      "english": "New Moon",
       "nom": "Nŏvīlūnium",
       "gen": "Nŏvīlūniī",
       "gender": "n",
-      "derivatives": ["novilunar", "novelty", "renovate"],
-      "note": "Compound of nŏvus ('new') and lūna ('moon'): the dark conjunction opening a lunar month."
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Nŏvīlūn-)."
     },
     {
       "id": "l001_14",
-      "english": "The Half Moon",
+      "english": "Half Moon",
       "nom": "Lūna sēmiplēna",
       "gen": "Lūnae sēmiplēnae",
       "gender": "f",
-      "derivatives": ["semiplenary", "semicircle"],
-      "note": "Literally 'half-full moon' (sēmi- 'half' + plēnus 'full'), seen at first or last quarter."
+      "derivatives": [],
+      "note": "Feminine noun phrase ('half-full moon')."
     },
     {
       "id": "l001_15",
-      "english": "The Full Moon",
+      "english": "Full Moon",
       "nom": "Plēnilūnium",
       "gen": "Plēnilūniī",
       "gender": "n",
-      "derivatives": ["plenilunar", "plenitude", "plenary"],
-      "note": "Compound of plēnus ('full') and lūna ('moon'): when the entire lunar disk is illuminated."
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Plēnilūn-)."
     },
     {
       "id": "l001_16",
@@ -146,8 +165,8 @@
       "nom": "Rādius",
       "gen": "Rādiī",
       "gender": "m",
-      "derivatives": ["radius", "radiant", "radiate", "radio"],
-      "note": "A ray or beam of light, or a spoke radiating from a wheel's center."
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Rād-)."
     },
     {
       "id": "l001_17",
@@ -155,8 +174,8 @@
       "nom": "Eclipsis",
       "gen": "Eclipsis",
       "gender": "f",
-      "derivatives": ["eclipse", "ecliptic"],
-      "note": "A failing or forsaking of light when sun or moon falls into shadow."
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Eclips-)."
     },
     {
       "id": "l001_18",
@@ -164,8 +183,10 @@
       "nom": "Ŏriens",
       "gen": "Ŏrientis",
       "gender": "m",
-      "derivatives": ["orient", "oriental", "orientation"],
-      "note": "From ŏrior ('to rise'): the quarter of the sky where the sun rises."
+      "derivatives": [
+        "orient"
+      ],
+      "note": "3rd-declension masculine noun (stem Ŏrient-)."
     },
     {
       "id": "l001_19",
@@ -173,8 +194,10 @@
       "nom": "Occidens",
       "gen": "Occidentis",
       "gender": "m",
-      "derivatives": ["occident", "occidental"],
-      "note": "From occĭdo ('to fall/set'): the quarter of the sky where the sun goes down."
+      "derivatives": [
+        "occident"
+      ],
+      "note": "3rd-declension masculine noun (stem Occident-)."
     },
     {
       "id": "l001_20",
@@ -182,8 +205,8 @@
       "nom": "Septentrio",
       "gen": "Septentriōnis",
       "gender": "m",
-      "derivatives": ["septentrional"],
-      "note": "From septem triōnēs ('seven plough-oxen'), the seven bright stars of the Great Bear."
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Septentriōn-)."
     },
     {
       "id": "l001_21",
@@ -191,8 +214,8 @@
       "nom": "Mērīdiēs",
       "gen": "Mērīdiēī",
       "gender": "m",
-      "derivatives": ["meridian", "meridional", "antemeridian"],
-      "note": "Fifth-declension masculine (medius + diēs): midday, and the south where the sun stands at noon."
+      "derivatives": [],
+      "note": "5th-declension masculine noun (stem Mērīdi-)."
     }
   ]
 }

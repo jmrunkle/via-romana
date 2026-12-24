@@ -1,0 +1,145 @@
+{
+  "id": "lesson_043",
+  "lessonNumber": 43,
+  "title": "Of God (Part 4)",
+  "city": "Carthago",
+  "province": "Africa",
+  "entries": [
+    {
+      "id": "l043_01",
+      "english": "Judge",
+      "nom": "Jūdex",
+      "gen": "Jūdĭcis",
+      "gender": "c",
+      "derivatives": [
+        "judicial"
+      ],
+      "note": "3rd-declension common-gender noun (stem Jūdĭc-)."
+    },
+    {
+      "id": "l043_02",
+      "english": "Judgment",
+      "nom": "Jūdĭcium",
+      "gen": "Jūdĭciī",
+      "gender": "n",
+      "derivatives": [
+        "judicious"
+      ],
+      "note": "2nd-declension neuter noun (stem Jūdĭc-)."
+    },
+    {
+      "id": "l043_03",
+      "english": "Heaven",
+      "nom": "Cœlum",
+      "gen": "Cœlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Cœl-)."
+    },
+    {
+      "id": "l043_04",
+      "english": "Glory",
+      "nom": "Glōria",
+      "gen": "Glōriae",
+      "gender": "f",
+      "derivatives": [
+        "glory",
+        "glorious"
+      ],
+      "note": "1st-declension feminine noun (stem Glōri-)."
+    },
+    {
+      "id": "l043_05",
+      "english": "Hell",
+      "nom": "Infernus",
+      "gen": "Infernī",
+      "gender": "m",
+      "derivatives": [
+        "inferno",
+        "infernal"
+      ],
+      "note": "2nd-declension masculine noun (stem Infern-)."
+    },
+    {
+      "id": "l043_06",
+      "english": "Torment",
+      "nom": "Tormentum",
+      "gen": "Tormentī",
+      "gender": "n",
+      "derivatives": [
+        "torment"
+      ],
+      "note": "2nd-declension neuter noun (stem Torment-)."
+    },
+    {
+      "id": "l043_07",
+      "english": "The Holy Ghost",
+      "nom": "Spīrĭtus Sanctus",
+      "gen": "Spīrĭtūs Sanctī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Spīrĭtūs Sanct-)."
+    },
+    {
+      "id": "l043_08",
+      "english": "Proceeding",
+      "nom": "Prōcēdens",
+      "gen": "Prōcēdentis",
+      "gender": "m",
+      "derivatives": [
+        "proceed",
+        "procession"
+      ],
+      "note": "3rd-declension masculine noun (stem Prōcēdent-)."
+    },
+    {
+      "id": "l043_09",
+      "english": "Sanctifier",
+      "nom": "Sanctĭfĭcātor",
+      "gen": "Sanctĭfĭcātōris",
+      "gender": "m",
+      "derivatives": [
+        "sanctify",
+        "sanctification"
+      ],
+      "note": "3rd-declension masculine noun (stem Sanctĭfĭcātōr-)."
+    },
+    {
+      "id": "l043_10",
+      "english": "Comforter",
+      "nom": "Consōlātor",
+      "gen": "Consōlātōris",
+      "gender": "m",
+      "derivatives": [
+        "console",
+        "consolation"
+      ],
+      "note": "3rd-declension masculine noun (stem Consōlātōr-)."
+    },
+    {
+      "id": "l043_11",
+      "english": "Gift",
+      "nom": "Dōnum",
+      "gen": "Dōnī",
+      "gender": "n",
+      "derivatives": [
+        "donation",
+        "donor"
+      ],
+      "note": "2nd-declension neuter noun (stem Dōn-)."
+    },
+    {
+      "id": "l043_12",
+      "english": "Grace",
+      "nom": "Grātia",
+      "gen": "Grātiae",
+      "gender": "f",
+      "derivatives": [
+        "grace",
+        "gracious",
+        "gratitude"
+      ],
+      "note": "1st-declension feminine noun (stem Grāti-)."
+    }
+  ]
+}

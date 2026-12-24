@@ -1,0 +1,178 @@
+{
+  "id": "lesson_055",
+  "lessonNumber": 55,
+  "title": "Of Moral Virtues and Vices (Part 5)",
+  "city": "Alexandria",
+  "province": "Aegyptus",
+  "entries": [
+    {
+      "id": "l055_01",
+      "english": "Boasting",
+      "nom": "Jactantia",
+      "gen": "Jactantiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Jactanti-)."
+    },
+    {
+      "id": "l055_02",
+      "english": "Impudence",
+      "nom": "Impŭdentia",
+      "gen": "Impŭdentiae",
+      "gender": "f",
+      "derivatives": [
+        "impudence"
+      ],
+      "note": "1st-declension feminine noun (stem Impŭdenti-)."
+    },
+    {
+      "id": "l055_03",
+      "english": "Bashfulness",
+      "nom": "Vĕrēcundia",
+      "gen": "Vĕrēcundiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Vĕrēcundi-)."
+    },
+    {
+      "id": "l055_04",
+      "english": "Humility",
+      "nom": "Hŭmĭlĭtas",
+      "gen": "Hŭmĭlĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "humility"
+      ],
+      "note": "3rd-declension feminine noun (stem Hŭmĭlĭtāt-)."
+    },
+    {
+      "id": "l055_05",
+      "english": "Proud",
+      "nom": "Sŭperbus",
+      "gen": "Sŭperba, Sŭperbum",
+      "gender": "adj",
+      "derivatives": [
+        "superb"
+      ],
+      "note": "Latin adjective (Sŭperbus, Sŭperba, Sŭperbum)."
+    },
+    {
+      "id": "l055_06",
+      "english": "Pride",
+      "nom": "Sŭperbia",
+      "gen": "Sŭperbiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Sŭperbi-)."
+    },
+    {
+      "id": "l055_07",
+      "english": "Valiant",
+      "nom": "Fortis",
+      "gen": "Fortis, Forte",
+      "gender": "adj",
+      "derivatives": [
+        "fort",
+        "fortify"
+      ],
+      "note": "Latin adjective (Fortis, Fortis, Forte)."
+    },
+    {
+      "id": "l055_08",
+      "english": "Valour or Fortitude",
+      "nom": "Fortĭtūdo",
+      "gen": "Fortĭtūdĭnis",
+      "gender": "f",
+      "derivatives": [
+        "fortitude"
+      ],
+      "note": "3rd-declension feminine noun (stem Fortĭtūdĭn-)."
+    },
+    {
+      "id": "l055_09",
+      "english": "Rashness",
+      "nom": "Tĕmĕrĭtas",
+      "gen": "Tĕmĕrĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "temerity"
+      ],
+      "note": "3rd-declension feminine noun (stem Tĕmĕrĭtāt-)."
+    },
+    {
+      "id": "l055_10",
+      "english": "Patience",
+      "nom": "Pătientia",
+      "gen": "Pătientiae",
+      "gender": "f",
+      "derivatives": [
+        "patience",
+        "patient"
+      ],
+      "note": "1st-declension feminine noun (stem Pătienti-)."
+    },
+    {
+      "id": "l055_11",
+      "english": "Cowardice",
+      "nom": "Pūsillănĭmĭtas",
+      "gen": "Pūsillănĭmĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "pusillanimous"
+      ],
+      "note": "3rd-declension feminine noun (stem Pūsillănĭmĭtāt-)."
+    },
+    {
+      "id": "l055_12",
+      "english": "Justice",
+      "nom": "Justĭtia",
+      "gen": "Justĭtiae",
+      "gender": "f",
+      "derivatives": [
+        "justice",
+        "justify"
+      ],
+      "note": "1st-declension feminine noun (stem Justĭti-)."
+    },
+    {
+      "id": "l055_13",
+      "english": "Just",
+      "nom": "Justus",
+      "gen": "Justa, Justum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Justus, Justa, Justum)."
+    },
+    {
+      "id": "l055_14",
+      "english": "Thief",
+      "nom": "Fūr",
+      "gen": "Fūris",
+      "gender": "c",
+      "derivatives": [
+        "furtive"
+      ],
+      "note": "3rd-declension common-gender noun (stem Fūr-)."
+    },
+    {
+      "id": "l055_15",
+      "english": "Robber",
+      "nom": "Lātro",
+      "gen": "Lātrōnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Lātrōn-)."
+    },
+    {
+      "id": "l055_16",
+      "english": "Church-robber",
+      "nom": "Sacrĭlĕgus",
+      "gen": "Sacrĭlĕgī",
+      "gender": "m",
+      "derivatives": [
+        "sacrilege"
+      ],
+      "note": "2nd-declension masculine noun (stem Sacrĭlĕg-)."
+    }
+  ]
+}

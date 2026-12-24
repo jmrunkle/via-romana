@@ -1,0 +1,167 @@
+{
+  "id": "lesson_031",
+  "lessonNumber": 31,
+  "title": "Of Apparel (Part 1)",
+  "city": "Capua",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l031_01",
+      "english": "Garment",
+      "nom": "Vestis",
+      "gen": "Vestis",
+      "gender": "f",
+      "derivatives": [
+        "vest",
+        "vestment"
+      ],
+      "note": "3rd-declension feminine noun (stem Vest-)."
+    },
+    {
+      "id": "l031_02",
+      "english": "Clothing",
+      "nom": "Vestītus",
+      "gen": "Vestītūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Vestīt-)."
+    },
+    {
+      "id": "l031_03",
+      "english": "Cloth",
+      "nom": "Pannus",
+      "gen": "Pannī",
+      "gender": "m",
+      "derivatives": [
+        "pane"
+      ],
+      "note": "2nd-declension masculine noun (stem Pann-)."
+    },
+    {
+      "id": "l031_04",
+      "english": "Linen",
+      "nom": "Linteum",
+      "gen": "Linteī",
+      "gender": "n",
+      "derivatives": [
+        "lint"
+      ],
+      "note": "5th-declension neuter noun (stem Lint-)."
+    },
+    {
+      "id": "l031_05",
+      "english": "Canvas",
+      "nom": "Cannăbeum",
+      "gen": "Cannăbeī",
+      "gender": "n",
+      "derivatives": [
+        "canvas"
+      ],
+      "note": "5th-declension neuter noun (stem Cannăb-)."
+    },
+    {
+      "id": "l031_06",
+      "english": "Cotton",
+      "nom": "Gossypium",
+      "gen": "Gossypiī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Gossyp-)."
+    },
+    {
+      "id": "l031_07",
+      "english": "Silk",
+      "nom": "Sērĭcum",
+      "gen": "Sērĭcī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Sērĭc-)."
+    },
+    {
+      "id": "l031_08",
+      "english": "Velvet",
+      "nom": "Hŏlosērĭcum",
+      "gen": "Hŏlosērĭcī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Hŏlosērĭc-)."
+    },
+    {
+      "id": "l031_09",
+      "english": "Sackcloth",
+      "nom": "Saccus",
+      "gen": "Saccī",
+      "gender": "m",
+      "derivatives": [
+        "sack",
+        "satchel"
+      ],
+      "note": "2nd-declension masculine noun (stem Sacc-)."
+    },
+    {
+      "id": "l031_10",
+      "english": "Hat",
+      "nom": "Gălērus",
+      "gen": "Gălērī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Gălēr-)."
+    },
+    {
+      "id": "l031_11",
+      "english": "Cap",
+      "nom": "Pīleus",
+      "gen": "Pīleī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "5th-declension masculine noun (stem Pīl-)."
+    },
+    {
+      "id": "l031_12",
+      "english": "Hood or Veil",
+      "nom": "Pĕplum",
+      "gen": "Pĕplī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Pĕpl-)."
+    },
+    {
+      "id": "l031_13",
+      "english": "Ear-ring",
+      "nom": "Inauris",
+      "gen": "Inauris",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Inaur-)."
+    },
+    {
+      "id": "l031_14",
+      "english": "Neck-lace",
+      "nom": "Mŏnīle",
+      "gen": "Mŏnīlis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Mŏnīl-)."
+    },
+    {
+      "id": "l031_15",
+      "english": "Chain",
+      "nom": "Torquis",
+      "gen": "Torquis",
+      "gender": "c",
+      "derivatives": [
+        "torque"
+      ],
+      "note": "3rd-declension common-gender noun (stem Torqu-)."
+    },
+    {
+      "id": "l031_16",
+      "english": "Bracelet",
+      "nom": "Armilla",
+      "gen": "Armillae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Armill-)."
+    }
+  ]
+}

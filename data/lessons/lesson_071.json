@@ -1,0 +1,189 @@
+{
+  "id": "lesson_071",
+  "lessonNumber": 71,
+  "title": "Of the Church and Ecclesiastical Matters (Part 2)",
+  "city": "Athenae",
+  "province": "Achaea",
+  "entries": [
+    {
+      "id": "l071_01",
+      "english": "Congregation",
+      "nom": "Congrĕgātio",
+      "gen": "Congrĕgātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "congregation",
+        "congregate"
+      ],
+      "note": "3rd-declension feminine noun (stem Congrĕgātiōn-)."
+    },
+    {
+      "id": "l071_02",
+      "english": "Lay-man",
+      "nom": "Lāĭcus",
+      "gen": "Lāĭcī",
+      "gender": "m",
+      "derivatives": [
+        "laity"
+      ],
+      "note": "2nd-declension masculine noun (stem Lāĭc-)."
+    },
+    {
+      "id": "l071_03",
+      "english": "Clergy-man",
+      "nom": "Clērĭcus",
+      "gen": "Clērĭcī",
+      "gender": "m",
+      "derivatives": [
+        "clergy",
+        "clerical"
+      ],
+      "note": "2nd-declension masculine noun (stem Clērĭc-)."
+    },
+    {
+      "id": "l071_04",
+      "english": "Priest",
+      "nom": "Săcerdos",
+      "gen": "Săcerdōtis",
+      "gender": "c",
+      "derivatives": [
+        "sacerdotal"
+      ],
+      "note": "3rd-declension common-gender noun (stem Săcerdōt-)."
+    },
+    {
+      "id": "l071_05",
+      "english": "Parish",
+      "nom": "Părochia",
+      "gen": "Părochiae",
+      "gender": "f",
+      "derivatives": [
+        "parish",
+        "parochial"
+      ],
+      "note": "1st-declension feminine noun (stem Părochi-)."
+    },
+    {
+      "id": "l071_06",
+      "english": "Chaplain",
+      "nom": "Săcellānus",
+      "gen": "Săcellānī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Săcellān-)."
+    },
+    {
+      "id": "l071_07",
+      "english": "Deacon",
+      "nom": "Diācŏnus",
+      "gen": "Diācŏnī",
+      "gender": "m",
+      "derivatives": [
+        "deacon",
+        "diaconate"
+      ],
+      "note": "2nd-declension masculine noun (stem Diācŏn-)."
+    },
+    {
+      "id": "l071_08",
+      "english": "Bishop",
+      "nom": "Ĕpiscŏpus",
+      "gen": "Ĕpiscŏpī",
+      "gender": "m",
+      "derivatives": [
+        "bishop"
+      ],
+      "note": "2nd-declension masculine noun (stem Ĕpiscŏp-)."
+    },
+    {
+      "id": "l071_09",
+      "english": "Diocese",
+      "nom": "Diœcēsis",
+      "gen": "Diœcēsis",
+      "gender": "f",
+      "derivatives": [
+        "diocese"
+      ],
+      "note": "3rd-declension feminine noun (stem Diœcēs-)."
+    },
+    {
+      "id": "l071_10",
+      "english": "Elder or Presbyter",
+      "nom": "Presbyter",
+      "gen": "Presbyterī",
+      "gender": "m",
+      "derivatives": [
+        "priest"
+      ],
+      "note": "2nd-declension masculine noun (stem Presbyter-)."
+    },
+    {
+      "id": "l071_11",
+      "english": "Reader",
+      "nom": "Lector",
+      "gen": "Lectōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Lectōr-)."
+    },
+    {
+      "id": "l071_12",
+      "english": "Preacher",
+      "nom": "Concionātor",
+      "gen": "Concionātōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Concionātōr-)."
+    },
+    {
+      "id": "l071_13",
+      "english": "Sermon",
+      "nom": "Concio",
+      "gen": "Conciōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Conciōn-)."
+    },
+    {
+      "id": "l071_14",
+      "english": "Catechism",
+      "nom": "Cătēchismus",
+      "gen": "Cătēchismī",
+      "gender": "m",
+      "derivatives": [
+        "catechism",
+        "catechist"
+      ],
+      "note": "2nd-declension masculine noun (stem Cătēchism-)."
+    },
+    {
+      "id": "l071_15",
+      "english": "Church-warden or Sexton",
+      "nom": "Ædĭtuus",
+      "gen": "Ædĭtuī",
+      "gender": "m",
+      "derivatives": [
+        "sexton"
+      ],
+      "note": "2nd-declension masculine noun (stem Ædĭtu-)."
+    },
+    {
+      "id": "l071_16",
+      "english": "The Scriptures",
+      "nom": "Scriptūræ",
+      "gen": "Scriptūrārum",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l071_17",
+      "english": "The Bible",
+      "nom": "Biblia",
+      "gen": "Bibliōrum",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension neuter noun."
+    }
+  ]
+}

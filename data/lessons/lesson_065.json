@@ -1,0 +1,143 @@
+{
+  "id": "lesson_065",
+  "lessonNumber": 65,
+  "title": "Of Household-stuff (Part 4)",
+  "city": "Athenae",
+  "province": "Achaea",
+  "entries": [
+    {
+      "id": "l065_01",
+      "english": "Comb",
+      "nom": "Pecten",
+      "gen": "Pectĭnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Pectĭn-)."
+    },
+    {
+      "id": "l065_02",
+      "english": "Brush",
+      "nom": "Scōpŭla",
+      "gen": "Scōpŭlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Scōpŭl-)."
+    },
+    {
+      "id": "l065_03",
+      "english": "Looking-glass",
+      "nom": "Spĕcŭlum",
+      "gen": "Spĕcŭlī",
+      "gender": "n",
+      "derivatives": [
+        "speculate"
+      ],
+      "note": "2nd-declension neuter noun (stem Spĕcŭl-)."
+    },
+    {
+      "id": "l065_04",
+      "english": "Spectacles",
+      "nom": "Conspĭcillum",
+      "gen": "Conspĭcillī",
+      "gender": "n",
+      "derivatives": [
+        "conspicuous"
+      ],
+      "note": "2nd-declension neuter noun (stem Conspĭcill-)."
+    },
+    {
+      "id": "l065_05",
+      "english": "Thimble",
+      "nom": "Dĭgĭtāle",
+      "gen": "Dĭgĭtālis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Dĭgĭtāl-)."
+    },
+    {
+      "id": "l065_06",
+      "english": "Needle",
+      "nom": "Ăcus",
+      "gen": "Ăcūs",
+      "gender": "f",
+      "derivatives": [],
+      "note": "4th-declension feminine noun (stem Ăc-)."
+    },
+    {
+      "id": "l065_07",
+      "english": "Needle's Eye",
+      "nom": "Fōrāmen Ăcūs",
+      "gen": "",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Neuter noun."
+    },
+    {
+      "id": "l065_08",
+      "english": "Pin",
+      "nom": "Ăcĭcŭla",
+      "gen": "Ăcĭcŭlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Ăcĭcŭl-)."
+    },
+    {
+      "id": "l065_09",
+      "english": "Distaff",
+      "nom": "Cōlus",
+      "gen": "Cōlī",
+      "gender": "f",
+      "derivatives": [],
+      "note": "2nd-declension feminine noun (stem Cōl-)."
+    },
+    {
+      "id": "l065_10",
+      "english": "Spindle",
+      "nom": "Fūsus",
+      "gen": "Fūsī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Fūs-)."
+    },
+    {
+      "id": "l065_11",
+      "english": "Shears or Scissors",
+      "nom": "Forfex",
+      "gen": "Forfĭcis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Forfĭc-)."
+    },
+    {
+      "id": "l065_12",
+      "english": "Purse",
+      "nom": "Crŭmēna",
+      "gen": "Crŭmēnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Crŭmēn-)."
+    },
+    {
+      "id": "l065_13",
+      "english": "Bottom of Yarn",
+      "nom": "Glŏmus",
+      "gen": "Glŏmī",
+      "gender": "m",
+      "derivatives": [
+        "conglomerate"
+      ],
+      "note": "2nd-declension masculine noun (stem Glŏm-)."
+    },
+    {
+      "id": "l065_14",
+      "english": "Thread",
+      "nom": "Fīlum",
+      "gen": "Fīlī",
+      "gender": "n",
+      "derivatives": [
+        "file"
+      ],
+      "note": "2nd-declension neuter noun (stem Fīl-)."
+    }
+  ]
+}

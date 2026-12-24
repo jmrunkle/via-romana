@@ -1,0 +1,128 @@
+{
+  "id": "lesson_009",
+  "lessonNumber": 9,
+  "title": "Of Stones and Metals (Part 2)",
+  "city": "Roma",
+  "province": "Italia",
+  "entries": [
+    {
+      "id": "l009_01",
+      "english": "Metal",
+      "nom": "Mĕtallum",
+      "gen": "Mĕtallī",
+      "gender": "n",
+      "derivatives": [
+        "metallic"
+      ],
+      "note": "2nd-declension neuter noun (stem Mĕtall-)."
+    },
+    {
+      "id": "l009_02",
+      "english": "Minerals",
+      "nom": "Mĭnĕrālia",
+      "gen": "Mĭnĕrālium",
+      "gender": "n",
+      "derivatives": [
+        "mineral"
+      ],
+      "note": "Plural-only 3rd-declension neuter noun."
+    },
+    {
+      "id": "l009_03",
+      "english": "Gold",
+      "nom": "Aurum",
+      "gen": "Aurī",
+      "gender": "n",
+      "derivatives": [
+        "aureole"
+      ],
+      "note": "2nd-declension neuter noun (stem Aur-)."
+    },
+    {
+      "id": "l009_04",
+      "english": "Silver",
+      "nom": "Argentum",
+      "gen": "Argentī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Argent-)."
+    },
+    {
+      "id": "l009_05",
+      "english": "Brass",
+      "nom": "Ŏrĭchalcum",
+      "gen": "Ŏrĭchalcī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Ŏrĭchalc-)."
+    },
+    {
+      "id": "l009_06",
+      "english": "Copper",
+      "nom": "Æs",
+      "gen": "Æris",
+      "gender": "n",
+      "derivatives": [
+        "copper"
+      ],
+      "note": "3rd-declension neuter noun (stem Ær-)."
+    },
+    {
+      "id": "l009_07",
+      "english": "Iron",
+      "nom": "Ferrum",
+      "gen": "Ferrī",
+      "gender": "n",
+      "derivatives": [
+        "ferrous",
+        "ferric"
+      ],
+      "note": "2nd-declension neuter noun (stem Ferr-)."
+    },
+    {
+      "id": "l009_08",
+      "english": "Steel",
+      "nom": "Chălybs",
+      "gen": "Chălybis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Chălyb-)."
+    },
+    {
+      "id": "l009_09",
+      "english": "Lead",
+      "nom": "Plumbum",
+      "gen": "Plumbī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Plumb-)."
+    },
+    {
+      "id": "l009_10",
+      "english": "Tin",
+      "nom": "Stannum",
+      "gen": "Stannī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Stann-)."
+    },
+    {
+      "id": "l009_11",
+      "english": "Quicksilver",
+      "nom": "Argentum vīvum",
+      "gen": "Argentī vīvī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Argentī vīv-)."
+    },
+    {
+      "id": "l009_12",
+      "english": "Verdigris or Rust",
+      "nom": "Ærūgo",
+      "gen": "Ærūgĭnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Ærūgĭn-)."
+    }
+  ]
+}

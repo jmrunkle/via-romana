@@ -1,0 +1,182 @@
+{
+  "id": "lesson_008",
+  "lessonNumber": 8,
+  "title": "Of Stones and Metals (Part 1)",
+  "city": "Roma",
+  "province": "Italia",
+  "entries": [
+    {
+      "id": "l008_01",
+      "english": "Great Stone",
+      "nom": "Saxum",
+      "gen": "Saxī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Sax-)."
+    },
+    {
+      "id": "l008_02",
+      "english": "Pebble",
+      "nom": "Calcŭlus",
+      "gen": "Calcŭlī",
+      "gender": "m",
+      "derivatives": [
+        "calculate",
+        "calculator"
+      ],
+      "note": "2nd-declension masculine noun (stem Calcŭl-)."
+    },
+    {
+      "id": "l008_03",
+      "english": "Flint",
+      "nom": "Sĭlex",
+      "gen": "Sĭlĭcis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Sĭlĭc-)."
+    },
+    {
+      "id": "l008_04",
+      "english": "Whetstone",
+      "nom": "Cōs",
+      "gen": "Cōtis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Cōt-)."
+    },
+    {
+      "id": "l008_05",
+      "english": "Stone",
+      "nom": "Lăpis",
+      "gen": "Lăpĭdis",
+      "gender": "m",
+      "derivatives": [
+        "lapidary"
+      ],
+      "note": "3rd-declension masculine noun (stem Lăpĭd-)."
+    },
+    {
+      "id": "l008_06",
+      "english": "Touchstone",
+      "nom": "Lydius Lăpis",
+      "gen": "",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Masculine noun."
+    },
+    {
+      "id": "l008_07",
+      "english": "Loadstone",
+      "nom": "Magnēs",
+      "gen": "Magnētis",
+      "gender": "m",
+      "derivatives": [
+        "magnet",
+        "magnetic"
+      ],
+      "note": "3rd-declension masculine noun (stem Magnēt-)."
+    },
+    {
+      "id": "l008_08",
+      "english": "Marble",
+      "nom": "Marmor",
+      "gen": "Marmŏris",
+      "gender": "n",
+      "derivatives": [
+        "marble"
+      ],
+      "note": "3rd-declension neuter noun (stem Marmŏr-)."
+    },
+    {
+      "id": "l008_09",
+      "english": "Amber",
+      "nom": "Succĭnum",
+      "gen": "Succĭnī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Succĭn-)."
+    },
+    {
+      "id": "l008_10",
+      "english": "Jasper",
+      "nom": "Iaspis",
+      "gen": "Iaspĭdis",
+      "gender": "f",
+      "derivatives": [
+        "jasper"
+      ],
+      "note": "3rd-declension feminine noun (stem Iaspĭd-)."
+    },
+    {
+      "id": "l008_11",
+      "english": "Crystal",
+      "nom": "Crystallus",
+      "gen": "Crystallī",
+      "gender": "f",
+      "derivatives": [
+        "crystal"
+      ],
+      "note": "2nd-declension feminine noun (stem Crystall-)."
+    },
+    {
+      "id": "l008_12",
+      "english": "Pearl",
+      "nom": "Margărīta",
+      "gen": "Margărītae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Margărīt-)."
+    },
+    {
+      "id": "l008_13",
+      "english": "Emerald",
+      "nom": "Smăragdus",
+      "gen": "Smăragdī",
+      "gender": "m",
+      "derivatives": [
+        "emerald"
+      ],
+      "note": "2nd-declension masculine noun (stem Smăragd-)."
+    },
+    {
+      "id": "l008_14",
+      "english": "Brimstone",
+      "nom": "Sulphur",
+      "gen": "Sulphŭris",
+      "gender": "n",
+      "derivatives": [
+        "sulfur"
+      ],
+      "note": "3rd-declension neuter noun (stem Sulphŭr-)."
+    },
+    {
+      "id": "l008_15",
+      "english": "Chalk",
+      "nom": "Crēta",
+      "gen": "Crētae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Crēt-)."
+    },
+    {
+      "id": "l008_16",
+      "english": "Glass",
+      "nom": "Vĭtrum",
+      "gen": "Vĭtrī",
+      "gender": "n",
+      "derivatives": [
+        "vitreous"
+      ],
+      "note": "2nd-declension neuter noun (stem Vĭtr-)."
+    },
+    {
+      "id": "l008_17",
+      "english": "Quarry",
+      "nom": "Lăpĭcīdīna",
+      "gen": "Lăpĭcīdīnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Lăpĭcīdīn-)."
+    }
+  ]
+}

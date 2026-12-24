@@ -1,0 +1,170 @@
+{
+  "id": "lesson_062",
+  "lessonNumber": 62,
+  "title": "Of Household-stuff (Part 1)",
+  "city": "Alexandria",
+  "province": "Aegyptus",
+  "entries": [
+    {
+      "id": "l062_01",
+      "english": "Utensils",
+      "nom": "Ūtensĭlia",
+      "gen": "Ūtensĭlium",
+      "gender": "n",
+      "derivatives": [
+        "utensil"
+      ],
+      "note": "Plural-only 3rd-declension neuter noun."
+    },
+    {
+      "id": "l062_02",
+      "english": "Furniture",
+      "nom": "Appărātus",
+      "gen": "Appărātūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Appărāt-)."
+    },
+    {
+      "id": "l062_03",
+      "english": "Cupboard or Side-table",
+      "nom": "Ăbăcus",
+      "gen": "Ăbăcī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Ăbăc-)."
+    },
+    {
+      "id": "l062_04",
+      "english": "Seat",
+      "nom": "Sēdes",
+      "gen": "Sēdis",
+      "gender": "f",
+      "derivatives": [
+        "sedentary"
+      ],
+      "note": "3rd-declension feminine noun (stem Sēd-)."
+    },
+    {
+      "id": "l062_05",
+      "english": "Chair",
+      "nom": "Căthĕdra",
+      "gen": "Căthĕdrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Căthĕdr-)."
+    },
+    {
+      "id": "l062_06",
+      "english": "Stool",
+      "nom": "Sella",
+      "gen": "Sellae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Sell-)."
+    },
+    {
+      "id": "l062_07",
+      "english": "Bench",
+      "nom": "Scamnum",
+      "gen": "Scamnī",
+      "gender": "n",
+      "derivatives": [
+        "shambles"
+      ],
+      "note": "2nd-declension neuter noun (stem Scamn-)."
+    },
+    {
+      "id": "l062_08",
+      "english": "Footstool",
+      "nom": "Scăbellum",
+      "gen": "Scăbellī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Scăbell-)."
+    },
+    {
+      "id": "l062_09",
+      "english": "Cushion",
+      "nom": "Pulvīnus",
+      "gen": "Pulvīnī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Pulvīn-)."
+    },
+    {
+      "id": "l062_10",
+      "english": "Carpet",
+      "nom": "Tăpēs",
+      "gen": "Tăpētis",
+      "gender": "m",
+      "derivatives": [
+        "tapestry"
+      ],
+      "note": "3rd-declension masculine noun (stem Tăpēt-)."
+    },
+    {
+      "id": "l062_11",
+      "english": "Great Chest or Ark",
+      "nom": "Arca",
+      "gen": "Arcae",
+      "gender": "f",
+      "derivatives": [
+        "ark"
+      ],
+      "note": "1st-declension feminine noun (stem Arc-)."
+    },
+    {
+      "id": "l062_12",
+      "english": "Chest or Coffer",
+      "nom": "Cista",
+      "gen": "Cistae",
+      "gender": "f",
+      "derivatives": [
+        "chest"
+      ],
+      "note": "1st-declension feminine noun (stem Cist-)."
+    },
+    {
+      "id": "l062_13",
+      "english": "Box",
+      "nom": "Pyxis",
+      "gen": "Pyxĭdis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Pyxĭd-)."
+    },
+    {
+      "id": "l062_14",
+      "english": "Case",
+      "nom": "Thēca",
+      "gen": "Thēcae",
+      "gender": "f",
+      "derivatives": [
+        "apothecary"
+      ],
+      "note": "1st-declension feminine noun (stem Thēc-)."
+    },
+    {
+      "id": "l062_15",
+      "english": "Basket",
+      "nom": "Corbis",
+      "gen": "Corbis",
+      "gender": "c",
+      "derivatives": [],
+      "note": "3rd-declension common-gender noun (stem Corb-)."
+    },
+    {
+      "id": "l062_16",
+      "english": "Vessel",
+      "nom": "Vās",
+      "gen": "Vāsis",
+      "gender": "n",
+      "derivatives": [
+        "vase",
+        "vessel"
+      ],
+      "note": "3rd-declension neuter noun (stem Vās-)."
+    }
+  ]
+}

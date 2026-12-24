@@ -1,0 +1,172 @@
+{
+  "id": "lesson_010",
+  "lessonNumber": 10,
+  "title": "Of the Parts of Man's Body (Part 1)",
+  "city": "Roma",
+  "province": "Italia",
+  "entries": [
+    {
+      "id": "l010_01",
+      "english": "Body",
+      "nom": "Corpus",
+      "gen": "Corpŏris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Corpŏr-)."
+    },
+    {
+      "id": "l010_02",
+      "english": "Member",
+      "nom": "Membrum",
+      "gen": "Membrī",
+      "gender": "n",
+      "derivatives": [
+        "member"
+      ],
+      "note": "2nd-declension neuter noun (stem Membr-)."
+    },
+    {
+      "id": "l010_03",
+      "english": "Limb",
+      "nom": "Artus",
+      "gen": "Artūs",
+      "gender": "m",
+      "derivatives": [
+        "article"
+      ],
+      "note": "4th-declension masculine noun (stem Art-)."
+    },
+    {
+      "id": "l010_04",
+      "english": "Bone",
+      "nom": "Os",
+      "gen": "Ossis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Oss-)."
+    },
+    {
+      "id": "l010_05",
+      "english": "Gristle",
+      "nom": "Cartĭlāgo",
+      "gen": "Cartĭlāgĭnis",
+      "gender": "f",
+      "derivatives": [
+        "cartilage"
+      ],
+      "note": "3rd-declension feminine noun (stem Cartĭlāgĭn-)."
+    },
+    {
+      "id": "l010_06",
+      "english": "Gland",
+      "nom": "Glandŭla",
+      "gen": "Glandŭlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Glandŭl-)."
+    },
+    {
+      "id": "l010_07",
+      "english": "Sinew",
+      "nom": "Nervus",
+      "gen": "Nervī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Nerv-)."
+    },
+    {
+      "id": "l010_08",
+      "english": "Vein",
+      "nom": "Vēna",
+      "gen": "Vēnae",
+      "gender": "f",
+      "derivatives": [
+        "vein"
+      ],
+      "note": "1st-declension feminine noun (stem Vēn-)."
+    },
+    {
+      "id": "l010_09",
+      "english": "Artery",
+      "nom": "Artēria",
+      "gen": "Artēriae",
+      "gender": "f",
+      "derivatives": [
+        "artery",
+        "arterial"
+      ],
+      "note": "1st-declension feminine noun (stem Artēri-)."
+    },
+    {
+      "id": "l010_10",
+      "english": "Flesh",
+      "nom": "Căro",
+      "gen": "Carnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Carn-)."
+    },
+    {
+      "id": "l010_11",
+      "english": "Muscle",
+      "nom": "Muscŭlus",
+      "gen": "Muscŭlī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Muscŭl-)."
+    },
+    {
+      "id": "l010_12",
+      "english": "Skin",
+      "nom": "Cŭtis",
+      "gen": "Cŭtis",
+      "gender": "f",
+      "derivatives": [
+        "cuticle"
+      ],
+      "note": "3rd-declension feminine noun (stem Cŭt-)."
+    },
+    {
+      "id": "l010_13",
+      "english": "Membrane or Film",
+      "nom": "Membrāna",
+      "gen": "Membrānae",
+      "gender": "f",
+      "derivatives": [
+        "membrane"
+      ],
+      "note": "1st-declension feminine noun (stem Membrān-)."
+    },
+    {
+      "id": "l010_14",
+      "english": "Fibre",
+      "nom": "Fībra",
+      "gen": "Fībrae",
+      "gender": "f",
+      "derivatives": [
+        "fiber"
+      ],
+      "note": "1st-declension feminine noun (stem Fībr-)."
+    },
+    {
+      "id": "l010_15",
+      "english": "Hair of the Head",
+      "nom": "Căpillus",
+      "gen": "Căpillī",
+      "gender": "m",
+      "derivatives": [
+        "capillary"
+      ],
+      "note": "2nd-declension masculine noun (stem Căpill-)."
+    },
+    {
+      "id": "l010_16",
+      "english": "Curled Lock",
+      "nom": "Cincinnus",
+      "gen": "Cincinnī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Cincinn-)."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "lesson_079",
+  "lessonNumber": 79,
+  "title": "Of Warfare (Part 1)",
+  "city": "Massilia",
+  "province": "Gallia",
+  "entries": [
+    {
+      "id": "l079_01",
+      "english": "War",
+      "nom": "Bellum",
+      "gen": "Bellī",
+      "gender": "n",
+      "derivatives": [
+        "bellicose",
+        "belligerent"
+      ],
+      "note": "2nd-declension neuter noun (stem Bell-)."
+    },
+    {
+      "id": "l079_02",
+      "english": "Truce",
+      "nom": "Indūtiæ",
+      "gen": "Indūtiārum",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l079_03",
+      "english": "Warfare",
+      "nom": "Mīlĭtia",
+      "gen": "Mīlĭtiae",
+      "gender": "f",
+      "derivatives": [
+        "military"
+      ],
+      "note": "1st-declension feminine noun (stem Mīlĭti-)."
+    },
+    {
+      "id": "l079_04",
+      "english": "Enemy",
+      "nom": "Hostis",
+      "gen": "Hostis",
+      "gender": "m",
+      "derivatives": [
+        "hostile",
+        "host"
+      ],
+      "note": "3rd-declension masculine noun (stem Host-)."
+    },
+    {
+      "id": "l079_05",
+      "english": "Friend or Ally",
+      "nom": "Sŏcius",
+      "gen": "Sŏciī",
+      "gender": "m",
+      "derivatives": [
+        "social",
+        "society"
+      ],
+      "note": "2nd-declension masculine noun (stem Sŏc-)."
+    },
+    {
+      "id": "l079_06",
+      "english": "Pay",
+      "nom": "Stīpendium",
+      "gen": "Stīpendiī",
+      "gender": "n",
+      "derivatives": [
+        "stipend"
+      ],
+      "note": "2nd-declension neuter noun (stem Stīpend-)."
+    },
+    {
+      "id": "l079_07",
+      "english": "Forces",
+      "nom": "Cōpiæ",
+      "gen": "Cōpiārum",
+      "gender": "f",
+      "derivatives": [
+        "copious"
+      ],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l079_08",
+      "english": "Army",
+      "nom": "Exercĭtus",
+      "gen": "Exercĭtūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Exercĭt-)."
+    },
+    {
+      "id": "l079_09",
+      "english": "Regiment or Legion",
+      "nom": "Lĕgio",
+      "gen": "Lĕgiōnis",
+      "gender": "f",
+      "derivatives": [
+        "legion"
+      ],
+      "note": "3rd-declension feminine noun (stem Lĕgiōn-)."
+    },
+    {
+      "id": "l079_10",
+      "english": "Troop of Horse",
+      "nom": "Turma",
+      "gen": "Turmae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Turm-)."
+    },
+    {
+      "id": "l079_11",
+      "english": "Company of Foot",
+      "nom": "Cŏhors",
+      "gen": "Cŏhortis",
+      "gender": "f",
+      "derivatives": [
+        "cohort"
+      ],
+      "note": "3rd-declension feminine noun (stem Cŏhort-)."
+    },
+    {
+      "id": "l079_12",
+      "english": "Band or Squadron",
+      "nom": "Mănĭpŭlus",
+      "gen": "Mănĭpŭlī",
+      "gender": "m",
+      "derivatives": [
+        "manipulate"
+      ],
+      "note": "2nd-declension masculine noun (stem Mănĭpŭl-)."
+    },
+    {
+      "id": "l079_13",
+      "english": "Brigade",
+      "nom": "Agmen",
+      "gen": "Agmĭnis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Agmĭn-)."
+    },
+    {
+      "id": "l079_14",
+      "english": "General",
+      "nom": "Impĕrātor",
+      "gen": "Impĕrātōris",
+      "gender": "m",
+      "derivatives": [
+        "emperor",
+        "imperial"
+      ],
+      "note": "3rd-declension masculine noun (stem Impĕrātōr-)."
+    },
+    {
+      "id": "l079_15",
+      "english": "Captain",
+      "nom": "Dux",
+      "gen": "Dŭcis",
+      "gender": "m",
+      "derivatives": [
+        "duke",
+        "conduct"
+      ],
+      "note": "3rd-declension masculine noun (stem Dŭc-)."
+    },
+    {
+      "id": "l079_16",
+      "english": "Centurion",
+      "nom": "Centŭrio",
+      "gen": "Centŭriōnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Centŭriōn-)."
+    }
+  ]
+}

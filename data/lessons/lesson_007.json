@@ -1,0 +1,147 @@
+{
+  "id": "lesson_007",
+  "lessonNumber": 7,
+  "title": "Of the Elements and Meteors (Part 6)",
+  "city": "Roma",
+  "province": "Italia",
+  "entries": [
+    {
+      "id": "l007_01",
+      "english": "Earth",
+      "nom": "Terra",
+      "gen": "Terrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Terr-)."
+    },
+    {
+      "id": "l007_02",
+      "english": "Mountain",
+      "nom": "Mons",
+      "gen": "Montis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Mont-)."
+    },
+    {
+      "id": "l007_03",
+      "english": "Valley",
+      "nom": "Vallis",
+      "gen": "Vallis",
+      "gender": "f",
+      "derivatives": [
+        "valley",
+        "vale"
+      ],
+      "note": "3rd-declension feminine noun (stem Vall-)."
+    },
+    {
+      "id": "l007_04",
+      "english": "Rock",
+      "nom": "Rūpēs",
+      "gen": "Rūpis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Rūp-)."
+    },
+    {
+      "id": "l007_05",
+      "english": "Plain or Champain",
+      "nom": "Plānĭtiēs",
+      "gen": "Plānĭtiēī",
+      "gender": "f",
+      "derivatives": [],
+      "note": "5th-declension feminine noun (stem Plānĭti-)."
+    },
+    {
+      "id": "l007_06",
+      "english": "Hill",
+      "nom": "Collis",
+      "gen": "Collis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Coll-)."
+    },
+    {
+      "id": "l007_07",
+      "english": "Cliff",
+      "nom": "Clīvus",
+      "gen": "Clīvī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Clīv-)."
+    },
+    {
+      "id": "l007_08",
+      "english": "Dirt",
+      "nom": "Cœnum",
+      "gen": "Cœnī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Cœn-)."
+    },
+    {
+      "id": "l007_09",
+      "english": "Mud",
+      "nom": "Līmus",
+      "gen": "Līmī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Līm-)."
+    },
+    {
+      "id": "l007_10",
+      "english": "Clay",
+      "nom": "Lŭtum",
+      "gen": "Lŭtī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Lŭt-)."
+    },
+    {
+      "id": "l007_11",
+      "english": "Dust",
+      "nom": "Pulvis",
+      "gen": "Pulvĕris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Pulvĕr-)."
+    },
+    {
+      "id": "l007_12",
+      "english": "Sand",
+      "nom": "Ărēna",
+      "gen": "Ărēnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Ărēn-)."
+    },
+    {
+      "id": "l007_13",
+      "english": "Gravel",
+      "nom": "Glārea",
+      "gen": "Glāreae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Glāre-)."
+    },
+    {
+      "id": "l007_14",
+      "english": "Quicksands",
+      "nom": "Syrtēs",
+      "gen": "Syrtium",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension feminine noun."
+    },
+    {
+      "id": "l007_15",
+      "english": "Island",
+      "nom": "Insŭla",
+      "gen": "Insŭlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Insŭl-)."
+    }
+  ]
+}

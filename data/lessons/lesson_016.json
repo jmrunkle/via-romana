@@ -1,0 +1,193 @@
+{
+  "id": "lesson_016",
+  "lessonNumber": 16,
+  "title": "Of the Parts of Man's Body (Part 7)",
+  "city": "Ostia",
+  "province": "Latium",
+  "entries": [
+    {
+      "id": "l016_01",
+      "english": "Arm",
+      "nom": "Brāchium",
+      "gen": "Brāchiī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Brāch-)."
+    },
+    {
+      "id": "l016_02",
+      "english": "Armpit",
+      "nom": "Axilla",
+      "gen": "Axillae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Axill-)."
+    },
+    {
+      "id": "l016_03",
+      "english": "Elbow",
+      "nom": "Cŭbĭtus",
+      "gen": "Cŭbĭtī",
+      "gender": "m",
+      "derivatives": [
+        "cubit"
+      ],
+      "note": "2nd-declension masculine noun (stem Cŭbĭt-)."
+    },
+    {
+      "id": "l016_04",
+      "english": "Wrist",
+      "nom": "Carpus",
+      "gen": "Carpī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Carp-)."
+    },
+    {
+      "id": "l016_05",
+      "english": "Hand",
+      "nom": "Mănus",
+      "gen": "Mănūs",
+      "gender": "f",
+      "derivatives": [
+        "dexterity",
+        "dexterous"
+      ],
+      "note": "4th-declension feminine noun (stem Măn-)."
+    },
+    {
+      "id": "l016_06",
+      "english": "Right Hand",
+      "nom": "Dextra",
+      "gen": "Dextrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Dextr-)."
+    },
+    {
+      "id": "l016_07",
+      "english": "Left Hand",
+      "nom": "Sĭnistra",
+      "gen": "Sĭnistrae",
+      "gender": "f",
+      "derivatives": [
+        "sinister"
+      ],
+      "note": "1st-declension feminine noun (stem Sĭnistr-)."
+    },
+    {
+      "id": "l016_08",
+      "english": "Palm of the Hand",
+      "nom": "Palma",
+      "gen": "Palmae",
+      "gender": "f",
+      "derivatives": [
+        "palm"
+      ],
+      "note": "1st-declension feminine noun (stem Palm-)."
+    },
+    {
+      "id": "l016_09",
+      "english": "Back of the Hand",
+      "nom": "Mĕtăcarpium",
+      "gen": "Mĕtăcarpiī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Mĕtăcarp-)."
+    },
+    {
+      "id": "l016_10",
+      "english": "Hollow of the Hand",
+      "nom": "Vŏla",
+      "gen": "Vŏlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Vŏl-)."
+    },
+    {
+      "id": "l016_11",
+      "english": "Fist",
+      "nom": "Pugnus",
+      "gen": "Pugnī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Pugn-)."
+    },
+    {
+      "id": "l016_12",
+      "english": "Finger",
+      "nom": "Dĭgĭtus",
+      "gen": "Dĭgĭtī",
+      "gender": "m",
+      "derivatives": [
+        "digit"
+      ],
+      "note": "2nd-declension masculine noun (stem Dĭgĭt-)."
+    },
+    {
+      "id": "l016_13",
+      "english": "Fore-finger",
+      "nom": "Index",
+      "gen": "Indĭcis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Indĭc-)."
+    },
+    {
+      "id": "l016_14",
+      "english": "Ring-finger",
+      "nom": "Annŭlāris",
+      "gen": "Annŭlāris",
+      "gender": "m",
+      "derivatives": [
+        "annular"
+      ],
+      "note": "3rd-declension masculine noun (stem Annŭlār-)."
+    },
+    {
+      "id": "l016_15",
+      "english": "Little Finger",
+      "nom": "Aurĭcŭlāris",
+      "gen": "Aurĭcŭlāris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Aurĭcŭlār-)."
+    },
+    {
+      "id": "l016_16",
+      "english": "Thumb",
+      "nom": "Pollex",
+      "gen": "Pollĭcis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Pollĭc-)."
+    },
+    {
+      "id": "l016_17",
+      "english": "Knuckle",
+      "nom": "Condylus",
+      "gen": "Condylī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Condyl-)."
+    },
+    {
+      "id": "l016_18",
+      "english": "Nail",
+      "nom": "Unguis",
+      "gen": "Unguis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Ungu-)."
+    },
+    {
+      "id": "l016_19",
+      "english": "Joint",
+      "nom": "Artĭcŭlus",
+      "gen": "Artĭcŭlī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Artĭcŭl-)."
+    }
+  ]
+}

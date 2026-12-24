@@ -1,0 +1,162 @@
+{
+  "id": "lesson_038",
+  "lessonNumber": 38,
+  "title": "Of Buildings (Part 5)",
+  "city": "Pompeii",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l038_01",
+      "english": "Lock",
+      "nom": "Sĕra",
+      "gen": "Sĕrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Sĕr-)."
+    },
+    {
+      "id": "l038_02",
+      "english": "Key",
+      "nom": "Clāvis",
+      "gen": "Clāvis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Clāv-)."
+    },
+    {
+      "id": "l038_03",
+      "english": "Bolt",
+      "nom": "Pessŭlus",
+      "gen": "Pessŭlī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Pessŭl-)."
+    },
+    {
+      "id": "l038_04",
+      "english": "Hinge",
+      "nom": "Cardo",
+      "gen": "Cardĭnis",
+      "gender": "m",
+      "derivatives": [
+        "cardinal"
+      ],
+      "note": "3rd-declension masculine noun (stem Cardĭn-)."
+    },
+    {
+      "id": "l038_05",
+      "english": "Lintel",
+      "nom": "Sŭperlīmĭnāre",
+      "gen": "Sŭperlīmĭnāris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Sŭperlīmĭnār-)."
+    },
+    {
+      "id": "l038_06",
+      "english": "Post",
+      "nom": "Postis",
+      "gen": "Postis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Post-)."
+    },
+    {
+      "id": "l038_07",
+      "english": "Folding-doors",
+      "nom": "Valvæ",
+      "gen": "Valvārum",
+      "gender": "f",
+      "derivatives": [
+        "valve"
+      ],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l038_08",
+      "english": "Threshold",
+      "nom": "Līmen",
+      "gen": "Līmĭnis",
+      "gender": "n",
+      "derivatives": [
+        "preliminary"
+      ],
+      "note": "3rd-declension neuter noun (stem Līmĭn-)."
+    },
+    {
+      "id": "l038_09",
+      "english": "Window",
+      "nom": "Fĕnestra",
+      "gen": "Fĕnestrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Fĕnestr-)."
+    },
+    {
+      "id": "l038_10",
+      "english": "Lattice",
+      "nom": "Cancelli",
+      "gen": "Cancellōrum",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension masculine noun."
+    },
+    {
+      "id": "l038_11",
+      "english": "Roof",
+      "nom": "Tectum",
+      "gen": "Tectī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Tect-)."
+    },
+    {
+      "id": "l038_12",
+      "english": "Ridge",
+      "nom": "Fastīgium",
+      "gen": "Fastīgiī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Fastīg-)."
+    },
+    {
+      "id": "l038_13",
+      "english": "Arch",
+      "nom": "Fornix",
+      "gen": "Fornĭcis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Fornĭc-)."
+    },
+    {
+      "id": "l038_14",
+      "english": "Beam",
+      "nom": "Trabs",
+      "gen": "Trăbis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Trăb-)."
+    },
+    {
+      "id": "l038_15",
+      "english": "Board",
+      "nom": "Tăbŭla",
+      "gen": "Tăbŭlae",
+      "gender": "f",
+      "derivatives": [
+        "table",
+        "tablet"
+      ],
+      "note": "1st-declension feminine noun (stem Tăbŭl-)."
+    },
+    {
+      "id": "l038_16",
+      "english": "Nail",
+      "nom": "Clāvus",
+      "gen": "Clāvī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Clāv-)."
+    }
+  ]
+}

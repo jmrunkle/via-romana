@@ -1,0 +1,153 @@
+{
+  "id": "lesson_026",
+  "lessonNumber": 26,
+  "title": "Of Meat (Part 1)",
+  "city": "Capua",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l026_01",
+      "english": "Caterer",
+      "nom": "Obsōnātor",
+      "gen": "Obsōnātōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Obsōnātōr-)."
+    },
+    {
+      "id": "l026_02",
+      "english": "Food",
+      "nom": "Victus",
+      "gen": "Victūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Vict-)."
+    },
+    {
+      "id": "l026_03",
+      "english": "Meal",
+      "nom": "Rĕfectio",
+      "gen": "Rĕfectiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Rĕfectiōn-)."
+    },
+    {
+      "id": "l026_04",
+      "english": "Breakfast",
+      "nom": "Jentācŭlum",
+      "gen": "Jentācŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Jentācŭl-)."
+    },
+    {
+      "id": "l026_05",
+      "english": "Dinner",
+      "nom": "Prandium",
+      "gen": "Prandiī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Prand-)."
+    },
+    {
+      "id": "l026_06",
+      "english": "Beaver",
+      "nom": "Mĕrenda",
+      "gen": "Mĕrendae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Mĕrend-)."
+    },
+    {
+      "id": "l026_07",
+      "english": "Supper",
+      "nom": "Cœna",
+      "gen": "Cœnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Cœn-)."
+    },
+    {
+      "id": "l026_08",
+      "english": "Feast",
+      "nom": "Convīvium",
+      "gen": "Convīviī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Convīv-)."
+    },
+    {
+      "id": "l026_09",
+      "english": "Guest",
+      "nom": "Convīva",
+      "gen": "Convīvae",
+      "gender": "m",
+      "derivatives": [],
+      "note": "1st-declension masculine noun (stem Convīv-)."
+    },
+    {
+      "id": "l026_10",
+      "english": "Banquet",
+      "nom": "Ĕpŭlum",
+      "gen": "Ĕpŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Ĕpŭl-)."
+    },
+    {
+      "id": "l026_11",
+      "english": "Sweetmeats",
+      "nom": "Bellāria",
+      "gen": "Bellāriōrum",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension neuter noun."
+    },
+    {
+      "id": "l026_12",
+      "english": "First Course",
+      "nom": "Prīma Mensa",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l026_13",
+      "english": "Second Course",
+      "nom": "Mensae Sĕcundae",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only feminine noun."
+    },
+    {
+      "id": "l026_14",
+      "english": "Mess",
+      "nom": "Fercŭlum",
+      "gen": "Fercŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Fercŭl-)."
+    },
+    {
+      "id": "l026_15",
+      "english": "Grace",
+      "nom": "Grātiārum Actio",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l026_16",
+      "english": "Dainties",
+      "nom": "Dăpes",
+      "gen": "Dăpum",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension feminine noun."
+    }
+  ]
+}

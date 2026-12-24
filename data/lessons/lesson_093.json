@@ -1,0 +1,224 @@
+{
+  "id": "lesson_093",
+  "lessonNumber": 93,
+  "title": "Of Number (Part 1)",
+  "city": "Londinium",
+  "province": "Britannia",
+  "entries": [
+    {
+      "id": "l093_01",
+      "english": "Even",
+      "nom": "Pār",
+      "gen": "Păris",
+      "gender": "adj",
+      "derivatives": [
+        "parity"
+      ],
+      "note": "Latin adjective (Pār, Păris)."
+    },
+    {
+      "id": "l093_02",
+      "english": "Odd",
+      "nom": "Impar",
+      "gen": "Impăris",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Impar, Impăris)."
+    },
+    {
+      "id": "l093_03",
+      "english": "One, I",
+      "nom": "Ūnus",
+      "gen": "Ūna, Ūnum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Ūnus, Ūna, Ūnum)."
+    },
+    {
+      "id": "l093_04",
+      "english": "The First",
+      "nom": "Prīmus",
+      "gen": "Prīma, Prīmum",
+      "gender": "adj",
+      "derivatives": [
+        "prime",
+        "primary"
+      ],
+      "note": "Latin adjective (Prīmus, Prīma, Prīmum)."
+    },
+    {
+      "id": "l093_05",
+      "english": "Two, II",
+      "nom": "Duo",
+      "gen": "Duae, Duo",
+      "gender": "adj",
+      "derivatives": [
+        "dual",
+        "duet"
+      ],
+      "note": "Latin adjective (Duo, Duae, Duo)."
+    },
+    {
+      "id": "l093_06",
+      "english": "The Second",
+      "nom": "Sĕcundus",
+      "gen": "Sĕcunda, Sĕcundum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Sĕcundus, Sĕcunda, Sĕcundum)."
+    },
+    {
+      "id": "l093_07",
+      "english": "Three, III",
+      "nom": "Trēs",
+      "gen": "Trēs, Tria",
+      "gender": "adj",
+      "derivatives": [
+        "trio"
+      ],
+      "note": "Latin adjective (Trēs, Trēs, Tria)."
+    },
+    {
+      "id": "l093_08",
+      "english": "The Third",
+      "nom": "Tertius",
+      "gen": "Tertia, Tertium",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Tertius, Tertia, Tertium)."
+    },
+    {
+      "id": "l093_09",
+      "english": "Four, IV",
+      "nom": "Quātuor",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l093_10",
+      "english": "The Fourth",
+      "nom": "Quartus",
+      "gen": "Quarta, Quartum",
+      "gender": "adj",
+      "derivatives": [
+        "quart",
+        "quarter"
+      ],
+      "note": "Latin adjective (Quartus, Quarta, Quartum)."
+    },
+    {
+      "id": "l093_11",
+      "english": "Five, V",
+      "nom": "Quinque",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l093_12",
+      "english": "The Fifth",
+      "nom": "Quintus",
+      "gen": "Quinta, Quintum",
+      "gender": "adj",
+      "derivatives": [
+        "quintet"
+      ],
+      "note": "Latin adjective (Quintus, Quinta, Quintum)."
+    },
+    {
+      "id": "l093_13",
+      "english": "Six, VI",
+      "nom": "Sex",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l093_14",
+      "english": "The Sixth",
+      "nom": "Sextus",
+      "gen": "Sexta, Sextum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Sextus, Sexta, Sextum)."
+    },
+    {
+      "id": "l093_15",
+      "english": "Seven, VII",
+      "nom": "Septem",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l093_16",
+      "english": "The Seventh",
+      "nom": "Septĭmus",
+      "gen": "Septĭma, Septĭmum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Septĭmus, Septĭma, Septĭmum)."
+    },
+    {
+      "id": "l093_17",
+      "english": "Eight, VIII",
+      "nom": "Octo",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l093_18",
+      "english": "The Eighth",
+      "nom": "Octāvus",
+      "gen": "Octāva, Octāvum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Octāvus, Octāva, Octāvum)."
+    },
+    {
+      "id": "l093_19",
+      "english": "Nine, IX",
+      "nom": "Nŏvem",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l093_20",
+      "english": "The Ninth",
+      "nom": "Nōnus",
+      "gen": "Nōna, Nōnum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Nōnus, Nōna, Nōnum)."
+    },
+    {
+      "id": "l093_21",
+      "english": "Ten, X",
+      "nom": "Dĕcem",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l093_22",
+      "english": "The Tenth",
+      "nom": "Dĕcĭmus",
+      "gen": "Dĕcĭma, Dĕcĭmum",
+      "gender": "adj",
+      "derivatives": [
+        "decimal"
+      ],
+      "note": "Latin adjective (Dĕcĭmus, Dĕcĭma, Dĕcĭmum)."
+    }
+  ]
+}

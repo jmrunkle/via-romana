@@ -1,0 +1,155 @@
+{
+  "id": "lesson_060",
+  "lessonNumber": 60,
+  "title": "Of Kindred and Affinity (Part 3)",
+  "city": "Alexandria",
+  "province": "Aegyptus",
+  "entries": [
+    {
+      "id": "l060_01",
+      "english": "Bridegroom",
+      "nom": "Sponsus",
+      "gen": "Sponsī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Spons-)."
+    },
+    {
+      "id": "l060_02",
+      "english": "Bride",
+      "nom": "Sponsa",
+      "gen": "Sponsae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Spons-)."
+    },
+    {
+      "id": "l060_03",
+      "english": "Brideman",
+      "nom": "Prōnŭbus",
+      "gen": "Prōnŭbī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Prōnŭb-)."
+    },
+    {
+      "id": "l060_04",
+      "english": "Bridemaid",
+      "nom": "Prōnŭba",
+      "gen": "Prōnŭbae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Prōnŭb-)."
+    },
+    {
+      "id": "l060_05",
+      "english": "Bride-chamber",
+      "nom": "Thălămus",
+      "gen": "Thălămī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Thălăm-)."
+    },
+    {
+      "id": "l060_06",
+      "english": "Wooer",
+      "nom": "Prŏcus",
+      "gen": "Prŏcī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Prŏc-)."
+    },
+    {
+      "id": "l060_07",
+      "english": "Widower",
+      "nom": "Vĭduus",
+      "gen": "Vĭduī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Vĭdu-)."
+    },
+    {
+      "id": "l060_08",
+      "english": "Widow",
+      "nom": "Vĭdua",
+      "gen": "Vĭduae",
+      "gender": "f",
+      "derivatives": [
+        "widow"
+      ],
+      "note": "1st-declension feminine noun (stem Vĭdu-)."
+    },
+    {
+      "id": "l060_09",
+      "english": "Father-in-law",
+      "nom": "Sŏcer",
+      "gen": "Sŏcĕrī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Sŏcĕr-)."
+    },
+    {
+      "id": "l060_10",
+      "english": "Mother-in-law",
+      "nom": "Sŏcrus",
+      "gen": "Sŏcrūs",
+      "gender": "f",
+      "derivatives": [],
+      "note": "4th-declension feminine noun (stem Sŏcr-)."
+    },
+    {
+      "id": "l060_11",
+      "english": "Son-in-law",
+      "nom": "Gĕner",
+      "gen": "Gĕnĕrī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Gĕnĕr-)."
+    },
+    {
+      "id": "l060_12",
+      "english": "Daughter-in-law",
+      "nom": "Nŭrus",
+      "gen": "Nŭrūs",
+      "gender": "f",
+      "derivatives": [],
+      "note": "4th-declension feminine noun (stem Nŭr-)."
+    },
+    {
+      "id": "l060_13",
+      "english": "Step-father",
+      "nom": "Vītrĭcus",
+      "gen": "Vītrĭcī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Vītrĭc-)."
+    },
+    {
+      "id": "l060_14",
+      "english": "Step-son",
+      "nom": "Prīvignus",
+      "gen": "Prīvignī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Prīvign-)."
+    },
+    {
+      "id": "l060_15",
+      "english": "Step-mother",
+      "nom": "Nŏverca",
+      "gen": "Nŏvercae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Nŏverc-)."
+    },
+    {
+      "id": "l060_16",
+      "english": "Step-daughter",
+      "nom": "Prīvigna",
+      "gen": "Prīvignae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Prīvign-)."
+    }
+  ]
+}

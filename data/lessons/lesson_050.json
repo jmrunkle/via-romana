@@ -1,0 +1,178 @@
+{
+  "id": "lesson_050",
+  "lessonNumber": 50,
+  "title": "Of the Faculties of the Soul (Part 6)",
+  "city": "Carthago",
+  "province": "Africa",
+  "entries": [
+    {
+      "id": "l050_01",
+      "english": "Cheerfulness",
+      "nom": "Hĭlărĭtas",
+      "gen": "Hĭlărĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "hilarity"
+      ],
+      "note": "3rd-declension feminine noun (stem Hĭlărĭtāt-)."
+    },
+    {
+      "id": "l050_02",
+      "english": "Desire",
+      "nom": "Dēsīdĕrium",
+      "gen": "Dēsīdĕriī",
+      "gender": "n",
+      "derivatives": [
+        "desire"
+      ],
+      "note": "2nd-declension neuter noun (stem Dēsīdĕr-)."
+    },
+    {
+      "id": "l050_03",
+      "english": "Loathing",
+      "nom": "Fŭga",
+      "gen": "Fŭgae",
+      "gender": "f",
+      "derivatives": [
+        "fugitive",
+        "refuge"
+      ],
+      "note": "1st-declension feminine noun (stem Fŭg-)."
+    },
+    {
+      "id": "l050_04",
+      "english": "Boldness",
+      "nom": "Audācia",
+      "gen": "Audāciae",
+      "gender": "f",
+      "derivatives": [
+        "audacity"
+      ],
+      "note": "1st-declension feminine noun (stem Audāci-)."
+    },
+    {
+      "id": "l050_05",
+      "english": "Despair",
+      "nom": "Despērātio",
+      "gen": "Despērātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "despair",
+        "desperate"
+      ],
+      "note": "3rd-declension feminine noun (stem Despērātiōn-)."
+    },
+    {
+      "id": "l050_06",
+      "english": "Anger",
+      "nom": "Īra",
+      "gen": "Īrae",
+      "gender": "f",
+      "derivatives": [
+        "ire",
+        "irate"
+      ],
+      "note": "1st-declension feminine noun (stem Īr-)."
+    },
+    {
+      "id": "l050_07",
+      "english": "Pleasure",
+      "nom": "Vŏluptas",
+      "gen": "Vŏluptātis",
+      "gender": "f",
+      "derivatives": [
+        "voluptuous"
+      ],
+      "note": "3rd-declension feminine noun (stem Vŏluptāt-)."
+    },
+    {
+      "id": "l050_08",
+      "english": "Revenge",
+      "nom": "Vindicta",
+      "gen": "Vindictae",
+      "gender": "f",
+      "derivatives": [
+        "vindictive",
+        "vindicate"
+      ],
+      "note": "1st-declension feminine noun (stem Vindict-)."
+    },
+    {
+      "id": "l050_09",
+      "english": "Shame",
+      "nom": "Pŭdor",
+      "gen": "Pŭdōris",
+      "gender": "m",
+      "derivatives": [
+        "impudent"
+      ],
+      "note": "3rd-declension masculine noun (stem Pŭdōr-)."
+    },
+    {
+      "id": "l050_10",
+      "english": "Hope",
+      "nom": "Spes",
+      "gen": "Speī",
+      "gender": "f",
+      "derivatives": [],
+      "note": "5th-declension feminine noun (stem Sp-)."
+    },
+    {
+      "id": "l050_11",
+      "english": "Fear",
+      "nom": "Tĭmor",
+      "gen": "Tĭmōris",
+      "gender": "m",
+      "derivatives": [
+        "timid",
+        "timorous"
+      ],
+      "note": "3rd-declension masculine noun (stem Tĭmōr-)."
+    },
+    {
+      "id": "l050_12",
+      "english": "Envy",
+      "nom": "Invĭdia",
+      "gen": "Invĭdiae",
+      "gender": "f",
+      "derivatives": [
+        "envy",
+        "invidious"
+      ],
+      "note": "1st-declension feminine noun (stem Invĭdi-)."
+    },
+    {
+      "id": "l050_13",
+      "english": "Pity",
+      "nom": "Mĭsĕrĭcordia",
+      "gen": "Mĭsĕrĭcordiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Mĭsĕrĭcordi-)."
+    },
+    {
+      "id": "l050_14",
+      "english": "Scorn or Contempt",
+      "nom": "Contemptus",
+      "gen": "Contemptūs",
+      "gender": "m",
+      "derivatives": [
+        "contempt",
+        "contemptible"
+      ],
+      "note": "4th-declension masculine noun (stem Contempt-)."
+    },
+    {
+      "id": "l050_15",
+      "english": "Repentance",
+      "nom": "Pœnĭtentia",
+      "gen": "Pœnĭtentiae",
+      "gender": "f",
+      "derivatives": [
+        "penitence",
+        "penitent"
+      ],
+      "note": "1st-declension feminine noun (stem Pœnĭtenti-)."
+    }
+  ]
+}

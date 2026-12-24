@@ -1,0 +1,221 @@
+{
+  "id": "lesson_094",
+  "lessonNumber": 94,
+  "title": "Of Number (Part 2)",
+  "city": "Londinium",
+  "province": "Britannia",
+  "entries": [
+    {
+      "id": "l094_01",
+      "english": "Eleven, XI",
+      "nom": "Undĕcim",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_02",
+      "english": "The Eleventh",
+      "nom": "Undĕcĭmus",
+      "gen": "",
+      "gender": "",
+      "derivatives": [],
+      "note": "Latin phrase."
+    },
+    {
+      "id": "l094_03",
+      "english": "Twelve, XII",
+      "nom": "Duŏdĕcim",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_04",
+      "english": "The Twelfth",
+      "nom": "Duŏdĕcĭmus",
+      "gen": "",
+      "gender": "",
+      "derivatives": [],
+      "note": "Latin phrase."
+    },
+    {
+      "id": "l094_05",
+      "english": "Thirteen, XIII",
+      "nom": "Trēdĕcim",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_06",
+      "english": "Fourteen, XIV",
+      "nom": "Quātuordĕcim",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_07",
+      "english": "Fifteen, XV",
+      "nom": "Quindĕcim",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_08",
+      "english": "Sixteen, XVI",
+      "nom": "Sēdĕcim",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_09",
+      "english": "Seventeen, XVII",
+      "nom": "Septendĕcim",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_10",
+      "english": "Eighteen, XVIII",
+      "nom": "Octōdĕcim",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_11",
+      "english": "Nineteen, XIX",
+      "nom": "Undēvīgintī",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_12",
+      "english": "Twenty, XX",
+      "nom": "Vīgintī",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_13",
+      "english": "Thirty, XXX",
+      "nom": "Trīgintā",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_14",
+      "english": "Forty, XL",
+      "nom": "Quādrāgintā",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_15",
+      "english": "Fifty, L",
+      "nom": "Quinquāgintā",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_16",
+      "english": "Sixty, LX",
+      "nom": "Sexāgintā",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_17",
+      "english": "Seventy, LXX",
+      "nom": "Septuāgintā",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_18",
+      "english": "Eighty, LXXX",
+      "nom": "Octōgintā",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_19",
+      "english": "Ninety, XC",
+      "nom": "Nōnāgintā",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_20",
+      "english": "A Hundred, C",
+      "nom": "Centum",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [
+        "cent",
+        "century"
+      ],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_21",
+      "english": "Two Hundred, CC",
+      "nom": "Dŭcentī",
+      "gen": "Dŭcentae, Dŭcenta",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Dŭcentī, Dŭcentae, Dŭcenta)."
+    },
+    {
+      "id": "l094_22",
+      "english": "A Thousand, M",
+      "nom": "Mille",
+      "gen": "indecl.",
+      "gender": "indecl",
+      "derivatives": [
+        "mile"
+      ],
+      "note": "Indeclinable Latin form."
+    },
+    {
+      "id": "l094_23",
+      "english": "Ten Thousand",
+      "nom": "Dĕcies Mille",
+      "gen": "",
+      "gender": "",
+      "derivatives": [],
+      "note": "Latin phrase."
+    }
+  ]
+}

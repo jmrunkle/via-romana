@@ -1,0 +1,179 @@
+{
+  "id": "lesson_067",
+  "lessonNumber": 67,
+  "title": "Of a School (Part 2)",
+  "city": "Athenae",
+  "province": "Achaea",
+  "entries": [
+    {
+      "id": "l067_01",
+      "english": "Printer",
+      "nom": "Typŏgrăphus",
+      "gen": "Typŏgrăphī",
+      "gender": "m",
+      "derivatives": [
+        "typography"
+      ],
+      "note": "2nd-declension masculine noun (stem Typŏgrăph-)."
+    },
+    {
+      "id": "l067_02",
+      "english": "Printing-press",
+      "nom": "Prēlum",
+      "gen": "Prēlī",
+      "gender": "n",
+      "derivatives": [
+        "press"
+      ],
+      "note": "2nd-declension neuter noun (stem Prēl-)."
+    },
+    {
+      "id": "l067_03",
+      "english": "Title of a Book",
+      "nom": "Inscriptio",
+      "gen": "Inscriptiōnis",
+      "gender": "f",
+      "derivatives": [
+        "inscription"
+      ],
+      "note": "3rd-declension feminine noun (stem Inscriptiōn-)."
+    },
+    {
+      "id": "l067_04",
+      "english": "Bookseller",
+      "nom": "Bibliŏpōla",
+      "gen": "Bibliŏpōlae",
+      "gender": "m",
+      "derivatives": [],
+      "note": "1st-declension masculine noun (stem Bibliŏpōl-)."
+    },
+    {
+      "id": "l067_05",
+      "english": "Paper",
+      "nom": "Charta",
+      "gen": "Chartae",
+      "gender": "f",
+      "derivatives": [
+        "chart",
+        "charter"
+      ],
+      "note": "1st-declension feminine noun (stem Chart-)."
+    },
+    {
+      "id": "l067_06",
+      "english": "Sheet of Paper",
+      "nom": "Schĕda",
+      "gen": "Schĕdae",
+      "gender": "f",
+      "derivatives": [
+        "schedule"
+      ],
+      "note": "1st-declension feminine noun (stem Schĕd-)."
+    },
+    {
+      "id": "l067_07",
+      "english": "Parchment",
+      "nom": "Pergămēna",
+      "gen": "Pergămēnae",
+      "gender": "f",
+      "derivatives": [
+        "parchment"
+      ],
+      "note": "1st-declension feminine noun (stem Pergămēn-)."
+    },
+    {
+      "id": "l067_08",
+      "english": "Manual",
+      "nom": "Enchīrĭdium",
+      "gen": "Enchīrĭdiī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Enchīrĭd-)."
+    },
+    {
+      "id": "l067_09",
+      "english": "Volume",
+      "nom": "Vŏlūmen",
+      "gen": "Vŏlūmĭnis",
+      "gender": "n",
+      "derivatives": [
+        "volume"
+      ],
+      "note": "3rd-declension neuter noun (stem Vŏlūmĭn-)."
+    },
+    {
+      "id": "l067_10",
+      "english": "Work",
+      "nom": "Ŏpus",
+      "gen": "Ŏpĕris",
+      "gender": "n",
+      "derivatives": [
+        "opera"
+      ],
+      "note": "3rd-declension neuter noun (stem Ŏpĕr-)."
+    },
+    {
+      "id": "l067_11",
+      "english": "Quill or Pen",
+      "nom": "Călămus",
+      "gen": "Călămī",
+      "gender": "m",
+      "derivatives": [
+        "pen"
+      ],
+      "note": "2nd-declension masculine noun (stem Călăm-)."
+    },
+    {
+      "id": "l067_12",
+      "english": "Penknife",
+      "nom": "Scalpellum",
+      "gen": "Scalpellī",
+      "gender": "n",
+      "derivatives": [
+        "scalpel"
+      ],
+      "note": "2nd-declension neuter noun (stem Scalpell-)."
+    },
+    {
+      "id": "l067_13",
+      "english": "Pencil",
+      "nom": "Pēnĭcillus",
+      "gen": "Pēnĭcillī",
+      "gender": "m",
+      "derivatives": [
+        "pencil"
+      ],
+      "note": "2nd-declension masculine noun (stem Pēnĭcill-)."
+    },
+    {
+      "id": "l067_14",
+      "english": "Ink",
+      "nom": "Ātrāmentum",
+      "gen": "Ātrāmentī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Ātrāment-)."
+    },
+    {
+      "id": "l067_15",
+      "english": "Blot",
+      "nom": "Lĭtūra",
+      "gen": "Lĭtūrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Lĭtūr-)."
+    },
+    {
+      "id": "l067_16",
+      "english": "Writing",
+      "nom": "Scriptio",
+      "gen": "Scriptiōnis",
+      "gender": "f",
+      "derivatives": [
+        "script",
+        "scribe"
+      ],
+      "note": "3rd-declension feminine noun (stem Scriptiōn-)."
+    }
+  ]
+}

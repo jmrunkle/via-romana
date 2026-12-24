@@ -1,0 +1,156 @@
+{
+  "id": "lesson_024",
+  "lessonNumber": 24,
+  "title": "Of Diseases (Part 3)",
+  "city": "Capua",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l024_01",
+      "english": "Hoarseness",
+      "nom": "Raucēdo",
+      "gen": "Raucēdĭnis",
+      "gender": "f",
+      "derivatives": [
+        "raucous"
+      ],
+      "note": "3rd-declension feminine noun (stem Raucēdĭn-)."
+    },
+    {
+      "id": "l024_02",
+      "english": "Squinancy",
+      "nom": "Angīna",
+      "gen": "Angīnae",
+      "gender": "f",
+      "derivatives": [
+        "anguish",
+        "anxiety"
+      ],
+      "note": "1st-declension feminine noun (stem Angīn-)."
+    },
+    {
+      "id": "l024_03",
+      "english": "Rheum",
+      "nom": "Rheuma",
+      "gen": "Rheumătis",
+      "gender": "n",
+      "derivatives": [
+        "rheum",
+        "rheumatism"
+      ],
+      "note": "3rd-declension neuter noun (stem Rheumăt-)."
+    },
+    {
+      "id": "l024_04",
+      "english": "Tissick",
+      "nom": "Asthma",
+      "gen": "Asthmătis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Asthmăt-)."
+    },
+    {
+      "id": "l024_05",
+      "english": "Fainting",
+      "nom": "Languor",
+      "gen": "Languōris",
+      "gender": "m",
+      "derivatives": [
+        "languish"
+      ],
+      "note": "3rd-declension masculine noun (stem Languōr-)."
+    },
+    {
+      "id": "l024_06",
+      "english": "Jaundice",
+      "nom": "Ictĕrus",
+      "gen": "Ictĕrī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Ictĕr-)."
+    },
+    {
+      "id": "l024_07",
+      "english": "The Stone",
+      "nom": "Calcŭlus",
+      "gen": "Calcŭlī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Calcŭl-)."
+    },
+    {
+      "id": "l024_08",
+      "english": "Rupture",
+      "nom": "Hernia",
+      "gen": "Herniae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Herni-)."
+    },
+    {
+      "id": "l024_09",
+      "english": "Gout",
+      "nom": "Arthrītis",
+      "gen": "Arthrītĭdis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Arthrītĭd-)."
+    },
+    {
+      "id": "l024_10",
+      "english": "Gout of the Foot",
+      "nom": "Pŏdagra",
+      "gen": "Pŏdagrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Pŏdagr-)."
+    },
+    {
+      "id": "l024_11",
+      "english": "Running Gout",
+      "nom": "Rheumātismus",
+      "gen": "Rheumātismī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Rheumātism-)."
+    },
+    {
+      "id": "l024_12",
+      "english": "Cancer",
+      "nom": "Cancer",
+      "gen": "Cancrī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Cancr-)."
+    },
+    {
+      "id": "l024_13",
+      "english": "Wart",
+      "nom": "Verrūca",
+      "gen": "Verrūcae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Verrūc-)."
+    },
+    {
+      "id": "l024_14",
+      "english": "Mole",
+      "nom": "Nævus",
+      "gen": "Nævī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Næv-)."
+    },
+    {
+      "id": "l024_15",
+      "english": "Fit",
+      "nom": "Păroxysmus",
+      "gen": "Păroxysmī",
+      "gender": "m",
+      "derivatives": [
+        "paroxysm"
+      ],
+      "note": "2nd-declension masculine noun (stem Păroxysm-)."
+    }
+  ]
+}

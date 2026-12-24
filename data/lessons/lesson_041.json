@@ -1,0 +1,178 @@
+{
+  "id": "lesson_041",
+  "lessonNumber": 41,
+  "title": "Of God (Part 2)",
+  "city": "Pompeii",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l041_01",
+      "english": "Person",
+      "nom": "Persōna",
+      "gen": "Persōnae",
+      "gender": "f",
+      "derivatives": [
+        "personal"
+      ],
+      "note": "1st-declension feminine noun (stem Persōn-)."
+    },
+    {
+      "id": "l041_02",
+      "english": "Trinity",
+      "nom": "Trīnĭtas",
+      "gen": "Trīnĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "Trinity"
+      ],
+      "note": "3rd-declension feminine noun (stem Trīnĭtāt-)."
+    },
+    {
+      "id": "l041_03",
+      "english": "The Father",
+      "nom": "Pătĕr",
+      "gen": "Patris",
+      "gender": "m",
+      "derivatives": [
+        "paternal",
+        "patron"
+      ],
+      "note": "3rd-declension masculine noun (stem Patr-)."
+    },
+    {
+      "id": "l041_04",
+      "english": "Unbegotten",
+      "nom": "Ingĕnĭtus",
+      "gen": "Ingĕnĭtī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Ingĕnĭt-)."
+    },
+    {
+      "id": "l041_05",
+      "english": "Creator",
+      "nom": "Creātor",
+      "gen": "Creātōris",
+      "gender": "m",
+      "derivatives": [
+        "creature"
+      ],
+      "note": "3rd-declension masculine noun (stem Creātōr-)."
+    },
+    {
+      "id": "l041_06",
+      "english": "Creation",
+      "nom": "Creātio",
+      "gen": "Creātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "creation"
+      ],
+      "note": "3rd-declension feminine noun (stem Creātiōn-)."
+    },
+    {
+      "id": "l041_07",
+      "english": "The Son",
+      "nom": "Fīlius",
+      "gen": "Fīliī",
+      "gender": "m",
+      "derivatives": [
+        "filial"
+      ],
+      "note": "2nd-declension masculine noun (stem Fīl-)."
+    },
+    {
+      "id": "l041_08",
+      "english": "Begotten",
+      "nom": "Gĕnĭtus",
+      "gen": "Gĕnĭtī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Gĕnĭt-)."
+    },
+    {
+      "id": "l041_09",
+      "english": "Jesus",
+      "nom": "Iēsus",
+      "gen": "Iēsū",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Masculine noun."
+    },
+    {
+      "id": "l041_10",
+      "english": "Christ",
+      "nom": "Christus",
+      "gen": "Christī",
+      "gender": "m",
+      "derivatives": [
+        "Christ"
+      ],
+      "note": "2nd-declension masculine noun (stem Christ-)."
+    },
+    {
+      "id": "l041_11",
+      "english": "Redeemer",
+      "nom": "Rĕdemptor",
+      "gen": "Rĕdemptōris",
+      "gender": "m",
+      "derivatives": [
+        "redeemer"
+      ],
+      "note": "3rd-declension masculine noun (stem Rĕdemptōr-)."
+    },
+    {
+      "id": "l041_12",
+      "english": "Redemption",
+      "nom": "Rĕdemptio",
+      "gen": "Rĕdemptiōnis",
+      "gender": "f",
+      "derivatives": [
+        "redemption"
+      ],
+      "note": "3rd-declension feminine noun (stem Rĕdemptiōn-)."
+    },
+    {
+      "id": "l041_13",
+      "english": "Price",
+      "nom": "Prĕtium",
+      "gen": "Prĕtiī",
+      "gender": "n",
+      "derivatives": [
+        "precious"
+      ],
+      "note": "2nd-declension neuter noun (stem Prĕt-)."
+    },
+    {
+      "id": "l041_14",
+      "english": "Savior",
+      "nom": "Salvātor",
+      "gen": "Salvātōris",
+      "gender": "m",
+      "derivatives": [
+        "savior"
+      ],
+      "note": "3rd-declension masculine noun (stem Salvātōr-)."
+    },
+    {
+      "id": "l041_15",
+      "english": "Salvation",
+      "nom": "Salvātio",
+      "gen": "Salvātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "salvation"
+      ],
+      "note": "3rd-declension feminine noun (stem Salvātiōn-)."
+    },
+    {
+      "id": "l041_16",
+      "english": "Mediator",
+      "nom": "Mĕdiātor",
+      "gen": "Mĕdiātōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Mĕdiātōr-)."
+    }
+  ]
+}

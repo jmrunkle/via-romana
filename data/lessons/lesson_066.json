@@ -1,0 +1,172 @@
+{
+  "id": "lesson_066",
+  "lessonNumber": 66,
+  "title": "Of a School (Part 1)",
+  "city": "Athenae",
+  "province": "Achaea",
+  "entries": [
+    {
+      "id": "l066_01",
+      "english": "School-master",
+      "nom": "Lūdĭmăgister",
+      "gen": "Lūdĭmăgistrī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Lūdĭmăgistr-)."
+    },
+    {
+      "id": "l066_02",
+      "english": "Master",
+      "nom": "Măgister",
+      "gen": "Măgistrī",
+      "gender": "m",
+      "derivatives": [
+        "master",
+        "magistrate"
+      ],
+      "note": "2nd-declension masculine noun (stem Măgistr-)."
+    },
+    {
+      "id": "l066_03",
+      "english": "Master",
+      "nom": "Præceptor",
+      "gen": "Præceptōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Præceptōr-)."
+    },
+    {
+      "id": "l066_04",
+      "english": "Scholar",
+      "nom": "Discĭpŭlus",
+      "gen": "Discĭpŭlī",
+      "gender": "m",
+      "derivatives": [
+        "disciple"
+      ],
+      "note": "2nd-declension masculine noun (stem Discĭpŭl-)."
+    },
+    {
+      "id": "l066_05",
+      "english": "School-fellow",
+      "nom": "Condiscĭpŭlus",
+      "gen": "Condiscĭpŭlī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Condiscĭpŭl-)."
+    },
+    {
+      "id": "l066_06",
+      "english": "Form or Class",
+      "nom": "Classis",
+      "gen": "Classis",
+      "gender": "f",
+      "derivatives": [
+        "class"
+      ],
+      "note": "3rd-declension feminine noun (stem Class-)."
+    },
+    {
+      "id": "l066_07",
+      "english": "Seat",
+      "nom": "Subsellium",
+      "gen": "Subselliī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Subsell-)."
+    },
+    {
+      "id": "l066_08",
+      "english": "Desk",
+      "nom": "Plŭteus",
+      "gen": "Plŭteī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "5th-declension masculine noun (stem Plŭt-)."
+    },
+    {
+      "id": "l066_09",
+      "english": "Teaching",
+      "nom": "Instĭtūtio",
+      "gen": "Instĭtūtiōnis",
+      "gender": "f",
+      "derivatives": [
+        "institute",
+        "institution"
+      ],
+      "note": "3rd-declension feminine noun (stem Instĭtūtiōn-)."
+    },
+    {
+      "id": "l066_10",
+      "english": "Learning",
+      "nom": "Discĭplīna",
+      "gen": "Discĭplīnae",
+      "gender": "f",
+      "derivatives": [
+        "discipline"
+      ],
+      "note": "1st-declension feminine noun (stem Discĭplīn-)."
+    },
+    {
+      "id": "l066_11",
+      "english": "Book",
+      "nom": "Lĭber",
+      "gen": "Lĭbrī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Lĭbr-)."
+    },
+    {
+      "id": "l066_12",
+      "english": "Writing-tables",
+      "nom": "Pŭgillāres",
+      "gen": "Pŭgillārium",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension masculine noun."
+    },
+    {
+      "id": "l066_13",
+      "english": "Leaf",
+      "nom": "Fŏlium",
+      "gen": "Fŏliī",
+      "gender": "n",
+      "derivatives": [
+        "folio",
+        "foliage"
+      ],
+      "note": "2nd-declension neuter noun (stem Fŏl-)."
+    },
+    {
+      "id": "l066_14",
+      "english": "Page",
+      "nom": "Pāgĭna",
+      "gen": "Pāgĭnae",
+      "gender": "f",
+      "derivatives": [
+        "page"
+      ],
+      "note": "1st-declension feminine noun (stem Pāgĭn-)."
+    },
+    {
+      "id": "l066_15",
+      "english": "Margin",
+      "nom": "Margo",
+      "gen": "Margĭnis",
+      "gender": "c",
+      "derivatives": [
+        "margin"
+      ],
+      "note": "3rd-declension common-gender noun (stem Margĭn-)."
+    },
+    {
+      "id": "l066_16",
+      "english": "Cover of a Book",
+      "nom": "Tĕgŭmentum",
+      "gen": "Tĕgŭmentī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Tĕgŭment-)."
+    }
+  ]
+}

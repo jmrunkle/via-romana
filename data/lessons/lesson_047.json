@@ -1,0 +1,200 @@
+{
+  "id": "lesson_047",
+  "lessonNumber": 47,
+  "title": "Of the Faculties of the Soul (Part 3)",
+  "city": "Carthago",
+  "province": "Africa",
+  "entries": [
+    {
+      "id": "l047_01",
+      "english": "Thick",
+      "nom": "Densus",
+      "gen": "Densa, Densum",
+      "gender": "adj",
+      "derivatives": [
+        "dense",
+        "density"
+      ],
+      "note": "Latin adjective (Densus, Densa, Densum)."
+    },
+    {
+      "id": "l047_02",
+      "english": "Thin",
+      "nom": "Rārus",
+      "gen": "Rāra, Rārum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Rārus, Rāra, Rārum)."
+    },
+    {
+      "id": "l047_03",
+      "english": "Heavy",
+      "nom": "Grăvis",
+      "gen": "Grăvis, Grăve",
+      "gender": "adj",
+      "derivatives": [
+        "gravity"
+      ],
+      "note": "Latin adjective (Grăvis, Grăvis, Grăve)."
+    },
+    {
+      "id": "l047_04",
+      "english": "Light",
+      "nom": "Lĕvis",
+      "gen": "Lĕvis, Lĕve",
+      "gender": "adj",
+      "derivatives": [
+        "levity"
+      ],
+      "note": "Latin adjective (Lĕvis, Lĕvis, Lĕve)."
+    },
+    {
+      "id": "l047_05",
+      "english": "Hard",
+      "nom": "Dūrus",
+      "gen": "Dūra, Dūrum",
+      "gender": "adj",
+      "derivatives": [
+        "durable",
+        "endure"
+      ],
+      "note": "Latin adjective (Dūrus, Dūra, Dūrum)."
+    },
+    {
+      "id": "l047_06",
+      "english": "Soft",
+      "nom": "Mollis",
+      "gen": "Mollis, Molle",
+      "gender": "adj",
+      "derivatives": [
+        "mollify"
+      ],
+      "note": "Latin adjective (Mollis, Mollis, Molle)."
+    },
+    {
+      "id": "l047_07",
+      "english": "Tough",
+      "nom": "Lentus",
+      "gen": "Lenta, Lentum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Lentus, Lenta, Lentum)."
+    },
+    {
+      "id": "l047_08",
+      "english": "Brittle",
+      "nom": "Frăgĭlis",
+      "gen": "Frăgĭlis, Frăgĭle",
+      "gender": "adj",
+      "derivatives": [
+        "frail"
+      ],
+      "note": "Latin adjective (Frăgĭlis, Frăgĭlis, Frăgĭle)."
+    },
+    {
+      "id": "l047_09",
+      "english": "Cold",
+      "nom": "Frīgus",
+      "gen": "Frīgŏris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Frīgŏr-)."
+    },
+    {
+      "id": "l047_10",
+      "english": "Moisture",
+      "nom": "Hūmĭdĭtas",
+      "gen": "Hūmĭdĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "humidity"
+      ],
+      "note": "3rd-declension feminine noun (stem Hūmĭdĭtāt-)."
+    },
+    {
+      "id": "l047_11",
+      "english": "Dryness",
+      "nom": "Siccĭtas",
+      "gen": "Siccĭtātis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Siccĭtāt-)."
+    },
+    {
+      "id": "l047_12",
+      "english": "Thickness",
+      "nom": "Densĭtas",
+      "gen": "Densĭtātis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Densĭtāt-)."
+    },
+    {
+      "id": "l047_13",
+      "english": "Thinness",
+      "nom": "Rārĭtas",
+      "gen": "Rārĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "rarity"
+      ],
+      "note": "3rd-declension feminine noun (stem Rārĭtāt-)."
+    },
+    {
+      "id": "l047_14",
+      "english": "Heaviness",
+      "nom": "Grăvĭtas",
+      "gen": "Grăvĭtātis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Grăvĭtāt-)."
+    },
+    {
+      "id": "l047_15",
+      "english": "Lightness",
+      "nom": "Lĕvĭtas",
+      "gen": "Lĕvĭtātis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Lĕvĭtāt-)."
+    },
+    {
+      "id": "l047_16",
+      "english": "Hardness",
+      "nom": "Dūrĭtiēs",
+      "gen": "Dūrĭtiēī",
+      "gender": "f",
+      "derivatives": [],
+      "note": "5th-declension feminine noun (stem Dūrĭti-)."
+    },
+    {
+      "id": "l047_17",
+      "english": "Softness",
+      "nom": "Mollĭtiēs",
+      "gen": "Mollĭtiēī",
+      "gender": "f",
+      "derivatives": [],
+      "note": "5th-declension feminine noun (stem Mollĭti-)."
+    },
+    {
+      "id": "l047_18",
+      "english": "Toughness",
+      "nom": "Lentor",
+      "gen": "Lentōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Lentōr-)."
+    },
+    {
+      "id": "l047_19",
+      "english": "Brittleness",
+      "nom": "Frăgĭlĭtas",
+      "gen": "Frăgĭlĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "fragility"
+      ],
+      "note": "3rd-declension feminine noun (stem Frăgĭlĭtāt-)."
+    }
+  ]
+}

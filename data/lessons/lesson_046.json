@@ -1,0 +1,181 @@
+{
+  "id": "lesson_046",
+  "lessonNumber": 46,
+  "title": "Of the Faculties of the Soul (Part 2)",
+  "city": "Carthago",
+  "province": "Africa",
+  "entries": [
+    {
+      "id": "l046_01",
+      "english": "The Smell",
+      "nom": "Ŏdōrātus",
+      "gen": "Ŏdōrātūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Ŏdōrāt-)."
+    },
+    {
+      "id": "l046_02",
+      "english": "Scent or Smell",
+      "nom": "Ŏdor",
+      "gen": "Ŏdōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Ŏdōr-)."
+    },
+    {
+      "id": "l046_03",
+      "english": "Sweet Smell",
+      "nom": "Frāgrantia",
+      "gen": "Frāgrantiae",
+      "gender": "f",
+      "derivatives": [
+        "fragrance",
+        "fragrant"
+      ],
+      "note": "1st-declension feminine noun (stem Frāgranti-)."
+    },
+    {
+      "id": "l046_04",
+      "english": "Stink",
+      "nom": "Fœtor",
+      "gen": "Fœtōris",
+      "gender": "m",
+      "derivatives": [
+        "fetid"
+      ],
+      "note": "3rd-declension masculine noun (stem Fœtōr-)."
+    },
+    {
+      "id": "l046_05",
+      "english": "The Taste",
+      "nom": "Gustus",
+      "gen": "Gustūs",
+      "gender": "m",
+      "derivatives": [
+        "disgust"
+      ],
+      "note": "4th-declension masculine noun (stem Gust-)."
+    },
+    {
+      "id": "l046_06",
+      "english": "Relish",
+      "nom": "Săpor",
+      "gen": "Săpōris",
+      "gender": "m",
+      "derivatives": [
+        "savor"
+      ],
+      "note": "3rd-declension masculine noun (stem Săpōr-)."
+    },
+    {
+      "id": "l046_07",
+      "english": "Sweet",
+      "nom": "Dulcis",
+      "gen": "Dulcis, Dulce",
+      "gender": "adj",
+      "derivatives": [
+        "dulcet"
+      ],
+      "note": "Latin adjective (Dulcis, Dulcis, Dulce)."
+    },
+    {
+      "id": "l046_08",
+      "english": "Bitter",
+      "nom": "Ămārus",
+      "gen": "Ămāra, Ămārum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Ămārus, Ămāra, Ămārum)."
+    },
+    {
+      "id": "l046_09",
+      "english": "Sour",
+      "nom": "Ăcĭdus",
+      "gen": "Ăcĭda, Ăcĭdum",
+      "gender": "adj",
+      "derivatives": [
+        "acid"
+      ],
+      "note": "Latin adjective (Ăcĭdus, Ăcĭda, Ăcĭdum)."
+    },
+    {
+      "id": "l046_10",
+      "english": "The Hearing",
+      "nom": "Audītus",
+      "gen": "Audītūs",
+      "gender": "m",
+      "derivatives": [
+        "audience",
+        "audible"
+      ],
+      "note": "4th-declension masculine noun (stem Audīt-)."
+    },
+    {
+      "id": "l046_11",
+      "english": "Sound",
+      "nom": "Sŏnus",
+      "gen": "Sŏnī",
+      "gender": "m",
+      "derivatives": [
+        "sonic"
+      ],
+      "note": "2nd-declension masculine noun (stem Sŏn-)."
+    },
+    {
+      "id": "l046_12",
+      "english": "The Touch",
+      "nom": "Tactus",
+      "gen": "Tactūs",
+      "gender": "m",
+      "derivatives": [
+        "tact",
+        "tactile"
+      ],
+      "note": "4th-declension masculine noun (stem Tact-)."
+    },
+    {
+      "id": "l046_13",
+      "english": "Hot",
+      "nom": "Călĭdus",
+      "gen": "Călĭda, Călĭdum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Călĭdus, Călĭda, Călĭdum)."
+    },
+    {
+      "id": "l046_14",
+      "english": "Cold",
+      "nom": "Frīgĭdus",
+      "gen": "Frīgĭda, Frīgĭdum",
+      "gender": "adj",
+      "derivatives": [
+        "frigid",
+        "refrigerate"
+      ],
+      "note": "Latin adjective (Frīgĭdus, Frīgĭda, Frīgĭdum)."
+    },
+    {
+      "id": "l046_15",
+      "english": "Moist",
+      "nom": "Hūmĭdus",
+      "gen": "Hūmĭda, Hūmĭdum",
+      "gender": "adj",
+      "derivatives": [
+        "humid"
+      ],
+      "note": "Latin adjective (Hūmĭdus, Hūmĭda, Hūmĭdum)."
+    },
+    {
+      "id": "l046_16",
+      "english": "Dry",
+      "nom": "Siccus",
+      "gen": "Sicca, Siccum",
+      "gender": "adj",
+      "derivatives": [
+        "desiccate"
+      ],
+      "note": "Latin adjective (Siccus, Sicca, Siccum)."
+    }
+  ]
+}

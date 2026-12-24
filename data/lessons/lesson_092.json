@@ -1,0 +1,154 @@
+{
+  "id": "lesson_092",
+  "lessonNumber": 92,
+  "title": "Of Time and its Measures (Part 5)",
+  "city": "Londinium",
+  "province": "Britannia",
+  "entries": [
+    {
+      "id": "l092_01",
+      "english": "Infancy",
+      "nom": "Infantia",
+      "gen": "Infantiae",
+      "gender": "f",
+      "derivatives": [
+        "infancy",
+        "infant"
+      ],
+      "note": "1st-declension feminine noun (stem Infanti-)."
+    },
+    {
+      "id": "l092_02",
+      "english": "Infant",
+      "nom": "Infans",
+      "gen": "Infantis",
+      "gender": "c",
+      "derivatives": [],
+      "note": "3rd-declension common-gender noun (stem Infant-)."
+    },
+    {
+      "id": "l092_03",
+      "english": "Childhood",
+      "nom": "Puĕrĭtia",
+      "gen": "Puĕrĭtiae",
+      "gender": "f",
+      "derivatives": [
+        "puerile"
+      ],
+      "note": "1st-declension feminine noun (stem Puĕrĭti-)."
+    },
+    {
+      "id": "l092_04",
+      "english": "Boy",
+      "nom": "Puer",
+      "gen": "Puĕrī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Puĕr-)."
+    },
+    {
+      "id": "l092_05",
+      "english": "Girl or Wench",
+      "nom": "Puella",
+      "gen": "Puellae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Puell-)."
+    },
+    {
+      "id": "l092_06",
+      "english": "Youth (a young person)",
+      "nom": "Ădŏlescens",
+      "gen": "Ădŏlescentis",
+      "gender": "c",
+      "derivatives": [
+        "adolescent"
+      ],
+      "note": "3rd-declension common-gender noun (stem Ădŏlescent-)."
+    },
+    {
+      "id": "l092_07",
+      "english": "Young Man",
+      "nom": "Jŭvĕnis",
+      "gen": "Jŭvĕnis",
+      "gender": "m",
+      "derivatives": [
+        "juvenile",
+        "junior"
+      ],
+      "note": "3rd-declension masculine noun (stem Jŭvĕn-)."
+    },
+    {
+      "id": "l092_08",
+      "english": "Youth (the age)",
+      "nom": "Jŭventus",
+      "gen": "Jŭventūtis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Jŭventūt-)."
+    },
+    {
+      "id": "l092_09",
+      "english": "Manhood",
+      "nom": "Vĭrīlis Ætas",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l092_10",
+      "english": "Old Age",
+      "nom": "Sĕnectus",
+      "gen": "Sĕnectūtis",
+      "gender": "f",
+      "derivatives": [
+        "senescent"
+      ],
+      "note": "3rd-declension feminine noun (stem Sĕnectūt-)."
+    },
+    {
+      "id": "l092_11",
+      "english": "Old Man",
+      "nom": "Sĕnex",
+      "gen": "Sĕnis",
+      "gender": "m",
+      "derivatives": [
+        "senior",
+        "senile"
+      ],
+      "note": "3rd-declension masculine noun (stem Sĕn-)."
+    },
+    {
+      "id": "l092_12",
+      "english": "Old Woman",
+      "nom": "Ănus",
+      "gen": "Ănūs",
+      "gender": "f",
+      "derivatives": [],
+      "note": "4th-declension feminine noun (stem Ăn-)."
+    },
+    {
+      "id": "l092_13",
+      "english": "An Age",
+      "nom": "Sæcŭlum",
+      "gen": "Sæcŭlī",
+      "gender": "n",
+      "derivatives": [
+        "secular"
+      ],
+      "note": "2nd-declension neuter noun (stem Sæcŭl-)."
+    },
+    {
+      "id": "l092_14",
+      "english": "The Age of Man",
+      "nom": "Ætas",
+      "gen": "Ætātis",
+      "gender": "f",
+      "derivatives": [
+        "age"
+      ],
+      "note": "3rd-declension feminine noun (stem Ætāt-)."
+    }
+  ]
+}

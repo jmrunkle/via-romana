@@ -1,0 +1,207 @@
+{
+  "id": "lesson_085",
+  "lessonNumber": 85,
+  "title": "Of Arts Liberal and Mechanic (Part 1)",
+  "city": "Londinium",
+  "province": "Britannia",
+  "entries": [
+    {
+      "id": "l085_01",
+      "english": "Philosophy",
+      "nom": "Phĭlŏsŏphia",
+      "gen": "Phĭlŏsŏphiae",
+      "gender": "f",
+      "derivatives": [
+        "philosophy"
+      ],
+      "note": "1st-declension feminine noun (stem Phĭlŏsŏphi-)."
+    },
+    {
+      "id": "l085_02",
+      "english": "Philosopher",
+      "nom": "Phĭlŏsŏphus",
+      "gen": "Phĭlŏsŏphī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Phĭlŏsŏph-)."
+    },
+    {
+      "id": "l085_03",
+      "english": "Grammar",
+      "nom": "Grammătĭca",
+      "gen": "Grammătĭcae",
+      "gender": "f",
+      "derivatives": [
+        "grammar"
+      ],
+      "note": "1st-declension feminine noun (stem Grammătĭc-)."
+    },
+    {
+      "id": "l085_04",
+      "english": "Logic",
+      "nom": "Lŏgĭca",
+      "gen": "Lŏgĭcae",
+      "gender": "f",
+      "derivatives": [
+        "logic",
+        "logical"
+      ],
+      "note": "1st-declension feminine noun (stem Lŏgĭc-)."
+    },
+    {
+      "id": "l085_05",
+      "english": "Logician",
+      "nom": "Lŏgĭcus",
+      "gen": "Lŏgĭcī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Lŏgĭc-)."
+    },
+    {
+      "id": "l085_06",
+      "english": "Rhetoric",
+      "nom": "Rhētŏrĭca",
+      "gen": "Rhētŏrĭcae",
+      "gender": "f",
+      "derivatives": [
+        "rhetoric"
+      ],
+      "note": "1st-declension feminine noun (stem Rhētŏrĭc-)."
+    },
+    {
+      "id": "l085_07",
+      "english": "Eloquence",
+      "nom": "Ēlŏquentia",
+      "gen": "Ēlŏquentiae",
+      "gender": "f",
+      "derivatives": [
+        "eloquence",
+        "eloquent"
+      ],
+      "note": "1st-declension feminine noun (stem Ēlŏquenti-)."
+    },
+    {
+      "id": "l085_08",
+      "english": "Music",
+      "nom": "Mūsĭca",
+      "gen": "Mūsĭcae",
+      "gender": "f",
+      "derivatives": [
+        "music"
+      ],
+      "note": "1st-declension feminine noun (stem Mūsĭc-)."
+    },
+    {
+      "id": "l085_09",
+      "english": "Harmony",
+      "nom": "Harmŏnia",
+      "gen": "Harmŏniae",
+      "gender": "f",
+      "derivatives": [
+        "harmony"
+      ],
+      "note": "1st-declension feminine noun (stem Harmŏni-)."
+    },
+    {
+      "id": "l085_10",
+      "english": "Note or Tune",
+      "nom": "Tŏnus",
+      "gen": "Tŏnī",
+      "gender": "m",
+      "derivatives": [
+        "tone",
+        "tune"
+      ],
+      "note": "2nd-declension masculine noun (stem Tŏn-)."
+    },
+    {
+      "id": "l085_11",
+      "english": "Arithmetic",
+      "nom": "Ărithmētĭca",
+      "gen": "Ărithmētĭcae",
+      "gender": "f",
+      "derivatives": [
+        "arithmetic"
+      ],
+      "note": "1st-declension feminine noun (stem Ărithmētĭc-)."
+    },
+    {
+      "id": "l085_12",
+      "english": "Number",
+      "nom": "Nŭmĕrus",
+      "gen": "Nŭmĕrī",
+      "gender": "m",
+      "derivatives": [
+        "numeral"
+      ],
+      "note": "2nd-declension masculine noun (stem Nŭmĕr-)."
+    },
+    {
+      "id": "l085_13",
+      "english": "Astronomy",
+      "nom": "Astrŏnŏmia",
+      "gen": "Astrŏnŏmiae",
+      "gender": "f",
+      "derivatives": [
+        "astronomy"
+      ],
+      "note": "1st-declension feminine noun (stem Astrŏnŏmi-)."
+    },
+    {
+      "id": "l085_14",
+      "english": "Astronomer",
+      "nom": "Astrŏnŏmus",
+      "gen": "Astrŏnŏmī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Astrŏnŏm-)."
+    },
+    {
+      "id": "l085_15",
+      "english": "Lawyer",
+      "nom": "Jūriscōnsultus",
+      "gen": "Jūriscōnsultī",
+      "gender": "m",
+      "derivatives": [
+        "jurist",
+        "jurisdiction"
+      ],
+      "note": "2nd-declension masculine noun (stem Jūriscōnsult-)."
+    },
+    {
+      "id": "l085_16",
+      "english": "Sophister",
+      "nom": "Sŏphista",
+      "gen": "Sŏphistae",
+      "gender": "m",
+      "derivatives": [
+        "sophist",
+        "sophistry"
+      ],
+      "note": "1st-declension masculine noun (stem Sŏphist-)."
+    },
+    {
+      "id": "l085_17",
+      "english": "History",
+      "nom": "Histŏria",
+      "gen": "Histŏriae",
+      "gender": "f",
+      "derivatives": [
+        "history"
+      ],
+      "note": "1st-declension feminine noun (stem Histŏri-)."
+    },
+    {
+      "id": "l085_18",
+      "english": "Historian",
+      "nom": "Histŏrĭcus",
+      "gen": "Histŏrĭcī",
+      "gender": "m",
+      "derivatives": [
+        "historian",
+        "historical"
+      ],
+      "note": "2nd-declension masculine noun (stem Histŏrĭc-)."
+    }
+  ]
+}

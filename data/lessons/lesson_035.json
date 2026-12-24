@@ -1,0 +1,167 @@
+{
+  "id": "lesson_035",
+  "lessonNumber": 35,
+  "title": "Of Buildings (Part 2)",
+  "city": "Pompeii",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l035_01",
+      "english": "Inn",
+      "nom": "Dīversōrium",
+      "gen": "Dīversōriī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Dīversōr-)."
+    },
+    {
+      "id": "l035_02",
+      "english": "Tavern",
+      "nom": "Tăberna Vīnāria",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [
+        "tavern"
+      ],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l035_03",
+      "english": "Cook's Shop",
+      "nom": "Pŏpīna",
+      "gen": "Pŏpīnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Pŏpīn-)."
+    },
+    {
+      "id": "l035_04",
+      "english": "Shop or Workhouse",
+      "nom": "Offĭcīna",
+      "gen": "Offĭcīnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Offĭcīn-)."
+    },
+    {
+      "id": "l035_05",
+      "english": "Shambles",
+      "nom": "Măcellum",
+      "gen": "Măcellī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Măcell-)."
+    },
+    {
+      "id": "l035_06",
+      "english": "Jail or Prison",
+      "nom": "Carcer",
+      "gen": "Carcĕris",
+      "gender": "m",
+      "derivatives": [
+        "incarcerate"
+      ],
+      "note": "3rd-declension masculine noun (stem Carcĕr-)."
+    },
+    {
+      "id": "l035_07",
+      "english": "Gallows",
+      "nom": "Pătĭbŭlum",
+      "gen": "Pătĭbŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Pătĭbŭl-)."
+    },
+    {
+      "id": "l035_08",
+      "english": "Market-place",
+      "nom": "Fŏrum",
+      "gen": "Fŏrī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Fŏr-)."
+    },
+    {
+      "id": "l035_09",
+      "english": "Town",
+      "nom": "Oppĭdum",
+      "gen": "Oppĭdī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Oppĭd-)."
+    },
+    {
+      "id": "l035_10",
+      "english": "Street",
+      "nom": "Plătēa",
+      "gen": "Plătēae",
+      "gender": "f",
+      "derivatives": [
+        "plaza"
+      ],
+      "note": "1st-declension feminine noun (stem Plătē-)."
+    },
+    {
+      "id": "l035_11",
+      "english": "Lane",
+      "nom": "Vīcus",
+      "gen": "Vīcī",
+      "gender": "m",
+      "derivatives": [
+        "vicinity"
+      ],
+      "note": "2nd-declension masculine noun (stem Vīc-)."
+    },
+    {
+      "id": "l035_12",
+      "english": "Village",
+      "nom": "Pāgus",
+      "gen": "Pāgī",
+      "gender": "m",
+      "derivatives": [
+        "pagan"
+      ],
+      "note": "2nd-declension masculine noun (stem Pāg-)."
+    },
+    {
+      "id": "l035_13",
+      "english": "Booth or Tent",
+      "nom": "Tentōrium",
+      "gen": "Tentōriī",
+      "gender": "n",
+      "derivatives": [
+        "tent"
+      ],
+      "note": "2nd-declension neuter noun (stem Tentōr-)."
+    },
+    {
+      "id": "l035_14",
+      "english": "Fold",
+      "nom": "Caula",
+      "gen": "Caulae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Caul-)."
+    },
+    {
+      "id": "l035_15",
+      "english": "Stable",
+      "nom": "Stăbŭlum",
+      "gen": "Stăbŭlī",
+      "gender": "n",
+      "derivatives": [
+        "stable"
+      ],
+      "note": "2nd-declension neuter noun (stem Stăbŭl-)."
+    },
+    {
+      "id": "l035_16",
+      "english": "Rack or Manger",
+      "nom": "Præsēpe",
+      "gen": "Præsēpis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Præsēp-)."
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "id": "lesson_069",
+  "lessonNumber": 69,
+  "title": "Of a School (Part 4)",
+  "city": "Athenae",
+  "province": "Achaea",
+  "entries": [
+    {
+      "id": "l069_01",
+      "english": "Prose",
+      "nom": "Prōsa",
+      "gen": "Prōsae",
+      "gender": "f",
+      "derivatives": [
+        "prose"
+      ],
+      "note": "1st-declension feminine noun (stem Prōs-)."
+    },
+    {
+      "id": "l069_02",
+      "english": "Verse",
+      "nom": "Carmen",
+      "gen": "Carmĭnis",
+      "gender": "n",
+      "derivatives": [
+        "charm"
+      ],
+      "note": "3rd-declension neuter noun (stem Carmĭn-)."
+    },
+    {
+      "id": "l069_03",
+      "english": "Orator",
+      "nom": "Ōrātor",
+      "gen": "Ōrātōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Ōrātōr-)."
+    },
+    {
+      "id": "l069_04",
+      "english": "Speech or Oration",
+      "nom": "Ōrātio",
+      "gen": "Ōrātiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Ōrātiōn-)."
+    },
+    {
+      "id": "l069_05",
+      "english": "Preface",
+      "nom": "Exordium",
+      "gen": "Exordiī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Exord-)."
+    },
+    {
+      "id": "l069_06",
+      "english": "Confirmation",
+      "nom": "Confirmātio",
+      "gen": "Confirmātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "confirmation"
+      ],
+      "note": "3rd-declension feminine noun (stem Confirmātiōn-)."
+    },
+    {
+      "id": "l069_07",
+      "english": "Confutation",
+      "nom": "Confūtātio",
+      "gen": "Confūtātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "confute"
+      ],
+      "note": "3rd-declension feminine noun (stem Confūtātiōn-)."
+    },
+    {
+      "id": "l069_08",
+      "english": "Conclusion",
+      "nom": "Conclūsio",
+      "gen": "Conclūsiōnis",
+      "gender": "f",
+      "derivatives": [
+        "conclusion",
+        "conclude"
+      ],
+      "note": "3rd-declension feminine noun (stem Conclūsiōn-)."
+    },
+    {
+      "id": "l069_09",
+      "english": "Poet",
+      "nom": "Pŏēta",
+      "gen": "Pŏētae",
+      "gender": "m",
+      "derivatives": [],
+      "note": "1st-declension masculine noun (stem Pŏēt-)."
+    },
+    {
+      "id": "l069_10",
+      "english": "Poetry",
+      "nom": "Pŏēsis",
+      "gen": "Pŏēsis",
+      "gender": "f",
+      "derivatives": [
+        "poet",
+        "poesy"
+      ],
+      "note": "3rd-declension feminine noun (stem Pŏēs-)."
+    },
+    {
+      "id": "l069_11",
+      "english": "Poem",
+      "nom": "Pŏēma",
+      "gen": "Pŏēmătis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Pŏēmăt-)."
+    },
+    {
+      "id": "l069_12",
+      "english": "Proverb",
+      "nom": "Ădāgium",
+      "gen": "Ădāgiī",
+      "gender": "n",
+      "derivatives": [
+        "adage"
+      ],
+      "note": "2nd-declension neuter noun (stem Ădāg-)."
+    },
+    {
+      "id": "l069_13",
+      "english": "Chronicle",
+      "nom": "Annāles",
+      "gen": "Annālium",
+      "gender": "m",
+      "derivatives": [
+        "annals"
+      ],
+      "note": "Plural-only 3rd-declension masculine noun."
+    },
+    {
+      "id": "l069_14",
+      "english": "Day-book",
+      "nom": "Diārium",
+      "gen": "Diāriī",
+      "gender": "n",
+      "derivatives": [
+        "diary"
+      ],
+      "note": "2nd-declension neuter noun (stem Diār-)."
+    },
+    {
+      "id": "l069_15",
+      "english": "Calendar",
+      "nom": "Fasti",
+      "gen": "Fastōrum",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension masculine noun."
+    },
+    {
+      "id": "l069_16",
+      "english": "Fable or Tale",
+      "nom": "Fābŭla",
+      "gen": "Fābŭlae",
+      "gender": "f",
+      "derivatives": [
+        "fable",
+        "fabulous"
+      ],
+      "note": "1st-declension feminine noun (stem Fābŭl-)."
+    },
+    {
+      "id": "l069_17",
+      "english": "Rod",
+      "nom": "Virga",
+      "gen": "Virgae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Virg-)."
+    },
+    {
+      "id": "l069_18",
+      "english": "Ferule",
+      "nom": "Fĕrŭla",
+      "gen": "Fĕrŭlae",
+      "gender": "f",
+      "derivatives": [
+        "ferule"
+      ],
+      "note": "1st-declension feminine noun (stem Fĕrŭl-)."
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "lesson_039",
+  "lessonNumber": 39,
+  "title": "Of Buildings (Part 6)",
+  "city": "Pompeii",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l039_01",
+      "english": "Rafter",
+      "nom": "Tignum",
+      "gen": "Tignī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Tign-)."
+    },
+    {
+      "id": "l039_02",
+      "english": "Pin or Peg",
+      "nom": "Paxillus",
+      "gen": "Paxillī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Paxill-)."
+    },
+    {
+      "id": "l039_03",
+      "english": "Story",
+      "nom": "Contignātio",
+      "gen": "Contignātiōnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Contignātiōn-)."
+    },
+    {
+      "id": "l039_04",
+      "english": "Pavement",
+      "nom": "Păvīmentum",
+      "gen": "Păvīmentī",
+      "gender": "n",
+      "derivatives": [
+        "pavement",
+        "pave"
+      ],
+      "note": "2nd-declension neuter noun (stem Păvīment-)."
+    },
+    {
+      "id": "l039_05",
+      "english": "Floor",
+      "nom": "Sŏlum",
+      "gen": "Sŏlī",
+      "gender": "n",
+      "derivatives": [
+        "soil"
+      ],
+      "note": "2nd-declension neuter noun (stem Sŏl-)."
+    },
+    {
+      "id": "l039_06",
+      "english": "Stairs",
+      "nom": "Scālae",
+      "gen": "Scālārum",
+      "gender": "f",
+      "derivatives": [
+        "scale"
+      ],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l039_07",
+      "english": "Step or Round",
+      "nom": "Grădus",
+      "gen": "Grădūs",
+      "gender": "m",
+      "derivatives": [
+        "grade",
+        "degree"
+      ],
+      "note": "4th-declension masculine noun (stem Grăd-)."
+    },
+    {
+      "id": "l039_08",
+      "english": "Ceiling",
+      "nom": "Concămĕrātio",
+      "gen": "Concămĕrātiōnis",
+      "gender": "f",
+      "derivatives": [
+        "chamber",
+        "camera"
+      ],
+      "note": "3rd-declension feminine noun (stem Concămĕrātiōn-)."
+    },
+    {
+      "id": "l039_09",
+      "english": "Chimney",
+      "nom": "Cămīnus",
+      "gen": "Cămīnī",
+      "gender": "m",
+      "derivatives": [
+        "chimney"
+      ],
+      "note": "2nd-declension masculine noun (stem Cămīn-)."
+    },
+    {
+      "id": "l039_10",
+      "english": "Hearth",
+      "nom": "Fŏcus",
+      "gen": "Fŏcī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Fŏc-)."
+    },
+    {
+      "id": "l039_11",
+      "english": "Furnace",
+      "nom": "Fornax",
+      "gen": "Fornācis",
+      "gender": "f",
+      "derivatives": [
+        "furnace"
+      ],
+      "note": "3rd-declension feminine noun (stem Fornāc-)."
+    },
+    {
+      "id": "l039_12",
+      "english": "Oven",
+      "nom": "Furnus",
+      "gen": "Furnī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Furn-)."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "lesson_002",
   "lessonNumber": 2,
-  "title": "Of the Elements",
+  "title": "Of the Elements and Meteors (Part 1)",
   "city": "Roma",
   "province": "Italia",
   "entries": [
@@ -11,175 +11,155 @@
       "nom": "Ignis",
       "gen": "Ignis",
       "gender": "m",
-      "derivatives": [
-        "ignite",
-        "igneous",
-        "ignition"
-      ],
-      "note": "Ignis denotes fire itself, the warmest of the four classical elements; English derivatives: ignite, igneous, ignition."
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Ign-)."
     },
     {
       "id": "l002_02",
-      "english": "A Flame",
+      "english": "Flame",
       "nom": "Flamma",
       "gen": "Flammae",
       "gender": "f",
-      "derivatives": [
-        "flame",
-        "flammable",
-        "inflame"
-      ],
-      "note": "Flamma names a bright leaping blaze or flame; English derivatives: flame, flammable, inflame."
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Flamm-)."
     },
     {
       "id": "l002_03",
-      "english": "Smoke",
-      "nom": "Fūmus",
-      "gen": "Fūmī",
-      "gender": "m",
-      "derivatives": [
-        "fume",
-        "fumigate",
-        "perfume"
-      ],
-      "note": "Fūmus signifies rising smoke from burning wood or fire; English derivatives: fume, fumigate, perfume."
-    },
-    {
-      "id": "l002_04",
-      "english": "Ashes",
-      "nom": "Cĭnis",
-      "gen": "Cĭnĕris",
-      "gender": "m",
-      "derivatives": [
-        "cinder",
-        "incinerate",
-        "incineration"
-      ],
-      "note": "Cĭnis refers to cold grey ash left after burning; English derivatives: cinder, incinerate, incineration."
-    },
-    {
-      "id": "l002_05",
-      "english": "Glowing Embers",
-      "nom": "Făvilla",
-      "gen": "Făvillae",
-      "gender": "f",
-      "derivatives": [
-        "favilla",
-        "favillous"
-      ],
-      "note": "Făvilla names hot glowing embers or live ashes; English derivatives: favilla, favillous."
-    },
-    {
-      "id": "l002_06",
-      "english": "A Spark",
+      "english": "Spark",
       "nom": "Scintilla",
       "gen": "Scintillae",
       "gender": "f",
       "derivatives": [
-        "scintilla",
-        "scintillate",
-        "tinsel"
+        "scintillate"
       ],
-      "note": "Scintilla means a tiny flying spark of fire; English derivatives: scintilla, scintillate, tinsel."
+      "note": "1st-declension feminine noun (stem Scintill-)."
+    },
+    {
+      "id": "l002_04",
+      "english": "Firebrand",
+      "nom": "Torris",
+      "gen": "Torris",
+      "gender": "m",
+      "derivatives": [
+        "torrid"
+      ],
+      "note": "3rd-declension masculine noun (stem Torr-)."
+    },
+    {
+      "id": "l002_05",
+      "english": "Brand Quenched",
+      "nom": "Titio",
+      "gen": "Titiōnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Titiōn-)."
+    },
+    {
+      "id": "l002_06",
+      "english": "Live Coal",
+      "nom": "Prūna",
+      "gen": "Prūnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Prūn-)."
     },
     {
       "id": "l002_07",
-      "english": "A Coal",
+      "english": "Dead Coal",
       "nom": "Carbo",
       "gen": "Carbōnis",
       "gender": "m",
-      "derivatives": [
-        "carbon",
-        "carbonate",
-        "carbuncle"
-      ],
-      "note": "Carbo denotes coal or charcoal glowing in the hearth; English derivatives: carbon, carbonate, carbuncle."
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Carbōn-)."
     },
     {
       "id": "l002_08",
-      "english": "The Air",
-      "nom": "Āēr",
-      "gen": "Āĕris",
+      "english": "Heat",
+      "nom": "Călor",
+      "gen": "Călōris",
       "gender": "m",
       "derivatives": [
-        "aerial",
-        "aerate",
-        "aeronaut"
+        "calorie"
       ],
-      "note": "Āēr refers to the breathable lower atmosphere or air; English derivatives: aerial, aerate, aeronaut."
+      "note": "3rd-declension masculine noun (stem Călōr-)."
     },
     {
       "id": "l002_09",
-      "english": "The Wind",
-      "nom": "Ventus",
-      "gen": "Ventī",
+      "english": "Warmth",
+      "nom": "Tĕpor",
+      "gen": "Tĕpōris",
       "gender": "m",
       "derivatives": [
-        "vent",
-        "ventilate",
-        "ventilation"
+        "tepid"
       ],
-      "note": "Ventus signifies moving air or wind blowing across the sky; English derivatives: vent, ventilate, ventilation."
+      "note": "3rd-declension masculine noun (stem Tĕpōr-)."
     },
     {
       "id": "l002_10",
-      "english": "A Cloud",
-      "nom": "Nūbēs",
-      "gen": "Nūbis",
-      "gender": "f",
+      "english": "Burning",
+      "nom": "Incendium",
+      "gen": "Incendii",
+      "gender": "n",
       "derivatives": [
-        "nubile",
-        "obnubilate"
+        "incendiary"
       ],
-      "note": "Nūbēs names a thick rain-cloud drifting overhead; English derivatives: nubile, obnubilate."
+      "note": "2nd-declension neuter noun (stem Incend-)."
     },
     {
       "id": "l002_11",
-      "english": "Rain",
-      "nom": "Plŭvia",
-      "gen": "Plŭviae",
-      "gender": "f",
-      "derivatives": [
-        "pluvial",
-        "pluviometer"
-      ],
-      "note": "Plŭvia denotes falling rain or a passing shower; English derivatives: pluvial, pluviometer."
+      "english": "Brightness",
+      "nom": "Splendor",
+      "gen": "Splendōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Splendōr-)."
     },
     {
       "id": "l002_12",
-      "english": "Snow",
-      "nom": "Nix",
-      "gen": "Nĭvis",
-      "gender": "f",
+      "english": "Smoke",
+      "nom": "Fūmus",
+      "gen": "Fūmi",
+      "gender": "m",
       "derivatives": [
-        "niveous",
-        "Nevada"
+        "fume"
       ],
-      "note": "Nix signifies fallen snow blanketing the ground; English derivatives: niveous, Nevada."
+      "note": "2nd-declension masculine noun (stem Fūm-)."
     },
     {
       "id": "l002_13",
-      "english": "Hail",
-      "nom": "Grando",
-      "gen": "Grandĭnis",
+      "english": "Soot",
+      "nom": "Fúlīgo",
+      "gen": "Fúlīginis",
       "gender": "f",
-      "derivatives": [
-        "grandinous"
-      ],
-      "note": "Grando refers to frozen pellets of hail falling in storms; English derivatives: grandinous."
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Fúlīgin-)."
     },
     {
       "id": "l002_14",
-      "english": "The Earth",
-      "nom": "Terra",
-      "gen": "Terrae",
+      "english": "Embers",
+      "nom": "Favilla",
+      "gen": "Favillae",
       "gender": "f",
-      "derivatives": [
-        "terrain",
-        "terrace",
-        "terrestrial"
-      ],
-      "note": "Terra names the solid earth, land, or soil beneath our feet; English derivatives: terrain, terrace, terrestrial."
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Favill-)."
+    },
+    {
+      "id": "l002_15",
+      "english": "Ashes",
+      "nom": "Cīnis",
+      "gen": "Cīnĕris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Cīnĕr-)."
+    },
+    {
+      "id": "l002_16",
+      "english": "Fuel",
+      "nom": "Fōmĕs",
+      "gen": "Fōmĭtis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Fōmĭt-)."
     }
   ]
 }

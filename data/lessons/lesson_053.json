@@ -1,0 +1,181 @@
+{
+  "id": "lesson_053",
+  "lessonNumber": 53,
+  "title": "Of Moral Virtues and Vices (Part 3)",
+  "city": "Alexandria",
+  "province": "Aegyptus",
+  "entries": [
+    {
+      "id": "l053_01",
+      "english": "Riches",
+      "nom": "Dīvĭtiae",
+      "gen": "Dīvĭtiārum",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l053_02",
+      "english": "Poverty",
+      "nom": "Paupertas",
+      "gen": "Paupertātis",
+      "gender": "f",
+      "derivatives": [
+        "poverty",
+        "pauper"
+      ],
+      "note": "3rd-declension feminine noun (stem Paupertāt-)."
+    },
+    {
+      "id": "l053_03",
+      "english": "Want",
+      "nom": "Ĭnŏpia",
+      "gen": "Ĭnŏpiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Ĭnŏpi-)."
+    },
+    {
+      "id": "l053_04",
+      "english": "Magnificence",
+      "nom": "Magnĭfĭcentia",
+      "gen": "Magnĭfĭcentiae",
+      "gender": "f",
+      "derivatives": [
+        "magnificence",
+        "magnificent"
+      ],
+      "note": "1st-declension feminine noun (stem Magnĭfĭcenti-)."
+    },
+    {
+      "id": "l053_05",
+      "english": "Liberality",
+      "nom": "Lībĕrālĭtas",
+      "gen": "Lībĕrālĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "liberal"
+      ],
+      "note": "3rd-declension feminine noun (stem Lībĕrālĭtāt-)."
+    },
+    {
+      "id": "l053_06",
+      "english": "Bounty",
+      "nom": "Bĕnignĭtas",
+      "gen": "Bĕnignĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "benign"
+      ],
+      "note": "3rd-declension feminine noun (stem Bĕnignĭtāt-)."
+    },
+    {
+      "id": "l053_07",
+      "english": "Alms",
+      "nom": "Ĕleēmŏsyna",
+      "gen": "Ĕleēmŏsynae",
+      "gender": "f",
+      "derivatives": [
+        "alms"
+      ],
+      "note": "1st-declension feminine noun (stem Ĕleēmŏsyn-)."
+    },
+    {
+      "id": "l053_08",
+      "english": "Present",
+      "nom": "Mūnus",
+      "gen": "Mūnĕris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Mūnĕr-)."
+    },
+    {
+      "id": "l053_09",
+      "english": "Frugality or Thrift",
+      "nom": "Parsĭmōnia",
+      "gen": "Parsĭmōniae",
+      "gender": "f",
+      "derivatives": [
+        "parsimony"
+      ],
+      "note": "1st-declension feminine noun (stem Parsĭmōni-)."
+    },
+    {
+      "id": "l053_10",
+      "english": "Charity",
+      "nom": "Chārĭtas",
+      "gen": "Chārĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "charity"
+      ],
+      "note": "3rd-declension feminine noun (stem Chārĭtāt-)."
+    },
+    {
+      "id": "l053_11",
+      "english": "Good Turn",
+      "nom": "Bĕnĕfĭcium",
+      "gen": "Bĕnĕfĭciī",
+      "gender": "n",
+      "derivatives": [
+        "benefit",
+        "benefactor"
+      ],
+      "note": "2nd-declension neuter noun (stem Bĕnĕfĭc-)."
+    },
+    {
+      "id": "l053_12",
+      "english": "Ill Turn",
+      "nom": "Mălĕfĭcium",
+      "gen": "Mălĕfĭciī",
+      "gender": "n",
+      "derivatives": [
+        "malefactor"
+      ],
+      "note": "2nd-declension neuter noun (stem Mălĕfĭc-)."
+    },
+    {
+      "id": "l053_13",
+      "english": "Riotousness",
+      "nom": "Luxŭria",
+      "gen": "Luxŭriae",
+      "gender": "f",
+      "derivatives": [
+        "luxury",
+        "luxurious"
+      ],
+      "note": "1st-declension feminine noun (stem Luxŭri-)."
+    },
+    {
+      "id": "l053_14",
+      "english": "Prodigality",
+      "nom": "Prŏdĭgālĭtas",
+      "gen": "Prŏdĭgālĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "prodigal"
+      ],
+      "note": "3rd-declension feminine noun (stem Prŏdĭgālĭtāt-)."
+    },
+    {
+      "id": "l053_15",
+      "english": "Covetousness",
+      "nom": "Ăvārĭtia",
+      "gen": "Ăvārĭtiae",
+      "gender": "f",
+      "derivatives": [
+        "avarice"
+      ],
+      "note": "1st-declension feminine noun (stem Ăvārĭti-)."
+    },
+    {
+      "id": "l053_16",
+      "english": "Covetous",
+      "nom": "Ăvārus",
+      "gen": "Ăvāra, Ăvārum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Ăvārus, Ăvāra, Ăvārum)."
+    }
+  ]
+}

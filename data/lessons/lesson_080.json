@@ -1,0 +1,181 @@
+{
+  "id": "lesson_080",
+  "lessonNumber": 80,
+  "title": "Of Warfare (Part 2)",
+  "city": "Massilia",
+  "province": "Gallia",
+  "entries": [
+    {
+      "id": "l080_01",
+      "english": "Banner or Colours",
+      "nom": "Vexillum",
+      "gen": "Vexillī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Vexill-)."
+    },
+    {
+      "id": "l080_02",
+      "english": "Standard or Sign",
+      "nom": "Signum",
+      "gen": "Signī",
+      "gender": "n",
+      "derivatives": [
+        "sign",
+        "signal"
+      ],
+      "note": "2nd-declension neuter noun (stem Sign-)."
+    },
+    {
+      "id": "l080_03",
+      "english": "Trumpeter",
+      "nom": "Tŭbĭcen",
+      "gen": "Tŭbĭcĭnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Tŭbĭcĭn-)."
+    },
+    {
+      "id": "l080_04",
+      "english": "Soldier",
+      "nom": "Mīles",
+      "gen": "Mīlĭtis",
+      "gender": "m",
+      "derivatives": [
+        "military"
+      ],
+      "note": "3rd-declension masculine noun (stem Mīlĭt-)."
+    },
+    {
+      "id": "l080_05",
+      "english": "Horseman or Trooper",
+      "nom": "Ĕques",
+      "gen": "Ĕquĭtis",
+      "gender": "m",
+      "derivatives": [
+        "equestrian"
+      ],
+      "note": "3rd-declension masculine noun (stem Ĕquĭt-)."
+    },
+    {
+      "id": "l080_06",
+      "english": "Footman",
+      "nom": "Pĕdes",
+      "gen": "Pĕdĭtis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Pĕdĭt-)."
+    },
+    {
+      "id": "l080_07",
+      "english": "The Cavalry",
+      "nom": "Ĕquĭtātus",
+      "gen": "Ĕquĭtātūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Ĕquĭtāt-)."
+    },
+    {
+      "id": "l080_08",
+      "english": "The Infantry",
+      "nom": "Pĕdĭtātus",
+      "gen": "Pĕdĭtātūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Pĕdĭtāt-)."
+    },
+    {
+      "id": "l080_09",
+      "english": "Archer",
+      "nom": "Săgittārius",
+      "gen": "Săgittāriī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Săgittār-)."
+    },
+    {
+      "id": "l080_10",
+      "english": "Scout or Spy",
+      "nom": "Explōrātor",
+      "gen": "Explōrātōris",
+      "gender": "m",
+      "derivatives": [
+        "explore",
+        "explorer"
+      ],
+      "note": "3rd-declension masculine noun (stem Explōrātōr-)."
+    },
+    {
+      "id": "l080_11",
+      "english": "The Guard or Watch",
+      "nom": "Excŭbiæ",
+      "gen": "Excŭbiārum",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l080_12",
+      "english": "Battle",
+      "nom": "Prœlium",
+      "gen": "Prœliī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Prœl-)."
+    },
+    {
+      "id": "l080_13",
+      "english": "Fight",
+      "nom": "Pugna",
+      "gen": "Pugnae",
+      "gender": "f",
+      "derivatives": [
+        "repugnant"
+      ],
+      "note": "1st-declension feminine noun (stem Pugn-)."
+    },
+    {
+      "id": "l080_14",
+      "english": "Expedition",
+      "nom": "Expĕdītio",
+      "gen": "Expĕdītiōnis",
+      "gender": "f",
+      "derivatives": [
+        "expedition",
+        "expedite"
+      ],
+      "note": "3rd-declension feminine noun (stem Expĕdītiōn-)."
+    },
+    {
+      "id": "l080_15",
+      "english": "Retreat",
+      "nom": "Rĕceptus",
+      "gen": "Rĕceptūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Rĕcept-)."
+    },
+    {
+      "id": "l080_16",
+      "english": "Ambush",
+      "nom": "Insĭdiæ",
+      "gen": "Insĭdiārum",
+      "gender": "f",
+      "derivatives": [
+        "insidious"
+      ],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l080_17",
+      "english": "Victory",
+      "nom": "Victōria",
+      "gen": "Victōriae",
+      "gender": "f",
+      "derivatives": [
+        "victory"
+      ],
+      "note": "1st-declension feminine noun (stem Victōri-)."
+    }
+  ]
+}

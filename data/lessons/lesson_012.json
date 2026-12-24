@@ -1,163 +1,153 @@
 {
   "id": "lesson_012",
   "lessonNumber": 12,
-  "title": "Of Waters & the Sea",
+  "title": "Of the Parts of Man's Body (Part 3)",
   "city": "Ostia",
   "province": "Latium",
   "entries": [
     {
       "id": "l012_01",
-      "english": "Water",
-      "nom": "Aqua",
-      "gen": "Aquae",
-      "gender": "f",
-      "derivatives": [
-        "aquatic",
-        "aquarium",
-        "aqueduct"
-      ],
-      "note": "Aqua denotes fresh or flowing water, the lifeblood of Roman aqueducts; English derivatives: aquatic, aquarium, aqueduct."
+      "english": "Head",
+      "nom": "Căput",
+      "gen": "Căpĭtis",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Căpĭt-)."
     },
     {
       "id": "l012_02",
-      "english": "The Sea",
-      "nom": "Măre",
-      "gen": "Măris",
+      "english": "Fore-part of the Head",
+      "nom": "Sincĭput",
+      "gen": "Sincĭpĭtis",
       "gender": "n",
-      "derivatives": [
-        "marine",
-        "mariner",
-        "maritime"
-      ],
-      "note": "Măre names the open sea, such as Mare Nostrum; English derivatives: marine, mariner, maritime."
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Sincĭpĭt-)."
     },
     {
       "id": "l012_03",
-      "english": "A River",
-      "nom": "Flūmen",
-      "gen": "Flūmĭnis",
+      "english": "Hinder-part of the Head",
+      "nom": "Occĭput",
+      "gen": "Occĭpĭtis",
       "gender": "n",
-      "derivatives": [
-        "flume",
-        "fluvial",
-        "effluvium"
-      ],
-      "note": "Flūmen refers to a large flowing river; English derivatives: flume, fluvial, effluvium."
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Occĭpĭt-)."
     },
     {
       "id": "l012_04",
-      "english": "A Fountain",
-      "nom": "Fons",
-      "gen": "Fontis",
+      "english": "Crown",
+      "nom": "Vertex",
+      "gen": "Vertĭcis",
       "gender": "m",
-      "derivatives": [
-        "font",
-        "fountain",
-        "fount"
-      ],
-      "note": "Fons signifies a spring or welling fountain of water; English derivatives: font, fountain, fount."
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Vertĭc-)."
     },
     {
       "id": "l012_05",
-      "english": "A Lake",
-      "nom": "Lăcus",
-      "gen": "Lăcūs",
-      "gender": "m",
+      "english": "Face",
+      "nom": "Făciēs",
+      "gen": "Făciēī",
+      "gender": "f",
       "derivatives": [
-        "lake",
-        "lacustrine",
-        "lagoon"
+        "face",
+        "facial"
       ],
-      "note": "Lăcus means an inland lake or basin of water; English derivatives: lake, lacustrine, lagoon."
+      "note": "5th-declension feminine noun (stem Făci-)."
     },
     {
       "id": "l012_06",
-      "english": "A Wave",
-      "nom": "Unda",
-      "gen": "Undae",
-      "gender": "f",
-      "derivatives": [
-        "undulate",
-        "inundate",
-        "abundant"
-      ],
-      "note": "Unda denotes a rolling wave or billow of the sea; English derivatives: undulate, inundate, abundant."
+      "english": "Countenance",
+      "nom": "Vultus",
+      "gen": "Vultūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Vult-)."
     },
     {
       "id": "l012_07",
-      "english": "A Harbor",
-      "nom": "Portus",
-      "gen": "Portūs",
-      "gender": "m",
-      "derivatives": [
-        "port",
-        "portal",
-        "harbor"
-      ],
-      "note": "Portus names a sheltered harbor where ships anchor safely; English derivatives: port, portal, harbor."
+      "english": "Skull",
+      "nom": "Crānium",
+      "gen": "Crāniī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Crān-)."
     },
     {
       "id": "l012_08",
-      "english": "An Island",
-      "nom": "Insŭla",
-      "gen": "Insŭlae",
+      "english": "Forehead",
+      "nom": "Frons",
+      "gen": "Frontis",
       "gender": "f",
-      "derivatives": [
-        "insular",
-        "insulate",
-        "peninsula"
-      ],
-      "note": "Insŭla refers to an island surrounded by water; English derivatives: insular, insulate, peninsula."
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Front-)."
     },
     {
       "id": "l012_09",
-      "english": "The Shore",
-      "nom": "Lītus",
-      "gen": "Lītŏris",
+      "english": "Eyebrow",
+      "nom": "Sŭpercĭlium",
+      "gen": "Sŭpercĭliī",
       "gender": "n",
       "derivatives": [
-        "littoral",
-        "literati"
+        "supercilious"
       ],
-      "note": "Lītus signifies the sea-shore or sandy coast; English derivatives: littoral, literati."
+      "note": "2nd-declension neuter noun (stem Sŭpercĭl-)."
     },
     {
       "id": "l012_10",
-      "english": "A River-bank",
-      "nom": "Rīpa",
-      "gen": "Rīpae",
+      "english": "Eyelid",
+      "nom": "Palpĕbra",
+      "gen": "Palpĕbrae",
       "gender": "f",
-      "derivatives": [
-        "riparian",
-        "river",
-        "arrive"
-      ],
-      "note": "Rīpa means the raised bank of a river or stream; English derivatives: riparian, river, arrive."
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Palpĕbr-)."
     },
     {
       "id": "l012_11",
-      "english": "A Drop",
-      "nom": "Gutta",
-      "gen": "Guttae",
-      "gender": "f",
+      "english": "Eye",
+      "nom": "Ŏcŭlus",
+      "gen": "Ŏcŭlī",
+      "gender": "m",
       "derivatives": [
-        "guttural",
-        "guttation"
+        "ocular"
       ],
-      "note": "Gutta denotes a single falling drop of liquid; English derivatives: guttural, guttation."
+      "note": "2nd-declension masculine noun (stem Ŏcŭl-)."
     },
     {
       "id": "l012_12",
-      "english": "Ice",
-      "nom": "Glăciēs",
-      "gen": "Glăciēī",
+      "english": "Sight of the Eye",
+      "nom": "Pūpilla",
+      "gen": "Pūpillae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Pūpill-)."
+    },
+    {
+      "id": "l012_13",
+      "english": "White of the Eye",
+      "nom": "Albūgo",
+      "gen": "Albūgĭnis",
       "gender": "f",
       "derivatives": [
-        "glacier",
-        "glacial",
-        "glaciate"
+        "album"
       ],
-      "note": "Glăciēs refers to frozen water or solid ice; English derivatives: glacier, glacial, glaciate."
+      "note": "3rd-declension feminine noun (stem Albūgĭn-)."
+    },
+    {
+      "id": "l012_14",
+      "english": "Corner of the Eye",
+      "nom": "Hirquus",
+      "gen": "Hirquī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Hirqu-)."
+    },
+    {
+      "id": "l012_15",
+      "english": "Eyelashes",
+      "nom": "Cĭlia",
+      "gen": "Cĭliōrum",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension neuter noun."
     }
   ]
 }

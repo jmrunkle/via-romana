@@ -1,0 +1,169 @@
+{
+  "id": "lesson_032",
+  "lessonNumber": 32,
+  "title": "Of Apparel (Part 2)",
+  "city": "Pompeii",
+  "province": "Campania",
+  "entries": [
+    {
+      "id": "l032_01",
+      "english": "Band or Collar",
+      "nom": "Collāre",
+      "gen": "Collāris",
+      "gender": "n",
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Collār-)."
+    },
+    {
+      "id": "l032_02",
+      "english": "Shirt or Smock",
+      "nom": "Intĕrŭla",
+      "gen": "Intĕrŭlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Intĕrŭl-)."
+    },
+    {
+      "id": "l032_03",
+      "english": "Waistcoat",
+      "nom": "Sŭbūcŭla",
+      "gen": "Sŭbūcŭlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Sŭbūcŭl-)."
+    },
+    {
+      "id": "l032_04",
+      "english": "Doublet",
+      "nom": "Diplois",
+      "gen": "Diploĭdis",
+      "gender": "f",
+      "derivatives": [
+        "diploma"
+      ],
+      "note": "3rd-declension feminine noun (stem Diploĭd-)."
+    },
+    {
+      "id": "l032_05",
+      "english": "Sleeve",
+      "nom": "Mănĭca",
+      "gen": "Mănĭcae",
+      "gender": "f",
+      "derivatives": [
+        "manacle"
+      ],
+      "note": "1st-declension feminine noun (stem Mănĭc-)."
+    },
+    {
+      "id": "l032_06",
+      "english": "Pair of Breeches",
+      "nom": "Braccae",
+      "gen": "Braccārum",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l032_07",
+      "english": "Button",
+      "nom": "Fībŭla",
+      "gen": "Fībŭlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Fībŭl-)."
+    },
+    {
+      "id": "l032_08",
+      "english": "Girdle",
+      "nom": "Cingŭlum",
+      "gen": "Cingŭlī",
+      "gender": "n",
+      "derivatives": [
+        "cincture"
+      ],
+      "note": "2nd-declension neuter noun (stem Cingŭl-)."
+    },
+    {
+      "id": "l032_09",
+      "english": "Skirt",
+      "nom": "Fimbria",
+      "gen": "Fimbriae",
+      "gender": "f",
+      "derivatives": [
+        "fringe"
+      ],
+      "note": "1st-declension feminine noun (stem Fimbri-)."
+    },
+    {
+      "id": "l032_10",
+      "english": "Gown",
+      "nom": "Tŏga",
+      "gen": "Tŏgae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Tŏg-)."
+    },
+    {
+      "id": "l032_11",
+      "english": "Coat",
+      "nom": "Tŭnĭca",
+      "gen": "Tŭnĭcae",
+      "gender": "f",
+      "derivatives": [
+        "tunic"
+      ],
+      "note": "1st-declension feminine noun (stem Tŭnĭc-)."
+    },
+    {
+      "id": "l032_12",
+      "english": "Loose Gown",
+      "nom": "Stŏla",
+      "gen": "Stŏlae",
+      "gender": "f",
+      "derivatives": [
+        "stole"
+      ],
+      "note": "1st-declension feminine noun (stem Stŏl-)."
+    },
+    {
+      "id": "l032_13",
+      "english": "Jacket",
+      "nom": "Tŭnĭcŭla",
+      "gen": "Tŭnĭcŭlae",
+      "gender": "f",
+      "derivatives": [
+        "tunicle"
+      ],
+      "note": "1st-declension feminine noun (stem Tŭnĭcŭl-)."
+    },
+    {
+      "id": "l032_14",
+      "english": "Cloak",
+      "nom": "Pallium",
+      "gen": "Palliī",
+      "gender": "n",
+      "derivatives": [
+        "pall"
+      ],
+      "note": "2nd-declension neuter noun (stem Pall-)."
+    },
+    {
+      "id": "l032_15",
+      "english": "Short Cloak",
+      "nom": "Chlămys",
+      "gen": "Chlămydis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Chlămyd-)."
+    },
+    {
+      "id": "l032_16",
+      "english": "Cassock",
+      "nom": "Săgum",
+      "gen": "Săgī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Săg-)."
+    }
+  ]
+}

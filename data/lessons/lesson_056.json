@@ -1,0 +1,203 @@
+{
+  "id": "lesson_056",
+  "lessonNumber": 56,
+  "title": "Of Moral Virtues and Vices (Part 6)",
+  "city": "Alexandria",
+  "province": "Aegyptus",
+  "entries": [
+    {
+      "id": "l056_01",
+      "english": "Equity",
+      "nom": "Æquĭtas",
+      "gen": "Æquĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "equity",
+        "equal"
+      ],
+      "note": "3rd-declension feminine noun (stem Æquĭtāt-)."
+    },
+    {
+      "id": "l056_02",
+      "english": "Deceit",
+      "nom": "Fraus",
+      "gen": "Fraudis",
+      "gender": "f",
+      "derivatives": [
+        "fraud",
+        "defraud"
+      ],
+      "note": "3rd-declension feminine noun (stem Fraud-)."
+    },
+    {
+      "id": "l056_03",
+      "english": "Guile",
+      "nom": "Dŏlus",
+      "gen": "Dŏlī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Dŏl-)."
+    },
+    {
+      "id": "l056_04",
+      "english": "Craft",
+      "nom": "Astūtia",
+      "gen": "Astūtiae",
+      "gender": "f",
+      "derivatives": [
+        "astute"
+      ],
+      "note": "1st-declension feminine noun (stem Astūti-)."
+    },
+    {
+      "id": "l056_05",
+      "english": "Mildness",
+      "nom": "Mansuētūdo",
+      "gen": "Mansuētūdĭnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Mansuētūdĭn-)."
+    },
+    {
+      "id": "l056_06",
+      "english": "Meekness or Clemency",
+      "nom": "Clēmentia",
+      "gen": "Clēmentiae",
+      "gender": "f",
+      "derivatives": [
+        "clemency"
+      ],
+      "note": "1st-declension feminine noun (stem Clēmenti-)."
+    },
+    {
+      "id": "l056_07",
+      "english": "Pardon",
+      "nom": "Vĕnia",
+      "gen": "Vĕniae",
+      "gender": "f",
+      "derivatives": [
+        "venial"
+      ],
+      "note": "1st-declension feminine noun (stem Vĕni-)."
+    },
+    {
+      "id": "l056_08",
+      "english": "Forgiveness",
+      "nom": "Rĕmissio",
+      "gen": "Rĕmissiōnis",
+      "gender": "f",
+      "derivatives": [
+        "remission"
+      ],
+      "note": "3rd-declension feminine noun (stem Rĕmissiōn-)."
+    },
+    {
+      "id": "l056_09",
+      "english": "Kindness",
+      "nom": "Bĕnĕvŏlentia",
+      "gen": "Bĕnĕvŏlentiae",
+      "gender": "f",
+      "derivatives": [
+        "benevolence"
+      ],
+      "note": "1st-declension feminine noun (stem Bĕnĕvŏlenti-)."
+    },
+    {
+      "id": "l056_10",
+      "english": "Cruelty",
+      "nom": "Sævĭtia",
+      "gen": "Sævĭtiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Sævĭti-)."
+    },
+    {
+      "id": "l056_11",
+      "english": "Strife",
+      "nom": "Līs",
+      "gen": "Lītis",
+      "gender": "f",
+      "derivatives": [
+        "litigate"
+      ],
+      "note": "3rd-declension feminine noun (stem Līt-)."
+    },
+    {
+      "id": "l056_12",
+      "english": "Quarrelling",
+      "nom": "Contentio",
+      "gen": "Contentiōnis",
+      "gender": "f",
+      "derivatives": [
+        "contention",
+        "contentious"
+      ],
+      "note": "3rd-declension feminine noun (stem Contentiōn-)."
+    },
+    {
+      "id": "l056_13",
+      "english": "Reproof",
+      "nom": "Rĕprĕhensio",
+      "gen": "Rĕprĕhensiōnis",
+      "gender": "f",
+      "derivatives": [
+        "reprehensible"
+      ],
+      "note": "3rd-declension feminine noun (stem Rĕprĕhensiōn-)."
+    },
+    {
+      "id": "l056_14",
+      "english": "Truth",
+      "nom": "Vērĭtas",
+      "gen": "Vērĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "verity",
+        "verify"
+      ],
+      "note": "3rd-declension feminine noun (stem Vērĭtāt-)."
+    },
+    {
+      "id": "l056_15",
+      "english": "True",
+      "nom": "Vērus",
+      "gen": "Vēra, Vērum",
+      "gender": "adj",
+      "derivatives": [
+        "verdict"
+      ],
+      "note": "Latin adjective (Vērus, Vēra, Vērum)."
+    },
+    {
+      "id": "l056_16",
+      "english": "Flatterer",
+      "nom": "Ădūlātor",
+      "gen": "Ădūlātōris",
+      "gender": "m",
+      "derivatives": [
+        "adulation"
+      ],
+      "note": "3rd-declension masculine noun (stem Ădūlātōr-)."
+    },
+    {
+      "id": "l056_17",
+      "english": "Liar",
+      "nom": "Mendax",
+      "gen": "Mendācis",
+      "gender": "m",
+      "derivatives": [
+        "mendacious"
+      ],
+      "note": "3rd-declension masculine noun (stem Mendāc-)."
+    },
+    {
+      "id": "l056_18",
+      "english": "Lie",
+      "nom": "Mendācium",
+      "gen": "Mendāciī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Mendāc-)."
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "lesson_070",
+  "lessonNumber": 70,
+  "title": "Of the Church and Ecclesiastical Matters (Part 1)",
+  "city": "Athenae",
+  "province": "Achaea",
+  "entries": [
+    {
+      "id": "l070_01",
+      "english": "Religion",
+      "nom": "Rĕlĭgio",
+      "gen": "Rĕlĭgiōnis",
+      "gender": "f",
+      "derivatives": [
+        "religion"
+      ],
+      "note": "3rd-declension feminine noun (stem Rĕlĭgiōn-)."
+    },
+    {
+      "id": "l070_02",
+      "english": "Superstition",
+      "nom": "Sŭperstĭtio",
+      "gen": "Sŭperstĭtiōnis",
+      "gender": "f",
+      "derivatives": [
+        "superstition"
+      ],
+      "note": "3rd-declension feminine noun (stem Sŭperstĭtiōn-)."
+    },
+    {
+      "id": "l070_03",
+      "english": "Christian",
+      "nom": "Christiānus",
+      "gen": "Christiānī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Christiān-)."
+    },
+    {
+      "id": "l070_04",
+      "english": "Heretic",
+      "nom": "Hærĕtĭcus",
+      "gen": "Hærĕtĭcī",
+      "gender": "m",
+      "derivatives": [
+        "heretic",
+        "heresy"
+      ],
+      "note": "2nd-declension masculine noun (stem Hærĕtĭc-)."
+    },
+    {
+      "id": "l070_05",
+      "english": "Schismatic",
+      "nom": "Schismătĭcus",
+      "gen": "Schismătĭcī",
+      "gender": "m",
+      "derivatives": [
+        "schism",
+        "schismatic"
+      ],
+      "note": "2nd-declension masculine noun (stem Schismătĭc-)."
+    },
+    {
+      "id": "l070_06",
+      "english": "Heathen or Pagan",
+      "nom": "Ethnĭcus",
+      "gen": "Ethnĭcī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Ethnĭc-)."
+    },
+    {
+      "id": "l070_07",
+      "english": "Temple",
+      "nom": "Templum",
+      "gen": "Templī",
+      "gender": "n",
+      "derivatives": [
+        "temple"
+      ],
+      "note": "2nd-declension neuter noun (stem Templ-)."
+    },
+    {
+      "id": "l070_08",
+      "english": "Church",
+      "nom": "Ecclēsia",
+      "gen": "Ecclēsiae",
+      "gender": "f",
+      "derivatives": [
+        "ecclesiastical"
+      ],
+      "note": "1st-declension feminine noun (stem Ecclēsi-)."
+    },
+    {
+      "id": "l070_09",
+      "english": "Chapel",
+      "nom": "Săcellum",
+      "gen": "Săcellī",
+      "gender": "n",
+      "derivatives": [
+        "chapel"
+      ],
+      "note": "2nd-declension neuter noun (stem Săcell-)."
+    },
+    {
+      "id": "l070_10",
+      "english": "Chancel",
+      "nom": "Ădytum",
+      "gen": "Ădytī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Ădyt-)."
+    },
+    {
+      "id": "l070_11",
+      "english": "Churchyard",
+      "nom": "Cœmētērium",
+      "gen": "Cœmētēriī",
+      "gender": "n",
+      "derivatives": [
+        "cemetery"
+      ],
+      "note": "2nd-declension neuter noun (stem Cœmētēr-)."
+    },
+    {
+      "id": "l070_12",
+      "english": "Vestry",
+      "nom": "Sacrārium",
+      "gen": "Sacrāriī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Sacrār-)."
+    },
+    {
+      "id": "l070_13",
+      "english": "Pulpit",
+      "nom": "Suggestum",
+      "gen": "Suggestī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Suggest-)."
+    },
+    {
+      "id": "l070_14",
+      "english": "Bell",
+      "nom": "Campāna",
+      "gen": "Campānae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Campān-)."
+    },
+    {
+      "id": "l070_15",
+      "english": "Altar",
+      "nom": "Āra",
+      "gen": "Ārae",
+      "gender": "f",
+      "derivatives": [
+        "altar"
+      ],
+      "note": "1st-declension feminine noun (stem Ār-)."
+    },
+    {
+      "id": "l070_16",
+      "english": "Statue",
+      "nom": "Stătua",
+      "gen": "Stătuae",
+      "gender": "f",
+      "derivatives": [
+        "statue"
+      ],
+      "note": "1st-declension feminine noun (stem Stătu-)."
+    },
+    {
+      "id": "l070_17",
+      "english": "Image",
+      "nom": "Ĭmāgo",
+      "gen": "Ĭmāgĭnis",
+      "gender": "f",
+      "derivatives": [
+        "image",
+        "imagine"
+      ],
+      "note": "3rd-declension feminine noun (stem Ĭmāgĭn-)."
+    }
+  ]
+}

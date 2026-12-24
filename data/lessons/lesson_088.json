@@ -1,0 +1,154 @@
+{
+  "id": "lesson_088",
+  "lessonNumber": 88,
+  "title": "Of Time and its Measures (Part 1)",
+  "city": "Londinium",
+  "province": "Britannia",
+  "entries": [
+    {
+      "id": "l088_01",
+      "english": "Time",
+      "nom": "Tempus",
+      "gen": "Tempŏris",
+      "gender": "n",
+      "derivatives": [
+        "temporal",
+        "temporary"
+      ],
+      "note": "3rd-declension neuter noun (stem Tempŏr-)."
+    },
+    {
+      "id": "l088_02",
+      "english": "Season",
+      "nom": "Tempestās",
+      "gen": "Tempestātis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Tempestāt-)."
+    },
+    {
+      "id": "l088_03",
+      "english": "Opportunity",
+      "nom": "Oppŏrtūnĭtas",
+      "gen": "Oppŏrtūnĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "opportunity",
+        "opportune"
+      ],
+      "note": "3rd-declension feminine noun (stem Oppŏrtūnĭtāt-)."
+    },
+    {
+      "id": "l088_04",
+      "english": "Year",
+      "nom": "Annus",
+      "gen": "Annī",
+      "gender": "m",
+      "derivatives": [
+        "annual",
+        "anniversary",
+        "bissextile"
+      ],
+      "note": "2nd-declension masculine noun (stem Ann-)."
+    },
+    {
+      "id": "l088_05",
+      "english": "Two Years",
+      "nom": "Biennium",
+      "gen": "Bienniī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Bienn-)."
+    },
+    {
+      "id": "l088_06",
+      "english": "Lustrum",
+      "nom": "Lustrum",
+      "gen": "Lustrī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Lustr-)."
+    },
+    {
+      "id": "l088_07",
+      "english": "Leap-year",
+      "nom": "Bissextĭlis Annus",
+      "gen": "",
+      "gender": "m",
+      "derivatives": [],
+      "note": "Masculine noun."
+    },
+    {
+      "id": "l088_08",
+      "english": "Spring",
+      "nom": "Vēr",
+      "gen": "Vēris",
+      "gender": "n",
+      "derivatives": [
+        "vernal"
+      ],
+      "note": "3rd-declension neuter noun (stem Vēr-)."
+    },
+    {
+      "id": "l088_09",
+      "english": "Summer",
+      "nom": "Æstas",
+      "gen": "Æstātis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Æstāt-)."
+    },
+    {
+      "id": "l088_10",
+      "english": "Autumn",
+      "nom": "Autumnus",
+      "gen": "Autumnī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Autumn-)."
+    },
+    {
+      "id": "l088_11",
+      "english": "Winter",
+      "nom": "Hiems",
+      "gen": "Hiĕmis",
+      "gender": "f",
+      "derivatives": [
+        "hibernate"
+      ],
+      "note": "3rd-declension feminine noun (stem Hiĕm-)."
+    },
+    {
+      "id": "l088_12",
+      "english": "Month",
+      "nom": "Mensis",
+      "gen": "Mensis",
+      "gender": "m",
+      "derivatives": [
+        "semester"
+      ],
+      "note": "3rd-declension masculine noun (stem Mens-)."
+    },
+    {
+      "id": "l088_13",
+      "english": "Week",
+      "nom": "Septĭmāna",
+      "gen": "Septĭmānae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Septĭmān-)."
+    },
+    {
+      "id": "l088_14",
+      "english": "Day",
+      "nom": "Dies",
+      "gen": "Diēī",
+      "gender": "c",
+      "derivatives": [
+        "diary",
+        "diurnal"
+      ],
+      "note": "5th-declension common-gender noun (stem Di-)."
+    }
+  ]
+}

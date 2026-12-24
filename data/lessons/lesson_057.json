@@ -1,0 +1,200 @@
+{
+  "id": "lesson_057",
+  "lessonNumber": 57,
+  "title": "Of Moral Virtues and Vices (Part 7)",
+  "city": "Alexandria",
+  "province": "Aegyptus",
+  "entries": [
+    {
+      "id": "l057_01",
+      "english": "Prater",
+      "nom": "Garrŭlus",
+      "gen": "Garrŭlī",
+      "gender": "m",
+      "derivatives": [
+        "garrulous"
+      ],
+      "note": "2nd-declension masculine noun (stem Garrŭl-)."
+    },
+    {
+      "id": "l057_02",
+      "english": "Busy-body",
+      "nom": "Ardĕlio",
+      "gen": "Ardĕliōnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Ardĕliōn-)."
+    },
+    {
+      "id": "l057_03",
+      "english": "Trifles",
+      "nom": "Nūgae",
+      "gen": "Nūgārum",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only 1st-declension feminine noun."
+    },
+    {
+      "id": "l057_04",
+      "english": "Obedient",
+      "nom": "Ŏbēdiens",
+      "gen": "Ŏbēdientis",
+      "gender": "m",
+      "derivatives": [
+        "obedient",
+        "obey"
+      ],
+      "note": "3rd-declension masculine noun (stem Ŏbēdient-)."
+    },
+    {
+      "id": "l057_05",
+      "english": "Rebellious",
+      "nom": "Rĕbellis",
+      "gen": "Rĕbellis",
+      "gender": "m",
+      "derivatives": [
+        "rebel"
+      ],
+      "note": "3rd-declension masculine noun (stem Rĕbell-)."
+    },
+    {
+      "id": "l057_06",
+      "english": "Stubborn",
+      "nom": "Contŭmax",
+      "gen": "Contŭmācis",
+      "gender": "m",
+      "derivatives": [
+        "contumacy",
+        "stubborn"
+      ],
+      "note": "3rd-declension masculine noun (stem Contŭmāc-)."
+    },
+    {
+      "id": "l057_07",
+      "english": "Thankful",
+      "nom": "Grātus",
+      "gen": "Grāta, Grātum",
+      "gender": "adj",
+      "derivatives": [],
+      "note": "Latin adjective (Grātus, Grāta, Grātum)."
+    },
+    {
+      "id": "l057_08",
+      "english": "Thankfulness",
+      "nom": "Grātĭtūdo",
+      "gen": "Grātĭtūdĭnis",
+      "gender": "f",
+      "derivatives": [
+        "gratitude"
+      ],
+      "note": "3rd-declension feminine noun (stem Grātĭtūdĭn-)."
+    },
+    {
+      "id": "l057_09",
+      "english": "Unthankful",
+      "nom": "Ingrātus",
+      "gen": "Ingrāta, Ingrātum",
+      "gender": "adj",
+      "derivatives": [
+        "ingrate"
+      ],
+      "note": "Latin adjective (Ingrātus, Ingrāta, Ingrātum)."
+    },
+    {
+      "id": "l057_10",
+      "english": "Unthankfulness",
+      "nom": "Ingrātĭtūdo",
+      "gen": "Ingrātĭtūdĭnis",
+      "gender": "f",
+      "derivatives": [
+        "ingratitude"
+      ],
+      "note": "3rd-declension feminine noun (stem Ingrātĭtūdĭn-)."
+    },
+    {
+      "id": "l057_11",
+      "english": "Civility",
+      "nom": "Urbānĭtas",
+      "gen": "Urbānĭtātis",
+      "gender": "f",
+      "derivatives": [
+        "urbanity"
+      ],
+      "note": "3rd-declension feminine noun (stem Urbānĭtāt-)."
+    },
+    {
+      "id": "l057_12",
+      "english": "Courteous",
+      "nom": "Cōmis",
+      "gen": "Cōmis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Cōm-)."
+    },
+    {
+      "id": "l057_13",
+      "english": "Jest",
+      "nom": "Jŏcus",
+      "gen": "Jŏcī",
+      "gender": "m",
+      "derivatives": [
+        "joke",
+        "jocular"
+      ],
+      "note": "2nd-declension masculine noun (stem Jŏc-)."
+    },
+    {
+      "id": "l057_14",
+      "english": "Friendship",
+      "nom": "Ămīcĭtia",
+      "gen": "Ămīcĭtiae",
+      "gender": "f",
+      "derivatives": [
+        "amicable"
+      ],
+      "note": "1st-declension feminine noun (stem Ămīcĭti-)."
+    },
+    {
+      "id": "l057_15",
+      "english": "Enmity",
+      "nom": "Ĭnĭmīcĭtia",
+      "gen": "Ĭnĭmīcĭtiae",
+      "gender": "f",
+      "derivatives": [
+        "enmity"
+      ],
+      "note": "1st-declension feminine noun (stem Ĭnĭmīcĭti-)."
+    },
+    {
+      "id": "l057_16",
+      "english": "Concord",
+      "nom": "Concordia",
+      "gen": "Concordiae",
+      "gender": "f",
+      "derivatives": [
+        "concord"
+      ],
+      "note": "1st-declension feminine noun (stem Concordi-)."
+    },
+    {
+      "id": "l057_17",
+      "english": "Discord",
+      "nom": "Discordia",
+      "gen": "Discordiae",
+      "gender": "f",
+      "derivatives": [
+        "discord"
+      ],
+      "note": "1st-declension feminine noun (stem Discordi-)."
+    },
+    {
+      "id": "l057_18",
+      "english": "Peace",
+      "nom": "Pax",
+      "gen": "Pācis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Pāc-)."
+    }
+  ]
+}

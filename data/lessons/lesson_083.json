@@ -1,0 +1,170 @@
+{
+  "id": "lesson_083",
+  "lessonNumber": 83,
+  "title": "Of Shipping and Navigation (Part 1)",
+  "city": "Massilia",
+  "province": "Gallia",
+  "entries": [
+    {
+      "id": "l083_01",
+      "english": "Navy",
+      "nom": "Classis",
+      "gen": "Classis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Class-)."
+    },
+    {
+      "id": "l083_02",
+      "english": "Ship",
+      "nom": "Nāvis",
+      "gen": "Nāvis",
+      "gender": "f",
+      "derivatives": [
+        "navy",
+        "naval",
+        "onerous"
+      ],
+      "note": "3rd-declension feminine noun (stem Nāv-)."
+    },
+    {
+      "id": "l083_03",
+      "english": "Merchant-man",
+      "nom": "Nāvis Ŏnĕrāria",
+      "gen": "",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Feminine noun."
+    },
+    {
+      "id": "l083_04",
+      "english": "Galley",
+      "nom": "Trĭrēmis",
+      "gen": "Trĭrēmis",
+      "gender": "f",
+      "derivatives": [
+        "trireme"
+      ],
+      "note": "3rd-declension feminine noun (stem Trĭrēm-)."
+    },
+    {
+      "id": "l083_05",
+      "english": "Skiff or Cock-boat",
+      "nom": "Scăpha",
+      "gen": "Scăphae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Scăph-)."
+    },
+    {
+      "id": "l083_06",
+      "english": "Fisher-boat",
+      "nom": "Cymba",
+      "gen": "Cymbae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Cymb-)."
+    },
+    {
+      "id": "l083_07",
+      "english": "Boat",
+      "nom": "Nāvĭcŭla",
+      "gen": "Nāvĭcŭlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Nāvĭcŭl-)."
+    },
+    {
+      "id": "l083_08",
+      "english": "Ferry-boat",
+      "nom": "Ponto",
+      "gen": "Pontōnis",
+      "gender": "m",
+      "derivatives": [
+        "pontoon"
+      ],
+      "note": "3rd-declension masculine noun (stem Pontōn-)."
+    },
+    {
+      "id": "l083_09",
+      "english": "Ferry-man",
+      "nom": "Portĭtor",
+      "gen": "Portĭtōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Portĭtōr-)."
+    },
+    {
+      "id": "l083_10",
+      "english": "Keel of a Ship",
+      "nom": "Cărīna",
+      "gen": "Cărīnae",
+      "gender": "f",
+      "derivatives": [
+        "careen"
+      ],
+      "note": "1st-declension feminine noun (stem Cărīn-)."
+    },
+    {
+      "id": "l083_11",
+      "english": "Stem or Prow",
+      "nom": "Prōra",
+      "gen": "Prōrae",
+      "gender": "f",
+      "derivatives": [
+        "prow"
+      ],
+      "note": "1st-declension feminine noun (stem Prōr-)."
+    },
+    {
+      "id": "l083_12",
+      "english": "Stern or Poop",
+      "nom": "Puppis",
+      "gen": "Puppis",
+      "gender": "f",
+      "derivatives": [
+        "poop"
+      ],
+      "note": "3rd-declension feminine noun (stem Pupp-)."
+    },
+    {
+      "id": "l083_13",
+      "english": "Helm or Rudder",
+      "nom": "Gŭbernācŭlum",
+      "gen": "Gŭbernācŭlī",
+      "gender": "n",
+      "derivatives": [
+        "govern",
+        "governor"
+      ],
+      "note": "2nd-declension neuter noun (stem Gŭbernācŭl-)."
+    },
+    {
+      "id": "l083_14",
+      "english": "Rower",
+      "nom": "Rēmex",
+      "gen": "Rēmĭgis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Rēmĭg-)."
+    },
+    {
+      "id": "l083_15",
+      "english": "Oar",
+      "nom": "Rēmus",
+      "gen": "Rēmī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Rēm-)."
+    },
+    {
+      "id": "l083_16",
+      "english": "Mast",
+      "nom": "Mālus",
+      "gen": "Mālī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Māl-)."
+    }
+  ]
+}

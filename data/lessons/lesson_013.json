@@ -1,0 +1,172 @@
+{
+  "id": "lesson_013",
+  "lessonNumber": 13,
+  "title": "Of the Parts of Man's Body (Part 4)",
+  "city": "Ostia",
+  "province": "Latium",
+  "entries": [
+    {
+      "id": "l013_01",
+      "english": "Ear",
+      "nom": "Auris",
+      "gen": "Auris",
+      "gender": "f",
+      "derivatives": [
+        "aural"
+      ],
+      "note": "3rd-declension feminine noun (stem Aur-)."
+    },
+    {
+      "id": "l013_02",
+      "english": "Temples of the Head",
+      "nom": "Tempŏra",
+      "gen": "Tempŏrum",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension neuter noun."
+    },
+    {
+      "id": "l013_03",
+      "english": "Nose",
+      "nom": "Nāsus",
+      "gen": "Nāsī",
+      "gender": "m",
+      "derivatives": [
+        "nasal"
+      ],
+      "note": "2nd-declension masculine noun (stem Nās-)."
+    },
+    {
+      "id": "l013_04",
+      "english": "Nostrils",
+      "nom": "Nāres",
+      "gen": "Nārium",
+      "gender": "f",
+      "derivatives": [],
+      "note": "Plural-only 3rd-declension feminine noun."
+    },
+    {
+      "id": "l013_05",
+      "english": "Cheek",
+      "nom": "Gĕna",
+      "gen": "Gĕnae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Gĕn-)."
+    },
+    {
+      "id": "l013_06",
+      "english": "Lip",
+      "nom": "Lăbium",
+      "gen": "Lăbiī",
+      "gender": "n",
+      "derivatives": [
+        "labial"
+      ],
+      "note": "2nd-declension neuter noun (stem Lăb-)."
+    },
+    {
+      "id": "l013_07",
+      "english": "Mouth",
+      "nom": "Ōs",
+      "gen": "Ōris",
+      "gender": "n",
+      "derivatives": [
+        "oral"
+      ],
+      "note": "3rd-declension neuter noun (stem Ōr-)."
+    },
+    {
+      "id": "l013_08",
+      "english": "Palate or Roof of the Mouth",
+      "nom": "Pălātum",
+      "gen": "Pălātī",
+      "gender": "n",
+      "derivatives": [
+        "palate"
+      ],
+      "note": "2nd-declension neuter noun (stem Pălāt-)."
+    },
+    {
+      "id": "l013_09",
+      "english": "Gums",
+      "nom": "Gingīva",
+      "gen": "Gingīvae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Gingīv-)."
+    },
+    {
+      "id": "l013_10",
+      "english": "Tooth",
+      "nom": "Dens",
+      "gen": "Dentis",
+      "gender": "m",
+      "derivatives": [
+        "dental",
+        "dentist"
+      ],
+      "note": "3rd-declension masculine noun (stem Dent-)."
+    },
+    {
+      "id": "l013_11",
+      "english": "Jaw-bone",
+      "nom": "Maxilla",
+      "gen": "Maxillae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Maxill-)."
+    },
+    {
+      "id": "l013_12",
+      "english": "Fore-teeth",
+      "nom": "Incīsōres",
+      "gen": "Incīsōrum",
+      "gender": "m",
+      "derivatives": [
+        "incisors"
+      ],
+      "note": "Plural-only 3rd-declension masculine noun."
+    },
+    {
+      "id": "l013_13",
+      "english": "Jaw-teeth",
+      "nom": "Mŏlāres",
+      "gen": "Mŏlārium",
+      "gender": "m",
+      "derivatives": [
+        "molars"
+      ],
+      "note": "Plural-only 3rd-declension masculine noun."
+    },
+    {
+      "id": "l013_14",
+      "english": "Tongue",
+      "nom": "Lingua",
+      "gen": "Linguae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Lingu-)."
+    },
+    {
+      "id": "l013_15",
+      "english": "Chin",
+      "nom": "Mentum",
+      "gen": "Mentī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Ment-)."
+    },
+    {
+      "id": "l013_16",
+      "english": "Beard",
+      "nom": "Barba",
+      "gen": "Barbae",
+      "gender": "f",
+      "derivatives": [
+        "barber"
+      ],
+      "note": "1st-declension feminine noun (stem Barb-)."
+    }
+  ]
+}

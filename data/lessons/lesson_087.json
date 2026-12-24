@@ -1,0 +1,181 @@
+{
+  "id": "lesson_087",
+  "lessonNumber": 87,
+  "title": "Of Arts Liberal and Mechanic (Part 3)",
+  "city": "Londinium",
+  "province": "Britannia",
+  "entries": [
+    {
+      "id": "l087_01",
+      "english": "Goldsmith",
+      "nom": "Aurĭfex",
+      "gen": "Aurĭfĭcis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Aurĭfĭc-)."
+    },
+    {
+      "id": "l087_02",
+      "english": "Stone-cutter",
+      "nom": "Lăpĭcīda",
+      "gen": "Lăpĭcīdae",
+      "gender": "m",
+      "derivatives": [],
+      "note": "1st-declension masculine noun (stem Lăpĭcīd-)."
+    },
+    {
+      "id": "l087_03",
+      "english": "Painter",
+      "nom": "Pictor",
+      "gen": "Pictōris",
+      "gender": "m",
+      "derivatives": [
+        "picture",
+        "pictorial"
+      ],
+      "note": "3rd-declension masculine noun (stem Pictōr-)."
+    },
+    {
+      "id": "l087_04",
+      "english": "Potter",
+      "nom": "Fĭgŭlus",
+      "gen": "Fĭgŭlī",
+      "gender": "m",
+      "derivatives": [
+        "figure"
+      ],
+      "note": "2nd-declension masculine noun (stem Fĭgŭl-)."
+    },
+    {
+      "id": "l087_05",
+      "english": "Butcher",
+      "nom": "Lănius",
+      "gen": "Lăniī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Lăn-)."
+    },
+    {
+      "id": "l087_06",
+      "english": "Cook",
+      "nom": "Cŏquus",
+      "gen": "Cŏquī",
+      "gender": "m",
+      "derivatives": [
+        "kitchen"
+      ],
+      "note": "2nd-declension masculine noun (stem Cŏqu-)."
+    },
+    {
+      "id": "l087_07",
+      "english": "Baker",
+      "nom": "Pistor",
+      "gen": "Pistōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Pistōr-)."
+    },
+    {
+      "id": "l087_08",
+      "english": "Miller",
+      "nom": "Mŏlĭtor",
+      "gen": "Mŏlĭtōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Mŏlĭtōr-)."
+    },
+    {
+      "id": "l087_09",
+      "english": "Dyer",
+      "nom": "Tinctor",
+      "gen": "Tinctōris",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Tinctōr-)."
+    },
+    {
+      "id": "l087_10",
+      "english": "Weaver",
+      "nom": "Textor",
+      "gen": "Textōris",
+      "gender": "m",
+      "derivatives": [
+        "textile",
+        "texture"
+      ],
+      "note": "3rd-declension masculine noun (stem Textōr-)."
+    },
+    {
+      "id": "l087_11",
+      "english": "Web",
+      "nom": "Tēla",
+      "gen": "Tēlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Tēl-)."
+    },
+    {
+      "id": "l087_12",
+      "english": "Workman or Smith",
+      "nom": "Făber",
+      "gen": "Fabrī",
+      "gender": "m",
+      "derivatives": [
+        "fabric",
+        "fabricate"
+      ],
+      "note": "2nd-declension masculine noun (stem Fabr-)."
+    },
+    {
+      "id": "l087_13",
+      "english": "Hammer",
+      "nom": "Malleus",
+      "gen": "Malleī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "5th-declension masculine noun (stem Mall-)."
+    },
+    {
+      "id": "l087_14",
+      "english": "Anvil or Stithy",
+      "nom": "Incus",
+      "gen": "Incūdis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Incūd-)."
+    },
+    {
+      "id": "l087_15",
+      "english": "Saw",
+      "nom": "Serra",
+      "gen": "Serrae",
+      "gender": "f",
+      "derivatives": [
+        "serrated"
+      ],
+      "note": "1st-declension feminine noun (stem Serr-)."
+    },
+    {
+      "id": "l087_16",
+      "english": "Barber",
+      "nom": "Tonsor",
+      "gen": "Tonsōris",
+      "gender": "m",
+      "derivatives": [
+        "tonsure"
+      ],
+      "note": "3rd-declension masculine noun (stem Tonsōr-)."
+    },
+    {
+      "id": "l087_17",
+      "english": "Shoe-maker",
+      "nom": "Sūtor",
+      "gen": "Sūtōris",
+      "gender": "m",
+      "derivatives": [
+        "suture"
+      ],
+      "note": "3rd-declension masculine noun (stem Sūtōr-)."
+    }
+  ]
+}

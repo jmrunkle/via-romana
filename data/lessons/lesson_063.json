@@ -1,0 +1,176 @@
+{
+  "id": "lesson_063",
+  "lessonNumber": 63,
+  "title": "Of Household-stuff (Part 2)",
+  "city": "Alexandria",
+  "province": "Aegyptus",
+  "entries": [
+    {
+      "id": "l063_01",
+      "english": "Washing-tub",
+      "nom": "Lăbrum",
+      "gen": "Lăbrī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Lăbr-)."
+    },
+    {
+      "id": "l063_02",
+      "english": "Barrel",
+      "nom": "Dōlium",
+      "gen": "Dōliī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Dōl-)."
+    },
+    {
+      "id": "l063_03",
+      "english": "Bucket or Pail",
+      "nom": "Sĭtŭla",
+      "gen": "Sĭtŭlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Sĭtŭl-)."
+    },
+    {
+      "id": "l063_04",
+      "english": "Cistern",
+      "nom": "Cisterna",
+      "gen": "Cisternae",
+      "gender": "f",
+      "derivatives": [
+        "cistern"
+      ],
+      "note": "1st-declension feminine noun (stem Cistern-)."
+    },
+    {
+      "id": "l063_05",
+      "english": "Lid or Cover",
+      "nom": "Opercŭlum",
+      "gen": "Opercŭlī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Opercŭl-)."
+    },
+    {
+      "id": "l063_06",
+      "english": "Handle",
+      "nom": "Ansa",
+      "gen": "Ansae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Ans-)."
+    },
+    {
+      "id": "l063_07",
+      "english": "Spit",
+      "nom": "Vĕru",
+      "gen": "indecl",
+      "gender": "n",
+      "derivatives": [],
+      "note": "Neuter noun."
+    },
+    {
+      "id": "l063_08",
+      "english": "Caldron",
+      "nom": "Lĕbēs",
+      "gen": "Lĕbētis",
+      "gender": "m",
+      "derivatives": [
+        "caldron"
+      ],
+      "note": "3rd-declension masculine noun (stem Lĕbēt-)."
+    },
+    {
+      "id": "l063_09",
+      "english": "Pot",
+      "nom": "Olla",
+      "gen": "Ollae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Oll-)."
+    },
+    {
+      "id": "l063_10",
+      "english": "Trivet",
+      "nom": "Trĭpus",
+      "gen": "Trĭpŏdis",
+      "gender": "m",
+      "derivatives": [
+        "tripod"
+      ],
+      "note": "3rd-declension masculine noun (stem Trĭpŏd-)."
+    },
+    {
+      "id": "l063_11",
+      "english": "Frying-pan",
+      "nom": "Sartāgo",
+      "gen": "Sartāgĭnis",
+      "gender": "f",
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Sartāgĭn-)."
+    },
+    {
+      "id": "l063_12",
+      "english": "Pitcher",
+      "nom": "Urceus",
+      "gen": "Urceī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "5th-declension masculine noun (stem Urc-)."
+    },
+    {
+      "id": "l063_13",
+      "english": "Mortar",
+      "nom": "Mortārium",
+      "gen": "Mortāriī",
+      "gender": "n",
+      "derivatives": [
+        "mortar"
+      ],
+      "note": "2nd-declension neuter noun (stem Mortār-)."
+    },
+    {
+      "id": "l063_14",
+      "english": "Pestle",
+      "nom": "Pistillum",
+      "gen": "Pistillī",
+      "gender": "n",
+      "derivatives": [
+        "pestle",
+        "pistil"
+      ],
+      "note": "2nd-declension neuter noun (stem Pistill-)."
+    },
+    {
+      "id": "l063_15",
+      "english": "Besom or Broom",
+      "nom": "Scōpa",
+      "gen": "Scōpae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Scōp-)."
+    },
+    {
+      "id": "l063_16",
+      "english": "Pair of Tongs",
+      "nom": "Forceps",
+      "gen": "Forcĭpis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Forcĭp-)."
+    },
+    {
+      "id": "l063_17",
+      "english": "Pair of Bellows",
+      "nom": "Follis",
+      "gen": "Follis",
+      "gender": "m",
+      "derivatives": [
+        "follicle",
+        "fool"
+      ],
+      "note": "3rd-declension masculine noun (stem Foll-)."
+    }
+  ]
+}

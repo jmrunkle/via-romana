@@ -1,0 +1,166 @@
+{
+  "id": "lesson_086",
+  "lessonNumber": 86,
+  "title": "Of Arts Liberal and Mechanic (Part 2)",
+  "city": "Londinium",
+  "province": "Britannia",
+  "entries": [
+    {
+      "id": "l086_01",
+      "english": "Fiddle",
+      "nom": "Fĭdes",
+      "gen": "Fĭdis",
+      "gender": "f",
+      "derivatives": [
+        "fiddle"
+      ],
+      "note": "3rd-declension feminine noun (stem Fĭd-)."
+    },
+    {
+      "id": "l086_02",
+      "english": "Fiddle-string",
+      "nom": "Chorda",
+      "gen": "Chordae",
+      "gender": "f",
+      "derivatives": [
+        "cord",
+        "chord"
+      ],
+      "note": "1st-declension feminine noun (stem Chord-)."
+    },
+    {
+      "id": "l086_03",
+      "english": "Quill or Plectrum",
+      "nom": "Plectrum",
+      "gen": "Plectrī",
+      "gender": "n",
+      "derivatives": [],
+      "note": "2nd-declension neuter noun (stem Plectr-)."
+    },
+    {
+      "id": "l086_04",
+      "english": "Lute",
+      "nom": "Cĭthăra",
+      "gen": "Cĭthărae",
+      "gender": "f",
+      "derivatives": [
+        "guitar",
+        "zither"
+      ],
+      "note": "1st-declension feminine noun (stem Cĭthăr-)."
+    },
+    {
+      "id": "l086_05",
+      "english": "Viol",
+      "nom": "Pandūra",
+      "gen": "Pandūrae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Pandūr-)."
+    },
+    {
+      "id": "l086_06",
+      "english": "Harp",
+      "nom": "Lyra",
+      "gen": "Lyrae",
+      "gender": "f",
+      "derivatives": [
+        "lyre",
+        "lyric"
+      ],
+      "note": "1st-declension feminine noun (stem Lyr-)."
+    },
+    {
+      "id": "l086_07",
+      "english": "Piper",
+      "nom": "Tībīcen",
+      "gen": "Tībīcĭnis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Tībīcĭn-)."
+    },
+    {
+      "id": "l086_08",
+      "english": "Whistle",
+      "nom": "Fistŭla",
+      "gen": "Fistŭlae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Fistŭl-)."
+    },
+    {
+      "id": "l086_09",
+      "english": "Taber or Drum",
+      "nom": "Tympănum",
+      "gen": "Tympănī",
+      "gender": "n",
+      "derivatives": [
+        "timpani"
+      ],
+      "note": "2nd-declension neuter noun (stem Tympăn-)."
+    },
+    {
+      "id": "l086_10",
+      "english": "Stage-player",
+      "nom": "Histrio",
+      "gen": "Histriōnis",
+      "gender": "m",
+      "derivatives": [
+        "histrionic"
+      ],
+      "note": "3rd-declension masculine noun (stem Histriōn-)."
+    },
+    {
+      "id": "l086_11",
+      "english": "Vizard",
+      "nom": "Larva",
+      "gen": "Larvae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Larv-)."
+    },
+    {
+      "id": "l086_12",
+      "english": "Comedy",
+      "nom": "Cōmœdia",
+      "gen": "Cōmœdiae",
+      "gender": "f",
+      "derivatives": [
+        "comedy"
+      ],
+      "note": "1st-declension feminine noun (stem Cōmœdi-)."
+    },
+    {
+      "id": "l086_13",
+      "english": "Tragedy",
+      "nom": "Trăgœdia",
+      "gen": "Trăgœdiae",
+      "gender": "f",
+      "derivatives": [
+        "tragedy"
+      ],
+      "note": "1st-declension feminine noun (stem Trăgœdi-)."
+    },
+    {
+      "id": "l086_14",
+      "english": "Artificer or Craftsman",
+      "nom": "Artĭfex",
+      "gen": "Artĭfĭcis",
+      "gender": "m",
+      "derivatives": [
+        "artifice",
+        "artificial"
+      ],
+      "note": "3rd-declension masculine noun (stem Artĭfĭc-)."
+    },
+    {
+      "id": "l086_15",
+      "english": "Work-man or Handicraftsman",
+      "nom": "Ŏpĭfex",
+      "gen": "Ŏpĭfĭcis",
+      "gender": "m",
+      "derivatives": [],
+      "note": "3rd-declension masculine noun (stem Ŏpĭfĭc-)."
+    }
+  ]
+}

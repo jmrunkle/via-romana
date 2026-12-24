@@ -1,0 +1,172 @@
+{
+  "id": "lesson_048",
+  "lessonNumber": 48,
+  "title": "Of the Faculties of the Soul (Part 4)",
+  "city": "Carthago",
+  "province": "Africa",
+  "entries": [
+    {
+      "id": "l048_01",
+      "english": "The Mind",
+      "nom": "Mens",
+      "gen": "Mentis",
+      "gender": "f",
+      "derivatives": [
+        "mental"
+      ],
+      "note": "3rd-declension feminine noun (stem Ment-)."
+    },
+    {
+      "id": "l048_02",
+      "english": "The Understanding",
+      "nom": "Intellectus",
+      "gen": "Intellectūs",
+      "gender": "m",
+      "derivatives": [],
+      "note": "4th-declension masculine noun (stem Intellect-)."
+    },
+    {
+      "id": "l048_03",
+      "english": "Reason",
+      "nom": "Rătio",
+      "gen": "Rătiōnis",
+      "gender": "f",
+      "derivatives": [
+        "reason",
+        "rational"
+      ],
+      "note": "3rd-declension feminine noun (stem Rătiōn-)."
+    },
+    {
+      "id": "l048_04",
+      "english": "Knowledge",
+      "nom": "Scientia",
+      "gen": "Scientiae",
+      "gender": "f",
+      "derivatives": [
+        "science",
+        "conscious"
+      ],
+      "note": "1st-declension feminine noun (stem Scienti-)."
+    },
+    {
+      "id": "l048_05",
+      "english": "Ignorance",
+      "nom": "Ignōrantia",
+      "gen": "Ignōrantiae",
+      "gender": "f",
+      "derivatives": [
+        "ignorance",
+        "ignore"
+      ],
+      "note": "1st-declension feminine noun (stem Ignōranti-)."
+    },
+    {
+      "id": "l048_06",
+      "english": "Conscience",
+      "nom": "Conscientia",
+      "gen": "Conscientiae",
+      "gender": "f",
+      "derivatives": [
+        "conscience"
+      ],
+      "note": "1st-declension feminine noun (stem Conscienti-)."
+    },
+    {
+      "id": "l048_07",
+      "english": "Counsel",
+      "nom": "Consĭlium",
+      "gen": "Consĭliī",
+      "gender": "n",
+      "derivatives": [
+        "counsel",
+        "council"
+      ],
+      "note": "2nd-declension neuter noun (stem Consĭl-)."
+    },
+    {
+      "id": "l048_08",
+      "english": "Prudence",
+      "nom": "Prūdentia",
+      "gen": "Prūdentiae",
+      "gender": "f",
+      "derivatives": [
+        "prudence",
+        "prudent"
+      ],
+      "note": "1st-declension feminine noun (stem Prūdenti-)."
+    },
+    {
+      "id": "l048_09",
+      "english": "Indiscretion",
+      "nom": "Imprūdentia",
+      "gen": "Imprūdentiae",
+      "gender": "f",
+      "derivatives": [
+        "imprudence"
+      ],
+      "note": "1st-declension feminine noun (stem Imprūdenti-)."
+    },
+    {
+      "id": "l048_10",
+      "english": "Wisdom",
+      "nom": "Săpientia",
+      "gen": "Săpientiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Săpienti-)."
+    },
+    {
+      "id": "l048_11",
+      "english": "Folly",
+      "nom": "Stultĭtia",
+      "gen": "Stultĭtiae",
+      "gender": "f",
+      "derivatives": [],
+      "note": "1st-declension feminine noun (stem Stultĭti-)."
+    },
+    {
+      "id": "l048_12",
+      "english": "Fool",
+      "nom": "Stultus",
+      "gen": "Stultī",
+      "gender": "m",
+      "derivatives": [],
+      "note": "2nd-declension masculine noun (stem Stult-)."
+    },
+    {
+      "id": "l048_13",
+      "english": "Art",
+      "nom": "Ars",
+      "gen": "Artis",
+      "gender": "f",
+      "derivatives": [
+        "artist"
+      ],
+      "note": "3rd-declension feminine noun (stem Art-)."
+    },
+    {
+      "id": "l048_14",
+      "english": "Experience",
+      "nom": "Expĕrientia",
+      "gen": "Expĕrientiae",
+      "gender": "f",
+      "derivatives": [
+        "experience",
+        "experiment"
+      ],
+      "note": "1st-declension feminine noun (stem Expĕrienti-)."
+    },
+    {
+      "id": "l048_15",
+      "english": "Unskilful",
+      "nom": "Inexpertus",
+      "gen": "Inexperta, Inexpertum",
+      "gender": "adj",
+      "derivatives": [
+        "expert"
+      ],
+      "note": "Latin adjective (Inexpertus, Inexperta, Inexpertum)."
+    }
+  ]
+}
