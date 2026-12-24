@@ -1,0 +1,8 @@
+# Local extraction tooling & raw HTML downloads (not deployed to GitHub Pages)
+scripts/extract_claa_vocab.py
+scripts/raw/
+scripts/__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
