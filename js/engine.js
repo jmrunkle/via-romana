@@ -9,6 +9,39 @@
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TEN_MIN_MS = 10 * 60 * 1000;
 
+export const MASTERY_THRESHOLD = 0.8;
+export const MIN_MASTERY_ATTEMPTS = 2;
+export const MASTERY_WINDOW = 10;
+
+export function recordWordAttempt(profile, entryId, isCorrect) {
+  if (!profile || !entryId) return null;
+  if (!profile.mastery || typeof profile.mastery !== 'object') {
+    profile.mastery = {};
+  }
+  const prev = profile.mastery[entryId];
+  const recent = Array.isArray(prev?.recent) ? prev.recent.slice(-(MASTERY_WINDOW - 1)) : [];
+  recent.push(isCorrect ? 1 : 0);
+  const rec = {
+    attempts: (Number(prev?.attempts) || 0) + 1,
+    correct: (Number(prev?.correct) || 0) + (isCorrect ? 1 : 0),
+    recent,
+  };
+  profile.mastery[entryId] = rec;
+  return rec;
+}
+
+export function getWordAccuracy(rec) {
+  const recent = Array.isArray(rec?.recent) ? rec.recent : [];
+  if (recent.length === 0) return 0;
+  const hits = recent.reduce((acc, v) => acc + (v ? 1 : 0), 0);
+  return hits / recent.length;
+}
+
+export function isWordMastered(rec) {
+  const recent = Array.isArray(rec?.recent) ? rec.recent : [];
+  return recent.length >= MIN_MASTERY_ATTEMPTS && getWordAccuracy(rec) >= MASTERY_THRESHOLD;
+}
+
 export function escapeHtml(str) {
   return String(str ?? '')
     .replaceAll('&', '&amp;')
@@ -229,6 +262,8 @@ function renderSummaryCard({
   subtitle,
   lessonSealedNow,
   lessonAlreadySealed,
+  unlockedLessons = [],
+  unlockedCities = [],
   cityName,
   primaryLabel,
   onPrimary,
@@ -237,12 +272,21 @@ function renderSummaryCard({
   onMap,
 }) {
   const showSeal = lessonSealedNow || lessonAlreadySealed;
+  const unlockItems = [];
+  for (const l of unlockedLessons) unlockItems.push(`Lesson ${l.lessonNumber}: ${l.title}`);
+  for (const c of unlockedCities) unlockItems.push(`City Unlocked: ${c}`);
+  const unlockHtml = unlockItems.length
+    ? `<div class="summary-unlock-notice" data-testid="unlock-notice">
+         <strong>80% Mastery Reached!</strong> Unlocked ${unlockItems.map((u) => escapeHtml(u)).join(' · ')}
+       </div>`
+    : '';
   container.innerHTML = `
     <div class="marble-card marble-card--crimson summary-card" data-testid="drill-summary">
       ${showSeal ? waxSealSvg('summary-seal') : ''}
       <h2>${escapeHtml(title)}</h2>
       <div class="summary-score">${escapeHtml(scoreText)}</div>
       <p class="card-note">${escapeHtml(subtitle)}</p>
+      ${unlockHtml}
       ${
         lessonSealedNow
           ? `<div class="summary-seal-notice">
@@ -330,6 +374,8 @@ export function renderFlashcardsDrill(container, ctx) {
         subtitle: `Needs Work: ${session.ratings.needs_work} · Got It: ${session.ratings.got_it}. Intervals saved for your next return.`,
         lessonSealedNow: result?.sealedNow,
         lessonAlreadySealed: result?.alreadySealed,
+        unlockedLessons: result?.unlockedLessons,
+        unlockedCities: result?.unlockedCities,
         cityName: lesson.city,
         primaryLabel: 'Study Deck Again',
         onPrimary: () => {
@@ -528,6 +574,7 @@ export function renderFlashcardsDrill(container, ctx) {
     const prev = getCardState(getProfile(), current.entry.id, current.dir);
     const next = scheduleCard(prev, rating);
     onRateCard(current.entry.id, current.dir, next, rating);
+    ctx.onWordAttempt?.(current.entry.id, rating !== 'needs_work');
 
     session.ratings[rating] = (session.ratings[rating] || 0) + 1;
     if (rating === 'needs_work') {
@@ -784,6 +831,8 @@ export function renderBuilderDrill(container, ctx) {
         subtitle: 'You built each Latin form, applicable stem/gender, and accent-free spelling step by step.',
         lessonSealedNow: result?.sealedNow,
         lessonAlreadySealed: result?.alreadySealed,
+        unlockedLessons: result?.unlockedLessons,
+        unlockedCities: result?.unlockedCities,
         cityName: lesson.city,
         primaryLabel: 'Practice Again',
         onPrimary: () => {
@@ -1053,6 +1102,7 @@ export function renderBuilderDrill(container, ctx) {
       session.spellInput = value;
       if (normalizeSpell(value) === normalizeSpell(entry.nom)) {
         if (!session.stepMistakes) session.correct += 1;
+        ctx.onWordAttempt?.(entry.id, !session.stepMistakes);
         session.spellError = null;
         session.step = 'done';
         render();
@@ -1065,6 +1115,7 @@ export function renderBuilderDrill(container, ctx) {
 
     container.querySelector('[data-action="reveal-spell"]')?.addEventListener('click', () => {
       session.stepMistakes = true;
+      ctx.onWordAttempt?.(entry.id, false);
       session.spellError = null;
       session.step = 'done';
       render();
@@ -1217,6 +1268,8 @@ export function renderDerivativeDrill(container, ctx) {
         subtitle: 'You bridged English vocabulary directly back to its classical Latin stems.',
         lessonSealedNow: result?.sealedNow,
         lessonAlreadySealed: result?.alreadySealed,
+        unlockedLessons: result?.unlockedLessons,
+        unlockedCities: result?.unlockedCities,
         cityName: lesson.city,
         primaryLabel: 'Run Bridge Again',
         onPrimary: () => {
@@ -1306,6 +1359,7 @@ export function renderDerivativeDrill(container, ctx) {
         session.checked = true;
         session.lastWasCorrect = id === entry.id;
         if (session.lastWasCorrect) session.correct += 1;
+        ctx.onWordAttempt?.(entry.id, session.lastWasCorrect);
         render();
       });
     });
