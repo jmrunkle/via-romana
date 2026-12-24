@@ -1,0 +1,1018 @@
+/* ==========================================================================
+   Via Romana — Drill Engine & SRS Scheduler
+   Modes:
+     1. Bidirectional SRS Flashcards (EN→LA, LA→EN, Mixed)
+     2. Form & Gender Builder (Tap-Only)
+     3. Derivative Bridge (English derivative → Latin root)
+   ========================================================================== */
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const TEN_MIN_MS = 10 * 60 * 1000;
+
+export function escapeHtml(str) {
+  return String(str ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+export function stripDiacritics(text) {
+  return String(text ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+export function genderLabel(code) {
+  if (code === 'm') return 'm.';
+  if (code === 'f') return 'f.';
+  if (code === 'n') return 'n.';
+  return code ? `${code}.` : '—';
+}
+
+export function genderFullName(code) {
+  if (code === 'm') return 'Masculine';
+  if (code === 'f') return 'Feminine';
+  if (code === 'n') return 'Neuter';
+  return '';
+}
+
+export function genderBadgeHtml(code) {
+  const safe = code === 'm' || code === 'f' || code === 'n' ? code : 'm';
+  return `<span class="gender-badge gender-badge--${safe}">${escapeHtml(genderLabel(safe))}</span>`;
+}
+
+export function waxSealSvg(className = 'summary-seal') {
+  return `
+    <svg class="${escapeHtml(className)}" viewBox="0 0 64 64" role="img" aria-label="Imperial Wax Seal">
+      <defs>
+        <radialGradient id="sealGradEng" cx="38%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="#B03030"/>
+          <stop offset="62%" stop-color="#8C2323"/>
+          <stop offset="100%" stop-color="#5E1414"/>
+        </radialGradient>
+      </defs>
+      <path d="M32 3c2.4 0 4.2 2 6.5 2.4s4.8-1 6.9.2 2.9 3.6 4.9 4.9 4.6 1.1 5.8 3.2.5 4.9 1.7 6.9 3.6 3.5 3.6 5.9-2 4.2-2.4 6.5 1 4.8-.2 6.9-3.6 2.9-4.9 4.9-1.1 4.6-3.2 5.8-4.9.5-6.9 1.7-3.5 3.6-5.9 3.6-4.2-2-6.5-2.4-4.8 1-6.9-.2-2.9-3.6-4.9-4.9-4.6-1.1-5.8-3.2-.5-4.9-1.7-6.9S2.6 36.4 2.6 34s2-4.2 2.4-6.5-1-4.8.2-6.9 3.6-2.9 4.9-4.9 1.1-4.6 3.2-5.8 4.9-.5 6.9-1.7S29.6 3 32 3z" fill="url(#sealGradEng)" stroke="#5E1414" stroke-width="1"/>
+      <circle cx="32" cy="32" r="22" fill="none" stroke="#C59B27" stroke-width="1.6"/>
+      <circle cx="32" cy="32" r="19" fill="none" stroke="#5E1414" stroke-width="0.9" opacity="0.6"/>
+      <g fill="#C59B27">
+        <path d="M18 40c-2.2-1.8-3.2-4.2-3.4-6.8 1.9.8 3.3 2.5 3.8 4.6z"/>
+        <path d="M15.1 33.4c-.9-2.5-.6-5.2.6-7.6 1.5 1.5 2.1 3.7 1.7 5.8z"/>
+        <path d="M16.2 25.9c.3-2.6 1.8-5 4-6.5.6 2 .1 4.2-1.2 5.9z"/>
+        <path d="M46 40c2.2-1.8 3.2-4.2 3.4-6.8-1.9.8-3.3 2.5-3.8 4.6z"/>
+        <path d="M48.9 33.4c.9-2.5.6-5.2-.6-7.6-1.5 1.5-2.1 3.7-1.7 5.8z"/>
+        <path d="M47.8 25.9c-.3-2.6-1.8-5-4-6.5-.6 2-.1 4.2 1.2 5.9z"/>
+      </g>
+      <text x="32" y="38.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700" fill="#F7F3EA">VR</text>
+    </svg>
+  `;
+}
+
+export function shuffle(list) {
+  const arr = list.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/* ==========================================================================
+   Speech Synthesis Helper
+   ========================================================================== */
+
+export function speakLatin(text) {
+  try {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
+    const cleaned = stripDiacritics(text).trim();
+    if (!cleaned) return false;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(cleaned);
+    const voices = window.speechSynthesis.getVoices?.() || [];
+    const preferred =
+      voices.find((v) => /^la\b/i.test(v.lang)) ||
+      voices.find((v) => /^it\b/i.test(v.lang)) ||
+      voices.find((v) => /^en\b/i.test(v.lang));
+    if (preferred) {
+      utterance.voice = preferred;
+      utterance.lang = preferred.lang;
+    } else {
+      utterance.lang = 'la';
+    }
+    utterance.rate = 0.88;
+    window.speechSynthesis.speak(utterance);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/* ==========================================================================
+   SRS Scheduler (Leitner / SM-2 Lite)
+   ========================================================================== */
+
+export function cardKey(entryId, direction) {
+  return `${entryId}__${direction}`;
+}
+
+export function defaultCardState() {
+  return {
+    reps: 0,
+    interval: 0,
+    ease: 2.5,
+    due: 0,
+    lapses: 0,
+    lastReviewed: 0,
+  };
+}
+
+export function getCardState(profile, entryId, direction) {
+  const stored = profile?.cards?.[cardKey(entryId, direction)];
+  if (!stored) return defaultCardState();
+  return {
+    reps: Number(stored.reps) || 0,
+    interval: Number(stored.interval) || 0,
+    ease: Number(stored.ease) || 2.5,
+    due: Number(stored.due) || 0,
+    lapses: Number(stored.lapses) || 0,
+    lastReviewed: Number(stored.lastReviewed) || 0,
+  };
+}
+
+export function scheduleCard(cardState, rating, now = Date.now()) {
+  const state = {
+    reps: Number(cardState?.reps) || 0,
+    interval: Number(cardState?.interval) || 0,
+    ease: Number(cardState?.ease) || 2.5,
+    due: Number(cardState?.due) || 0,
+    lapses: Number(cardState?.lapses) || 0,
+    lastReviewed: now,
+  };
+
+  if (rating === 'again') {
+    return {
+      reps: 0,
+      interval: 0,
+      ease: Math.max(1.3, +(state.ease - 0.2).toFixed(2)),
+      due: now + TEN_MIN_MS,
+      lapses: state.lapses + 1,
+      lastReviewed: now,
+    };
+  }
+
+  if (rating === 'easy') {
+    const interval =
+      state.reps === 0
+        ? 4
+        : Math.round(Math.max(4, state.interval * state.ease * 1.3));
+    return {
+      reps: state.reps + 1,
+      interval,
+      ease: Math.min(3.0, +(state.ease + 0.15).toFixed(2)),
+      due: now + interval * DAY_MS,
+      lapses: state.lapses,
+      lastReviewed: now,
+    };
+  }
+
+  // Default: 'good'
+  const interval =
+    state.reps === 0
+      ? 1
+      : state.reps === 1
+        ? 3
+        : Math.round(Math.max(1, state.interval * state.ease));
+  return {
+    reps: state.reps + 1,
+    interval,
+    ease: state.ease,
+    due: now + interval * DAY_MS,
+    lapses: state.lapses,
+    lastReviewed: now,
+  };
+}
+
+export function formatInterval(nextState, now = Date.now()) {
+  const diffMs = Math.max(0, nextState.due - now);
+  if (diffMs < 60 * 60 * 1000) return '<10m';
+  const days = Math.max(1, Math.round(diffMs / DAY_MS));
+  if (days < 30) return `${days}d`;
+  const months = Math.round(days / 30);
+  return `${months}mo`;
+}
+
+export function previewIntervals(cardState, now = Date.now()) {
+  return {
+    again: formatInterval(scheduleCard(cardState, 'again', now), now),
+    good: formatInterval(scheduleCard(cardState, 'good', now), now),
+    easy: formatInterval(scheduleCard(cardState, 'easy', now), now),
+  };
+}
+
+export function getDueEntries(entries, profile, direction = 'en_la', now = Date.now()) {
+  const dirs = direction === 'mixed' ? ['en_la', 'la_en'] : [direction];
+  return entries.filter((entry) =>
+    dirs.some((dir) => {
+      const state = getCardState(profile, entry.id, dir);
+      return state.due <= now;
+    })
+  );
+}
+
+/* ==========================================================================
+   Shared Summary Renderer
+   ========================================================================== */
+
+function renderSummaryCard({
+  container,
+  title,
+  scoreText,
+  subtitle,
+  lessonSealedNow,
+  lessonAlreadySealed,
+  cityName,
+  primaryLabel,
+  onPrimary,
+  nextModeLabel,
+  onNextMode,
+  onMap,
+}) {
+  const showSeal = lessonSealedNow || lessonAlreadySealed;
+  container.innerHTML = `
+    <div class="marble-card marble-card--crimson summary-card" data-testid="drill-summary">
+      ${showSeal ? waxSealSvg('summary-seal') : ''}
+      <h2>${escapeHtml(title)}</h2>
+      <div class="summary-score">${escapeHtml(scoreText)}</div>
+      <p class="card-note">${escapeHtml(subtitle)}</p>
+      ${
+        lessonSealedNow
+          ? `<div class="summary-seal-notice">
+               Imperial Wax Seal earned! <strong>${escapeHtml(cityName)}</strong> has been stamped on your Empire Map.
+             </div>`
+          : lessonAlreadySealed
+            ? `<div class="summary-seal-notice">
+                 All three drills are complete — this lesson carries the Imperial Wax Seal.
+               </div>`
+            : ''
+      }
+      <div class="summary-actions">
+        ${nextModeLabel ? `<button type="button" class="btn btn-primary" data-action="next-mode">${escapeHtml(nextModeLabel)}</button>` : ''}
+        <button type="button" class="btn btn-gold" data-action="retry">${escapeHtml(primaryLabel)}</button>
+        <button type="button" class="btn btn-slate" data-action="map">Return to Empire Map</button>
+      </div>
+    </div>
+  `;
+
+  container.querySelector('[data-action="retry"]')?.addEventListener('click', onPrimary);
+  container.querySelector('[data-action="next-mode"]')?.addEventListener('click', onNextMode);
+  container.querySelector('[data-action="map"]')?.addEventListener('click', onMap);
+}
+
+/* ==========================================================================
+   Mode 1: Bidirectional SRS Flashcards
+   ========================================================================== */
+
+export function createFlashcardsSession(entries, profile, options = {}) {
+  const direction = options.direction || 'en_la';
+  const now = Date.now();
+  const duePairs = [];
+  const allPairs = [];
+
+  for (const entry of entries) {
+    const dirs = direction === 'mixed' ? ['en_la', 'la_en'] : [direction];
+    for (const dir of dirs) {
+      const pair = { entry, dir };
+      allPairs.push(pair);
+      if (getCardState(profile, entry.id, dir).due <= now) {
+        duePairs.push(pair);
+      }
+    }
+  }
+
+  let deckFilter = options.deckFilter || 'due';
+  if (deckFilter === 'due' && duePairs.length === 0) {
+    deckFilter = 'all';
+  }
+
+  const sourceQueue = deckFilter === 'due' ? duePairs : allPairs;
+  return {
+    direction,
+    deckFilter,
+    dueCount: duePairs.length,
+    totalPool: allPairs.length,
+    queue: shuffle(sourceQueue),
+    initialTotal: sourceQueue.length,
+    completedCount: 0,
+    flipped: false,
+    ratings: { again: 0, good: 0, easy: 0 },
+  };
+}
+
+export function renderFlashcardsDrill(container, ctx) {
+  const { lesson, getProfile, onRateCard, onComplete, onSwitchMode, onBackToMap } = ctx;
+  let session = createFlashcardsSession(lesson.entries, getProfile(), {
+    direction: ctx.initialDirection || 'en_la',
+    deckFilter: ctx.initialDeckFilter || 'due',
+  });
+  let destroyed = false;
+
+  function render() {
+    if (destroyed) return;
+    if (session.queue.length === 0) {
+      const result = onComplete({
+        mode: 'flashcards',
+        reviewed: session.completedCount,
+        ratings: session.ratings,
+      });
+      renderSummaryCard({
+        container,
+        title: 'Optime! Flashcards Complete',
+        scoreText: `${session.completedCount} cards reviewed`,
+        subtitle: `Again: ${session.ratings.again} · Good: ${session.ratings.good} · Easy: ${session.ratings.easy}. Intervals saved for your next return.`,
+        lessonSealedNow: result?.sealedNow,
+        lessonAlreadySealed: result?.alreadySealed,
+        cityName: lesson.city,
+        primaryLabel: 'Study Deck Again',
+        onPrimary: () => {
+          session = createFlashcardsSession(lesson.entries, getProfile(), {
+            direction: session.direction,
+            deckFilter: 'all',
+          });
+          render();
+        },
+        nextModeLabel: 'Next: Form & Gender Builder →',
+        onNextMode: () => onSwitchMode('builder'),
+        onMap: onBackToMap,
+      });
+      return;
+    }
+
+    const current = session.queue[0];
+    const { entry, dir } = current;
+    const cardState = getCardState(getProfile(), entry.id, dir);
+    const intervals = previewIntervals(cardState);
+    const progressPct = session.initialTotal
+      ? Math.min(100, Math.round((session.completedCount / session.initialTotal) * 100))
+      : 0;
+    const dirLabel = dir === 'en_la' ? 'EN → LA' : 'LA → EN';
+    const speakPhrase = `${entry.nom}, ${entry.gen}`;
+
+    const frontHtml =
+      dir === 'en_la'
+        ? `
+          <div class="card-prompt">${escapeHtml(entry.english)}</div>
+          <div class="card-hint">Recall the Latin nominative, genitive, and gender aloud.</div>
+        `
+        : `
+          <div class="card-prompt latin-text">${escapeHtml(entry.nom)}</div>
+          <div class="card-prompt-gen latin-text">${escapeHtml(entry.gen)} · ${genderBadgeHtml(entry.gender)}</div>
+          <div class="card-hint">Recall the English meaning and derivatives.</div>
+        `;
+
+    const backHtml =
+      dir === 'en_la'
+        ? `
+          <div class="card-answer-main latin-text">${escapeHtml(entry.nom)}</div>
+          <div class="card-answer-sub latin-text">
+            <span>${escapeHtml(entry.gen)}</span>
+            ${genderBadgeHtml(entry.gender)}
+            <span class="gender-choice-sub">${escapeHtml(genderFullName(entry.gender))}</span>
+          </div>
+          ${
+            entry.derivatives?.length
+              ? `<div class="derivatives-row">${entry.derivatives
+                  .map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`)
+                  .join('')}</div>`
+              : ''
+          }
+          ${entry.note ? `<p class="card-note">${escapeHtml(entry.note)}</p>` : ''}
+        `
+        : `
+          <div class="card-answer-main">${escapeHtml(entry.english)}</div>
+          <div class="card-answer-sub latin-text">
+            <span>${escapeHtml(entry.nom)}, ${escapeHtml(entry.gen)}</span>
+            ${genderBadgeHtml(entry.gender)}
+          </div>
+          ${
+            entry.derivatives?.length
+              ? `<div class="derivatives-row">${entry.derivatives
+                  .map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`)
+                  .join('')}</div>`
+              : ''
+          }
+          ${entry.note ? `<p class="card-note">${escapeHtml(entry.note)}</p>` : ''}
+        `;
+
+    container.innerHTML = `
+      <div class="drill-controls-row">
+        <div class="segmented" role="group" aria-label="Flashcard direction">
+          <button type="button" data-dir="en_la" class="${session.direction === 'en_la' ? 'is-active' : ''}">EN → LA</button>
+          <button type="button" data-dir="la_en" class="${session.direction === 'la_en' ? 'is-active' : ''}">LA → EN</button>
+          <button type="button" data-dir="mixed" class="${session.direction === 'mixed' ? 'is-active' : ''}">Mixed</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Card selection">
+          <button type="button" data-filter="due" class="${session.deckFilter === 'due' ? 'is-active' : ''}">Due (${session.dueCount})</button>
+          <button type="button" data-filter="all" class="${session.deckFilter === 'all' ? 'is-active' : ''}">All (${session.totalPool})</button>
+        </div>
+      </div>
+
+      <div class="drill-progress-bar">
+        <div class="drill-progress-meta">
+          <span>Card ${Math.min(session.completedCount + 1, Math.max(session.initialTotal, session.completedCount + 1))} of ${session.initialTotal}</span>
+          <span>${session.queue.length} remaining in round</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${progressPct}%"></div>
+        </div>
+      </div>
+
+      <div class="flashcard-stage">
+        <div class="flashcard ${session.flipped ? 'is-flipped' : ''}" role="button" tabindex="0" aria-label="Flashcard — click or press Space to flip" data-testid="flashcard">
+          <div class="flashcard-face flashcard-face--front">
+            <span class="card-direction-pill">${escapeHtml(dirLabel)}</span>
+            <button type="button" class="btn-audio card-audio-corner" data-action="speak" aria-label="Read Latin aloud">🔊 Read Aloud</button>
+            ${frontHtml}
+          </div>
+          <div class="flashcard-face flashcard-face--back">
+            <span class="card-direction-pill">${escapeHtml(dirLabel)} · Answer</span>
+            <button type="button" class="btn-audio card-audio-corner" data-action="speak" aria-label="Read Latin aloud">🔊 Read Aloud</button>
+            ${backHtml}
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard-actions">
+        ${
+          !session.flipped
+            ? `<button type="button" class="btn btn-primary" data-action="flip" style="min-width:220px;">Show Answer</button>
+               <div class="keyboard-tip">Tip: tap the card or press Space / Enter to flip.</div>`
+            : `<div class="rating-bar" role="group" aria-label="Rate your recall">
+                 <button type="button" class="rating-btn rating-btn--again" data-rate="again">
+                   <span>Again</span>
+                   <small>${escapeHtml(intervals.again)} · re-queue</small>
+                 </button>
+                 <button type="button" class="rating-btn rating-btn--good" data-rate="good">
+                   <span>Good</span>
+                   <small>${escapeHtml(intervals.good)}</small>
+                 </button>
+                 <button type="button" class="rating-btn rating-btn--easy" data-rate="easy">
+                   <span>Easy</span>
+                   <small>${escapeHtml(intervals.easy)}</small>
+                 </button>
+               </div>
+               <div class="keyboard-tip">Shortcuts: 1 Again · 2 Good · 3 Easy</div>`
+        }
+      </div>
+    `;
+
+    // Direction toggles
+    container.querySelectorAll('[data-dir]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextDir = btn.dataset.dir;
+        if (nextDir === session.direction) return;
+        session = createFlashcardsSession(lesson.entries, getProfile(), {
+          direction: nextDir,
+          deckFilter: session.deckFilter,
+        });
+        render();
+      });
+    });
+
+    // Deck filter toggles
+    container.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextFilter = btn.dataset.filter;
+        session = createFlashcardsSession(lesson.entries, getProfile(), {
+          direction: session.direction,
+          deckFilter: nextFilter,
+        });
+        render();
+      });
+    });
+
+    // Audio buttons (stop propagation so card doesn't flip)
+    container.querySelectorAll('[data-action="speak"]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        speakLatin(speakPhrase);
+      });
+    });
+
+    const cardEl = container.querySelector('[data-testid="flashcard"]');
+    const flipCard = () => {
+      session.flipped = !session.flipped;
+      render();
+    };
+    cardEl?.addEventListener('click', flipCard);
+    cardEl?.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    container.querySelector('[data-action="flip"]')?.addEventListener('click', flipCard);
+
+    container.querySelectorAll('[data-rate]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        rateCurrent(btn.dataset.rate);
+      });
+    });
+  }
+
+  function rateCurrent(rating) {
+    if (!session.flipped || session.queue.length === 0) return;
+    const current = session.queue.shift();
+    const prev = getCardState(getProfile(), current.entry.id, current.dir);
+    const next = scheduleCard(prev, rating);
+    onRateCard(current.entry.id, current.dir, next, rating);
+
+    session.ratings[rating] = (session.ratings[rating] || 0) + 1;
+    if (rating === 'again') {
+      const insertAt = Math.min(3, session.queue.length);
+      session.queue.splice(insertAt, 0, current);
+    } else {
+      session.completedCount += 1;
+    }
+    session.flipped = false;
+    render();
+  }
+
+  function onKeyDown(e) {
+    if (destroyed || session.queue.length === 0) return;
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === ' ' && e.target.tagName !== 'BUTTON') {
+      e.preventDefault();
+      session.flipped = !session.flipped;
+      render();
+    } else if (session.flipped) {
+      if (e.key === '1') rateCurrent('again');
+      else if (e.key === '2') rateCurrent('good');
+      else if (e.key === '3') rateCurrent('easy');
+    }
+  }
+
+  window.addEventListener('keydown', onKeyDown);
+  render();
+
+  return () => {
+    destroyed = true;
+    window.removeEventListener('keydown', onKeyDown);
+  };
+}
+
+/* ==========================================================================
+   Mode 2: Form & Gender Builder (Tap-Only)
+   ========================================================================== */
+
+export function createBuilderSession(entries) {
+  const ordered = shuffle(entries);
+  const questions = ordered.map((entry) => {
+    const others = shuffle(entries.filter((item) => item.id !== entry.id));
+
+    const nomDistractors = [];
+    for (const item of others) {
+      if (nomDistractors.length >= 3) break;
+      if (item.nom !== entry.nom && !nomDistractors.includes(item.nom)) {
+        nomDistractors.push(item.nom);
+      }
+    }
+
+    const genDistractors = [];
+    for (const item of others) {
+      if (genDistractors.length >= 3) break;
+      if (item.gen !== entry.gen && !genDistractors.includes(item.gen)) {
+        genDistractors.push(item.gen);
+      }
+    }
+
+    return {
+      entry,
+      nomOptions: shuffle([entry.nom, ...nomDistractors]),
+      genOptions: shuffle([entry.gen, ...genDistractors]),
+      genderOptions: ['m', 'f', 'n'],
+    };
+  });
+
+  return {
+    questions,
+    index: 0,
+    correct: 0,
+    selectedNom: null,
+    selectedGen: null,
+    selectedGender: null,
+    checked: false,
+    lastWasCorrect: false,
+  };
+}
+
+export function renderBuilderDrill(container, ctx) {
+  const { lesson, onComplete, onSwitchMode, onBackToMap } = ctx;
+  let session = createBuilderSession(lesson.entries);
+  let destroyed = false;
+
+  function render() {
+    if (destroyed) return;
+    if (session.index >= session.questions.length) {
+      const result = onComplete({
+        mode: 'builder',
+        correct: session.correct,
+        total: session.questions.length,
+      });
+      const pct = Math.round((session.correct / session.questions.length) * 100);
+      renderSummaryCard({
+        container,
+        title: 'Bene Factum! Form Builder Complete',
+        scoreText: `${session.correct} / ${session.questions.length} exact matches (${pct}%)`,
+        subtitle: 'You assembled nominative forms, genitive stems, and noun genders.',
+        lessonSealedNow: result?.sealedNow,
+        lessonAlreadySealed: result?.alreadySealed,
+        cityName: lesson.city,
+        primaryLabel: 'Practice Again',
+        onPrimary: () => {
+          session = createBuilderSession(lesson.entries);
+          render();
+        },
+        nextModeLabel: 'Next: Derivative Bridge →',
+        onNextMode: () => onSwitchMode('derivatives'),
+        onMap: onBackToMap,
+      });
+      return;
+    }
+
+    const q = session.questions[session.index];
+    const { entry } = q;
+    const progressPct = Math.round((session.index / session.questions.length) * 100);
+    const readyToCheck = Boolean(session.selectedNom && session.selectedGen && session.selectedGender);
+
+    const nomClass = (opt) => {
+      if (!session.checked) return session.selectedNom === opt ? 'is-selected' : '';
+      if (opt === entry.nom) return 'is-correct';
+      if (session.selectedNom === opt) return 'is-wrong';
+      return '';
+    };
+    const genClass = (opt) => {
+      if (!session.checked) return session.selectedGen === opt ? 'is-selected' : '';
+      if (opt === entry.gen) return 'is-correct';
+      if (session.selectedGen === opt) return 'is-wrong';
+      return '';
+    };
+    const genderClass = (opt) => {
+      if (!session.checked) return session.selectedGender === opt ? 'is-selected' : '';
+      if (opt === entry.gender) return 'is-correct';
+      if (session.selectedGender === opt) return 'is-wrong';
+      return '';
+    };
+
+    container.innerHTML = `
+      <div class="drill-progress-bar">
+        <div class="drill-progress-meta">
+          <span>Word ${session.index + 1} of ${session.questions.length}</span>
+          <span>Exact forms: ${session.correct}</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${progressPct}%"></div>
+        </div>
+      </div>
+
+      <div class="marble-card marble-card--slate">
+        <div class="builder-prompt-card">
+          <div class="builder-kicker">Build the Latin Dictionary Entry</div>
+          <div class="builder-english">${escapeHtml(entry.english)}</div>
+          <div class="builder-preview" aria-live="polite">
+            <span class="preview-slot ${session.selectedNom ? 'is-filled' : ''}">${escapeHtml(session.selectedNom || 'Nominative')}</span>,
+            <span class="preview-slot ${session.selectedGen ? 'is-filled' : ''}">${escapeHtml(session.selectedGen || 'Genitive')}</span>,
+            <span class="preview-slot ${session.selectedGender ? 'is-filled' : ''}">${escapeHtml(session.selectedGender ? genderLabel(session.selectedGender) : 'gender')}</span>
+          </div>
+        </div>
+
+        <div class="builder-section">
+          <div class="builder-section-label">1. Nominative Singular</div>
+          <div class="choice-grid">
+            ${q.nomOptions
+              .map(
+                (opt) =>
+                  `<button type="button" class="choice-tile latin-text ${nomClass(opt)}" data-nom="${escapeHtml(opt)}" ${session.checked ? 'disabled' : ''}>${escapeHtml(opt)}</button>`
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="builder-section">
+          <div class="builder-section-label">2. Genitive Singular</div>
+          <div class="choice-grid">
+            ${q.genOptions
+              .map(
+                (opt) =>
+                  `<button type="button" class="choice-tile latin-text ${genClass(opt)}" data-gen="${escapeHtml(opt)}" ${session.checked ? 'disabled' : ''}>${escapeHtml(opt)}</button>`
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="builder-section">
+          <div class="builder-section-label">3. Gender</div>
+          <div class="choice-grid choice-grid--gender">
+            ${q.genderOptions
+              .map(
+                (opt) =>
+                  `<button type="button" class="choice-tile ${genderClass(opt)}" data-gender="${opt}" ${session.checked ? 'disabled' : ''}>
+                     ${escapeHtml(genderLabel(opt))}
+                     <span class="gender-choice-sub">${escapeHtml(genderFullName(opt))}</span>
+                   </button>`
+              )
+              .join('')}
+          </div>
+        </div>
+
+        ${
+          session.checked
+            ? `<div class="feedback-banner ${session.lastWasCorrect ? 'feedback-banner--correct' : 'feedback-banner--wrong'}" data-testid="builder-feedback">
+                 <div class="feedback-title">
+                   <span>${session.lastWasCorrect ? '✓ Exact Form!' : '✕ Check the Correct Entry'}</span>
+                   <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
+                 </div>
+                 <div class="feedback-body">
+                   <strong class="latin-text">${escapeHtml(entry.nom)}, ${escapeHtml(entry.gen)}, ${escapeHtml(genderLabel(entry.gender))}</strong> — ${escapeHtml(entry.english)}
+                   ${entry.note ? `<br><span style="color:var(--ink-muted)">${escapeHtml(entry.note)}</span>` : ''}
+                   ${
+                     entry.derivatives?.length
+                       ? `<div class="derivatives-row" style="justify-content:flex-start;margin-top:8px;">${entry.derivatives
+                           .map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`)
+                           .join('')}</div>`
+                       : ''
+                   }
+                 </div>
+               </div>`
+            : ''
+        }
+
+        <div class="drill-footer-actions">
+          ${
+            !session.checked
+              ? `<button type="button" class="btn btn-primary" data-action="check" ${readyToCheck ? '' : 'disabled'} style="min-width:200px;">Check Form</button>`
+              : `<button type="button" class="btn btn-primary" data-action="next" style="min-width:200px;">${session.index + 1 >= session.questions.length ? 'Finish Drill' : 'Next Word →'}</button>`
+          }
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll('[data-nom]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (session.checked) return;
+        session.selectedNom = btn.dataset.nom;
+        render();
+      });
+    });
+
+    container.querySelectorAll('[data-gen]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (session.checked) return;
+        session.selectedGen = btn.dataset.gen;
+        render();
+      });
+    });
+
+    container.querySelectorAll('[data-gender]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (session.checked) return;
+        session.selectedGender = btn.dataset.gender;
+        render();
+      });
+    });
+
+    container.querySelector('[data-action="check"]')?.addEventListener('click', checkAnswer);
+    container.querySelector('[data-action="next"]')?.addEventListener('click', nextWord);
+    container.querySelector('[data-action="speak"]')?.addEventListener('click', () => {
+      speakLatin(`${entry.nom}, ${entry.gen}`);
+    });
+  }
+
+  function checkAnswer() {
+    if (session.checked) return;
+    if (!session.selectedNom || !session.selectedGen || !session.selectedGender) return;
+    const { entry } = session.questions[session.index];
+    const ok =
+      session.selectedNom === entry.nom &&
+      session.selectedGen === entry.gen &&
+      session.selectedGender === entry.gender;
+    session.checked = true;
+    session.lastWasCorrect = ok;
+    if (ok) session.correct += 1;
+    render();
+  }
+
+  function nextWord() {
+    session.index += 1;
+    session.selectedNom = null;
+    session.selectedGen = null;
+    session.selectedGender = null;
+    session.checked = false;
+    session.lastWasCorrect = false;
+    render();
+  }
+
+  function onKeyDown(e) {
+    if (destroyed || session.index >= session.questions.length) return;
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'Enter' && session.checked) {
+      e.preventDefault();
+      nextWord();
+    }
+  }
+
+  window.addEventListener('keydown', onKeyDown);
+  render();
+
+  return () => {
+    destroyed = true;
+    window.removeEventListener('keydown', onKeyDown);
+  };
+}
+
+/* ==========================================================================
+   Mode 3: Derivative Bridge
+   ========================================================================== */
+
+export function createDerivativeSession(entries) {
+  const eligible = entries.filter((e) => Array.isArray(e.derivatives) && e.derivatives.length > 0);
+  const questions = shuffle(eligible).map((entry) => {
+    const chosen = entry.derivatives[Math.floor(Math.random() * entry.derivatives.length)];
+    const chosenLower = chosen.toLowerCase();
+
+    // Ensure distractors do not share the chosen derivative
+    const distractorPool = shuffle(
+      entries.filter(
+        (other) =>
+          other.id !== entry.id &&
+          !(other.derivatives || []).some((d) => d.toLowerCase() === chosenLower)
+      )
+    );
+    const distractors = distractorPool.slice(0, 3);
+
+    return {
+      entry,
+      derivative: chosen,
+      options: shuffle([entry, ...distractors]),
+    };
+  });
+
+  return {
+    questions,
+    index: 0,
+    correct: 0,
+    selectedId: null,
+    checked: false,
+    lastWasCorrect: false,
+  };
+}
+
+export function renderDerivativeDrill(container, ctx) {
+  const { lesson, onComplete, onSwitchMode, onBackToMap } = ctx;
+  let session = createDerivativeSession(lesson.entries);
+  let destroyed = false;
+
+  function render() {
+    if (destroyed) return;
+    if (session.index >= session.questions.length) {
+      const result = onComplete({
+        mode: 'derivatives',
+        correct: session.correct,
+        total: session.questions.length,
+      });
+      const pct = session.questions.length
+        ? Math.round((session.correct / session.questions.length) * 100)
+        : 100;
+      renderSummaryCard({
+        container,
+        title: 'Eximie! Derivative Bridge Complete',
+        scoreText: `${session.correct} / ${session.questions.length} roots matched (${pct}%)`,
+        subtitle: 'You bridged English vocabulary directly back to its classical Latin stems.',
+        lessonSealedNow: result?.sealedNow,
+        lessonAlreadySealed: result?.alreadySealed,
+        cityName: lesson.city,
+        primaryLabel: 'Run Bridge Again',
+        onPrimary: () => {
+          session = createDerivativeSession(lesson.entries);
+          render();
+        },
+        nextModeLabel: 'Return to Flashcards',
+        onNextMode: () => onSwitchMode('flashcards'),
+        onMap: onBackToMap,
+      });
+      return;
+    }
+
+    const q = session.questions[session.index];
+    const { entry } = q;
+    const progressPct = Math.round((session.index / session.questions.length) * 100);
+
+    const optClass = (opt) => {
+      if (!session.checked) return '';
+      if (opt.id === entry.id) return 'is-correct';
+      if (session.selectedId === opt.id) return 'is-wrong';
+      return '';
+    };
+
+    container.innerHTML = `
+      <div class="drill-progress-bar">
+        <div class="drill-progress-meta">
+          <span>Bridge ${session.index + 1} of ${session.questions.length}</span>
+          <span>Correct: ${session.correct}</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${progressPct}%"></div>
+        </div>
+      </div>
+
+      <div class="marble-card">
+        <div class="derivative-keystone">
+          <div class="builder-kicker">Which Latin Root Yields This English Word?</div>
+          <div class="derivative-word">${escapeHtml(q.derivative)}</div>
+        </div>
+
+        <div class="derivative-options">
+          ${q.options
+            .map(
+              (opt) => `
+                <button type="button" class="root-card ${optClass(opt)}" data-root-id="${escapeHtml(opt.id)}" ${session.checked ? 'disabled' : ''}>
+                  <span class="root-card-nom latin-text">${escapeHtml(opt.nom)}</span>
+                  <span class="root-card-gen latin-text">${escapeHtml(opt.gen)} ${genderBadgeHtml(opt.gender)}</span>
+                </button>
+              `
+            )
+            .join('')}
+        </div>
+
+        ${
+          session.checked
+            ? `<div class="feedback-banner ${session.lastWasCorrect ? 'feedback-banner--correct' : 'feedback-banner--wrong'}" data-testid="derivative-feedback">
+                 <div class="feedback-title">
+                   <span>${session.lastWasCorrect ? '✓ Bridge Connected!' : '✕ Not Quite — See the Root'}</span>
+                   <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
+                 </div>
+                 <div class="feedback-body">
+                   <strong>${escapeHtml(q.derivative)}</strong> comes from
+                   <strong class="latin-text">${escapeHtml(entry.nom)}, ${escapeHtml(entry.gen)}</strong>
+                   ${genderBadgeHtml(entry.gender)} (<em>${escapeHtml(entry.english)}</em>).
+                   ${entry.note ? `<br><span style="color:var(--ink-muted)">${escapeHtml(entry.note)}</span>` : ''}
+                   <div class="derivatives-row" style="justify-content:flex-start;margin-top:8px;">
+                     ${entry.derivatives
+                       .map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`)
+                       .join('')}
+                   </div>
+                 </div>
+               </div>
+               <div class="drill-footer-actions">
+                 <button type="button" class="btn btn-primary" data-action="next" style="min-width:200px;">${session.index + 1 >= session.questions.length ? 'Finish Bridge' : 'Next Bridge →'}</button>
+               </div>`
+            : ''
+        }
+      </div>
+    `;
+
+    container.querySelectorAll('[data-root-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (session.checked) return;
+        const id = btn.dataset.rootId;
+        session.selectedId = id;
+        session.checked = true;
+        session.lastWasCorrect = id === entry.id;
+        if (session.lastWasCorrect) session.correct += 1;
+        render();
+      });
+    });
+
+    container.querySelector('[data-action="speak"]')?.addEventListener('click', () => {
+      speakLatin(`${entry.nom}, ${entry.gen}`);
+    });
+
+    container.querySelector('[data-action="next"]')?.addEventListener('click', nextBridge);
+  }
+
+  function nextBridge() {
+    session.index += 1;
+    session.selectedId = null;
+    session.checked = false;
+    session.lastWasCorrect = false;
+    render();
+  }
+
+  function onKeyDown(e) {
+    if (destroyed || session.index >= session.questions.length) return;
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'Enter' && session.checked) {
+      e.preventDefault();
+      nextBridge();
+    }
+  }
+
+  window.addEventListener('keydown', onKeyDown);
+  render();
+
+  return () => {
+    destroyed = true;
+    window.removeEventListener('keydown', onKeyDown);
+  };
+}
