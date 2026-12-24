@@ -16,7 +16,7 @@ import {
   renderFlashcardsDrill,
   speakLatin,
   waxSealSvg,
-} from './engine.js?v=2';
+} from './engine.js?v=3';
 
 const STORAGE_KEY = 'via_romana_progress_v1';
 

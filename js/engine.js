@@ -1149,7 +1149,7 @@ export function renderBuilderDrill(container, ctx) {
       `;
     } else {
       bodyHtml = `
-        <div class="feedback-banner ${session.stepMistakes ? 'feedback-banner--wrong' : 'feedback-banner--correct'}" data-testid="builder-feedback">
+        <div class="feedback-banner ${session.stepMistakes ? 'feedback-banner--review' : 'feedback-banner--correct'}" data-testid="builder-feedback">
           <div class="feedback-title">
             <span>${session.stepMistakes ? '✓ Word Completed — Review the Form' : '✓ Exact Form!'}</span>
             <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>

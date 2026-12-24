@@ -2054,6 +2054,11 @@ main.container {
   border-color: var(--crimson);
 }
 
+.feedback-banner--review {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+}
+
 .feedback-title {
   font-family: var(--font-serif);
   font-weight: 700;
@@ -2072,6 +2077,14 @@ main.container {
 
 .feedback-banner--wrong .feedback-title {
   color: var(--crimson-dark);
+}
+
+.feedback-banner--review .feedback-title {
+  color: var(--gold-dark);
+}
+
+.feedback-banner--review .derivative-chip {
+  background: var(--bg-marble);
 }
 
 .feedback-body {
