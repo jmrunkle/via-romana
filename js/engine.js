@@ -545,26 +545,141 @@ export function renderFlashcardsDrill(container, ctx) {
    Mode 2: Form & Gender Builder (Tap-Only)
    ========================================================================== */
 
+const NOM_ENDINGS_STRIP = ['ium', 'ius', 'ens', 'io', 'er', 'es', 'is', 'us', 'um', 'a', 'o', 's'];
+const GEN_ENDINGS_STRIP = ['eris', 'onis', 'tis', 'ii', 'ei', 'ae', 'is', 'us', 'i'];
+const NOM_SWAP_POOL = ['us', 'a', 'um', 'is', 'ius', 'ium', 'ēs', 'ēr', 'io', 'ens'];
+const GEN_SWAP_POOL = ['ae', 'ī', 'is', 'iī', 'ūs', 'ēī', 'tis', 'ĕris', 'ōnis'];
+
+function plainLower(text) {
+  return stripDiacritics(String(text ?? '').normalize('NFC')).toLowerCase();
+}
+
+export function extractEndingFromWord(word, stripList) {
+  const nfc = String(word ?? '').trim().normalize('NFC');
+  const chars = Array.from(nfc);
+  const plain = stripDiacritics(nfc).toLowerCase();
+  for (const suffix of stripList) {
+    if (plain.endsWith(suffix) && chars.length - suffix.length >= 2) {
+      const cut = chars.length - suffix.length;
+      return {
+        stem: chars.slice(0, cut).join(''),
+        ending: chars.slice(cut).join(''),
+      };
+    }
+  }
+  return { stem: nfc, ending: '' };
+}
+
+export function combineStemAndEnding(stem, ending) {
+  if (!stem || !ending) return null;
+  const stemPlain = plainLower(stem);
+  const endPlain = plainLower(ending);
+  const stemLast = stemPlain.slice(-1);
+
+  if (stemLast === 'i' && endPlain.startsWith('i') && endPlain !== 'i') return null;
+  if (stemLast === 'r' && (endPlain.startsWith('r') || endPlain.startsWith('er'))) return null;
+  if (stemLast === 't' && endPlain.startsWith('t')) return null;
+  if (stemLast === 'n' && endPlain.startsWith('on')) return null;
+  if (stemLast === 'e' && endPlain.startsWith('e')) return null;
+
+  return `${stem}${ending}`;
+}
+
+export function collectLessonEndings(entries, field, stripList, fallbackPool) {
+  const seen = new Set();
+  const observed = [];
+  for (const item of entries) {
+    const words = String(item[field] ?? '').trim().split(/\s+/).filter(Boolean);
+    for (const w of words) {
+      const { ending } = extractEndingFromWord(w, stripList);
+      if (!ending) continue;
+      const key = plainLower(ending);
+      // Skip consonant-only / cluster endings (like bare "s" or "tis") that attach awkwardly to arbitrary stems
+      if (key === 's' || key === 'tis') continue;
+      if (!seen.has(key)) {
+        seen.add(key);
+        observed.push(ending);
+      }
+    }
+  }
+
+  const backup = [];
+  for (const ending of fallbackPool) {
+    const key = plainLower(ending);
+    if (key === 's' || key === 'tis') continue;
+    if (!seen.has(key)) {
+      seen.add(key);
+      backup.push(ending);
+    }
+  }
+
+  return [...shuffle(observed), ...shuffle(backup)];
+}
+
+export function generateFormDistractors(entry, entries, field) {
+  const isGen = field === 'gen';
+  const stripList = isGen ? GEN_ENDINGS_STRIP : NOM_ENDINGS_STRIP;
+  const fallbackPool = isGen ? GEN_SWAP_POOL : NOM_SWAP_POOL;
+  const target = String(entry[field] ?? '').trim().normalize('NFC');
+  const words = target.split(/\s+/).filter(Boolean);
+  const parts = words.map((w) => extractEndingFromWord(w, stripList));
+
+  const seenPlain = new Set([plainLower(target)]);
+  const distractors = [];
+
+  const tryAdd = (candidate) => {
+    if (!candidate) return false;
+    const key = plainLower(candidate);
+    if (!key || seenPlain.has(key)) return false;
+    seenPlain.add(key);
+    distractors.push(candidate);
+    return true;
+  };
+
+  // For genitives of stem-changing nouns, offer up to 1 false-regular form built from nominative stem
+  if (isGen) {
+    const nomWords = String(entry.nom ?? '').trim().normalize('NFC').split(/\s+/).filter(Boolean);
+    if (nomWords.length === words.length && nomWords.length > 0) {
+      const nomParts = nomWords.map((w) => extractEndingFromWord(w, NOM_ENDINGS_STRIP));
+      const stemDiffers = nomParts.some((np, i) => plainLower(np.stem) !== plainLower(parts[i].stem));
+      if (stemDiffers) {
+        const genPool = shuffle(collectLessonEndings(entries, 'gen', GEN_ENDINGS_STRIP, GEN_SWAP_POOL));
+        for (const ending of genPool) {
+          const builtWords = nomParts.map((np) => combineStemAndEnding(np.stem, ending));
+          if (builtWords.every(Boolean) && tryAdd(builtWords.join(' '))) {
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  const candidateEndings = collectLessonEndings(entries, field, stripList, fallbackPool);
+  for (const ending of candidateEndings) {
+    if (distractors.length >= 3) break;
+    const builtWords = parts.map((p) => combineStemAndEnding(p.stem, ending));
+    if (builtWords.every(Boolean)) {
+      tryAdd(builtWords.join(' '));
+    }
+  }
+
+  // Final safety pass with unshuffled fallback pool if collision filters left fewer than 3
+  if (distractors.length < 3) {
+    for (const ending of fallbackPool) {
+      if (distractors.length >= 3) break;
+      const builtWords = parts.map((p) => `${p.stem}${ending}`);
+      tryAdd(builtWords.join(' '));
+    }
+  }
+
+  return distractors.slice(0, 3);
+}
+
 export function createBuilderSession(entries) {
   const ordered = shuffle(entries);
   const questions = ordered.map((entry) => {
-    const others = shuffle(entries.filter((item) => item.id !== entry.id));
-
-    const nomDistractors = [];
-    for (const item of others) {
-      if (nomDistractors.length >= 3) break;
-      if (item.nom !== entry.nom && !nomDistractors.includes(item.nom)) {
-        nomDistractors.push(item.nom);
-      }
-    }
-
-    const genDistractors = [];
-    for (const item of others) {
-      if (genDistractors.length >= 3) break;
-      if (item.gen !== entry.gen && !genDistractors.includes(item.gen)) {
-        genDistractors.push(item.gen);
-      }
-    }
+    const nomDistractors = generateFormDistractors(entry, entries, 'nom');
+    const genDistractors = generateFormDistractors(entry, entries, 'gen');
 
     return {
       entry,
