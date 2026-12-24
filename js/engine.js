@@ -675,6 +675,13 @@ export function generateFormDistractors(entry, entries, field) {
   return distractors.slice(0, 3);
 }
 
+function normalizeSpell(text) {
+  return stripDiacritics(String(text ?? '').normalize('NFC'))
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+
 export function createBuilderSession(entries) {
   const ordered = shuffle(entries);
   const questions = ordered.map((entry) => {
@@ -693,11 +700,11 @@ export function createBuilderSession(entries) {
     questions,
     index: 0,
     correct: 0,
-    selectedNom: null,
-    selectedGen: null,
-    selectedGender: null,
-    checked: false,
-    lastWasCorrect: false,
+    step: 'nom', // 'nom' | 'gen' | 'gender' | 'spell' | 'done'
+    stepWrongChoice: null,
+    stepMistakes: false,
+    spellInput: '',
+    spellError: null,
   };
 }
 
@@ -705,6 +712,13 @@ export function renderBuilderDrill(container, ctx) {
   const { lesson, onComplete, onSwitchMode, onBackToMap } = ctx;
   let session = createBuilderSession(lesson.entries);
   let destroyed = false;
+
+  const STEP_META = [
+    { key: 'nom', label: '1. Nominative', next: 'gen', nextLabel: 'Continue to Genitive →' },
+    { key: 'gen', label: '2. Genitive', next: 'gender', nextLabel: 'Continue to Gender →' },
+    { key: 'gender', label: '3. Gender', next: 'spell', nextLabel: 'Continue to Spelling →' },
+    { key: 'spell', label: '4. Spell It', next: 'done', nextLabel: 'Continue →' },
+  ];
 
   function render() {
     if (destroyed) return;
@@ -718,8 +732,8 @@ export function renderBuilderDrill(container, ctx) {
       renderSummaryCard({
         container,
         title: 'Bene Factum! Form Builder Complete',
-        scoreText: `${session.correct} / ${session.questions.length} exact matches (${pct}%)`,
-        subtitle: 'You assembled nominative forms, genitive stems, and noun genders.',
+        scoreText: `${session.correct} / ${session.questions.length} clean builds (${pct}%)`,
+        subtitle: 'You built each nominative, genitive, gender, and accent-free spelling step by step.',
         lessonSealedNow: result?.sealedNow,
         lessonAlreadySealed: result?.alreadySealed,
         cityName: lesson.city,
@@ -737,81 +751,107 @@ export function renderBuilderDrill(container, ctx) {
 
     const q = session.questions[session.index];
     const { entry } = q;
-    const progressPct = Math.round((session.index / session.questions.length) * 100);
-    const readyToCheck = Boolean(session.selectedNom && session.selectedGen && session.selectedGender);
+    const stepOrder = ['nom', 'gen', 'gender', 'spell', 'done'];
+    const stepIdx = stepOrder.indexOf(session.step);
+    const progressPct = Math.round(((session.index + Math.min(stepIdx, 4) / 4) / session.questions.length) * 100);
+    const currentMeta = STEP_META.find((s) => s.key === session.step);
+    const reviewingWrong = session.stepWrongChoice !== null;
 
-    const nomClass = (opt) => {
-      if (!session.checked) return session.selectedNom === opt ? 'is-selected' : '';
-      if (opt === entry.nom) return 'is-correct';
-      if (session.selectedNom === opt) return 'is-wrong';
-      return '';
-    };
-    const genClass = (opt) => {
-      if (!session.checked) return session.selectedGen === opt ? 'is-selected' : '';
-      if (opt === entry.gen) return 'is-correct';
-      if (session.selectedGen === opt) return 'is-wrong';
-      return '';
-    };
-    const genderClass = (opt) => {
-      if (!session.checked) return session.selectedGender === opt ? 'is-selected' : '';
-      if (opt === entry.gender) return 'is-correct';
-      if (session.selectedGender === opt) return 'is-wrong';
+    const optionClass = (opt, target) => {
+      if (!reviewingWrong) return '';
+      if (opt === target) return 'is-correct';
+      if (session.stepWrongChoice === opt) return 'is-wrong';
       return '';
     };
 
-    container.innerHTML = `
-      <div class="drill-progress-bar">
-        <div class="drill-progress-meta">
-          <span>Word ${session.index + 1} of ${session.questions.length}</span>
-          <span>Exact forms: ${session.correct}</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" style="width:${progressPct}%"></div>
-        </div>
+    const nomSlotHtml =
+      stepIdx === 0
+        ? `<span class="preview-slot">Nominative</span>`
+        : session.step === 'spell'
+          ? `<span class="preview-slot is-masked">✎ Spell nominative</span>`
+          : `<span class="preview-slot is-solved latin-text">✓ ${escapeHtml(entry.nom)}</span>`;
+
+    const genSlotHtml =
+      stepIdx >= 2
+        ? `<span class="preview-slot is-solved latin-text">✓ ${escapeHtml(entry.gen)}</span>`
+        : `<span class="preview-slot">Genitive</span>`;
+
+    const genderSlotHtml =
+      stepIdx >= 3
+        ? `<span class="preview-slot is-solved">${escapeHtml(`✓ ${genderLabel(entry.gender)}`)}</span>`
+        : `<span class="preview-slot">gender</span>`;
+
+    const stepsBarHtml = `
+      <div class="builder-steps-bar" aria-label="Word build progress">
+        ${STEP_META.map((meta, i) => {
+          const isDone = stepIdx > i || session.step === 'done';
+          const isActive = session.step === meta.key;
+          return `<span class="builder-step-pill ${isDone ? 'is-done' : isActive ? 'is-active' : ''}">${isDone ? '✓ ' : ''}${escapeHtml(meta.label)}</span>`;
+        }).join('')}
       </div>
+    `;
 
-      <div class="marble-card marble-card--slate">
-        <div class="builder-prompt-card">
-          <div class="builder-kicker">Build the Latin Dictionary Entry</div>
-          <div class="builder-english">${escapeHtml(entry.english)}</div>
-          <div class="builder-preview" aria-live="polite">
-            <span class="preview-slot ${session.selectedNom ? 'is-filled' : ''}">${escapeHtml(session.selectedNom || 'Nominative')}</span>,
-            <span class="preview-slot ${session.selectedGen ? 'is-filled' : ''}">${escapeHtml(session.selectedGen || 'Genitive')}</span>,
-            <span class="preview-slot ${session.selectedGender ? 'is-filled' : ''}">${escapeHtml(session.selectedGender ? genderLabel(session.selectedGender) : 'gender')}</span>
-          </div>
-        </div>
+    let bodyHtml = '';
 
+    if (session.step === 'nom') {
+      bodyHtml = `
         <div class="builder-section">
-          <div class="builder-section-label">1. Nominative Singular</div>
+          <div class="builder-section-label">Step 1 · Choose the Nominative Singular</div>
           <div class="choice-grid">
             ${q.nomOptions
               .map(
                 (opt) =>
-                  `<button type="button" class="choice-tile latin-text ${nomClass(opt)}" data-nom="${escapeHtml(opt)}" ${session.checked ? 'disabled' : ''}>${escapeHtml(opt)}</button>`
+                  `<button type="button" class="choice-tile latin-text ${optionClass(opt, entry.nom)}" data-nom="${escapeHtml(opt)}" ${reviewingWrong ? 'disabled' : ''}>${escapeHtml(opt)}</button>`
               )
               .join('')}
           </div>
         </div>
-
+        ${
+          reviewingWrong
+            ? `<div class="feedback-banner feedback-banner--wrong" data-testid="step-feedback">
+                 <div class="feedback-title"><span>✕ Correct Nominative: <span class="latin-text">${escapeHtml(entry.nom)}</span></span></div>
+                 <div class="feedback-body">Watch the ending carefully before moving on.</div>
+               </div>
+               <div class="drill-footer-actions">
+                 <button type="button" class="btn btn-primary" data-action="continue-step" style="min-width:210px;">${escapeHtml(currentMeta.nextLabel)}</button>
+               </div>`
+            : ''
+        }
+      `;
+    } else if (session.step === 'gen') {
+      bodyHtml = `
         <div class="builder-section">
-          <div class="builder-section-label">2. Genitive Singular</div>
+          <div class="builder-section-label">Step 2 · Choose the Genitive Singular</div>
           <div class="choice-grid">
             ${q.genOptions
               .map(
                 (opt) =>
-                  `<button type="button" class="choice-tile latin-text ${genClass(opt)}" data-gen="${escapeHtml(opt)}" ${session.checked ? 'disabled' : ''}>${escapeHtml(opt)}</button>`
+                  `<button type="button" class="choice-tile latin-text ${optionClass(opt, entry.gen)}" data-gen="${escapeHtml(opt)}" ${reviewingWrong ? 'disabled' : ''}>${escapeHtml(opt)}</button>`
               )
               .join('')}
           </div>
         </div>
-
+        ${
+          reviewingWrong
+            ? `<div class="feedback-banner feedback-banner--wrong" data-testid="step-feedback">
+                 <div class="feedback-title"><span>✕ Correct Genitive: <span class="latin-text">${escapeHtml(entry.gen)}</span></span></div>
+                 <div class="feedback-body">Full dictionary stem so far: <strong class="latin-text">${escapeHtml(entry.nom)}, ${escapeHtml(entry.gen)}</strong>.</div>
+               </div>
+               <div class="drill-footer-actions">
+                 <button type="button" class="btn btn-primary" data-action="continue-step" style="min-width:210px;">${escapeHtml(currentMeta.nextLabel)}</button>
+               </div>`
+            : ''
+        }
+      `;
+    } else if (session.step === 'gender') {
+      bodyHtml = `
         <div class="builder-section">
-          <div class="builder-section-label">3. Gender</div>
+          <div class="builder-section-label">Step 3 · Choose the Gender</div>
           <div class="choice-grid choice-grid--gender">
             ${q.genderOptions
               .map(
                 (opt) =>
-                  `<button type="button" class="choice-tile ${genderClass(opt)}" data-gender="${opt}" ${session.checked ? 'disabled' : ''}>
+                  `<button type="button" class="choice-tile ${optionClass(opt, entry.gender)}" data-gender="${opt}" ${reviewingWrong ? 'disabled' : ''}>
                      ${escapeHtml(genderLabel(opt))}
                      <span class="gender-choice-sub">${escapeHtml(genderFullName(opt))}</span>
                    </button>`
@@ -819,100 +859,200 @@ export function renderBuilderDrill(container, ctx) {
               .join('')}
           </div>
         </div>
-
         ${
-          session.checked
-            ? `<div class="feedback-banner ${session.lastWasCorrect ? 'feedback-banner--correct' : 'feedback-banner--wrong'}" data-testid="builder-feedback">
-                 <div class="feedback-title">
-                   <span>${session.lastWasCorrect ? '✓ Exact Form!' : '✕ Check the Correct Entry'}</span>
-                   <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
-                 </div>
-                 <div class="feedback-body">
-                   <strong class="latin-text">${escapeHtml(entry.nom)}, ${escapeHtml(entry.gen)}, ${escapeHtml(genderLabel(entry.gender))}</strong> — ${escapeHtml(entry.english)}
-                   ${entry.note ? `<br><span style="color:var(--ink-muted)">${escapeHtml(entry.note)}</span>` : ''}
-                   ${
-                     entry.derivatives?.length
-                       ? `<div class="derivatives-row" style="justify-content:flex-start;margin-top:8px;">${entry.derivatives
-                           .map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`)
-                           .join('')}</div>`
-                       : ''
-                   }
-                 </div>
+          reviewingWrong
+            ? `<div class="feedback-banner feedback-banner--wrong" data-testid="step-feedback">
+                 <div class="feedback-title"><span>✕ Correct Gender: ${escapeHtml(genderLabel(entry.gender))} (${escapeHtml(genderFullName(entry.gender))})</span></div>
+                 <div class="feedback-body">Remember: <strong class="latin-text">${escapeHtml(entry.nom)}, ${escapeHtml(entry.gen)}, ${escapeHtml(genderLabel(entry.gender))}</strong>.</div>
+               </div>
+               <div class="drill-footer-actions">
+                 <button type="button" class="btn btn-primary" data-action="continue-step" style="min-width:210px;">${escapeHtml(currentMeta.nextLabel)}</button>
                </div>`
             : ''
         }
-
-        <div class="drill-footer-actions">
-          ${
-            !session.checked
-              ? `<button type="button" class="btn btn-primary" data-action="check" ${readyToCheck ? '' : 'disabled'} style="min-width:200px;">Check Form</button>`
-              : `<button type="button" class="btn btn-primary" data-action="next" style="min-width:200px;">${session.index + 1 >= session.questions.length ? 'Finish Drill' : 'Next Word →'}</button>`
-          }
+      `;
+    } else if (session.step === 'spell') {
+      bodyHtml = `
+        <form class="spell-form" data-testid="spell-form" novalidate>
+          <div class="builder-section-label">Step 4 · Confirm the Spelling (No Accents Needed)</div>
+          <p class="spell-prompt">Type the Latin nominative without accents to lock in the proper ending:</p>
+          <label for="builder-spell-input" class="sr-only">Type the Latin nominative without accents</label>
+          <input id="builder-spell-input"
+                 class="spell-input latin-text"
+                 data-testid="spell-input"
+                 type="text"
+                 value="${escapeHtml(session.spellInput)}"
+                 placeholder="Type nominative here..."
+                 autocomplete="off"
+                 autocorrect="off"
+                 autocapitalize="none"
+                 spellcheck="false">
+          ${session.spellError ? `<div class="spell-error" role="alert">${escapeHtml(session.spellError)}</div>` : ''}
+          <div class="spell-actions">
+            <button type="submit" class="btn btn-primary" data-action="check-spell" style="min-width:190px;">Check Spelling</button>
+            <button type="button" class="btn btn-ghost" data-action="reveal-spell">Reveal &amp; Continue</button>
+          </div>
+        </form>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="feedback-banner ${session.stepMistakes ? 'feedback-banner--wrong' : 'feedback-banner--correct'}" data-testid="builder-feedback">
+          <div class="feedback-title">
+            <span>${session.stepMistakes ? '✓ Word Completed — Review the Form' : '✓ Exact Build & Spelling!'}</span>
+            <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
+          </div>
+          <div class="feedback-body">
+            <strong class="latin-text">${escapeHtml(entry.nom)}, ${escapeHtml(entry.gen)}, ${escapeHtml(genderLabel(entry.gender))}</strong> — ${escapeHtml(entry.english)}
+            ${entry.note ? `<br><span style="color:var(--ink-muted)">${escapeHtml(entry.note)}</span>` : ''}
+            ${
+              entry.derivatives?.length
+                ? `<div class="derivatives-row" style="justify-content:flex-start;margin-top:8px;">${entry.derivatives
+                    .map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`)
+                    .join('')}</div>`
+                : ''
+            }
+          </div>
         </div>
+        <div class="drill-footer-actions">
+          <button type="button" class="btn btn-primary" data-action="next" style="min-width:210px;">${session.index + 1 >= session.questions.length ? 'Finish Drill' : 'Next Word →'}</button>
+        </div>
+      `;
+    }
+
+    container.innerHTML = `
+      <div class="drill-progress-bar">
+        <div class="drill-progress-meta">
+          <span>Word ${session.index + 1} of ${session.questions.length}</span>
+          <span>Clean builds: ${session.correct}</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${progressPct}%"></div>
+        </div>
+      </div>
+
+      <div class="marble-card marble-card--slate">
+        ${stepsBarHtml}
+        <div class="builder-prompt-card">
+          <div class="builder-kicker">Build the Latin Dictionary Entry</div>
+          <div class="builder-english">${escapeHtml(entry.english)}</div>
+          <div class="builder-preview" aria-live="polite">
+            ${nomSlotHtml},
+            ${genSlotHtml},
+            ${genderSlotHtml}
+          </div>
+        </div>
+
+        ${bodyHtml}
       </div>
     `;
 
+    // Wire choice buttons for current step
     container.querySelectorAll('[data-nom]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (session.checked) return;
-        session.selectedNom = btn.dataset.nom;
-        render();
-      });
+      btn.addEventListener('click', () => handleChoice('nom', btn.dataset.nom, entry.nom, 'gen'));
     });
-
     container.querySelectorAll('[data-gen]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (session.checked) return;
-        session.selectedGen = btn.dataset.gen;
-        render();
-      });
+      btn.addEventListener('click', () => handleChoice('gen', btn.dataset.gen, entry.gen, 'gender'));
     });
-
     container.querySelectorAll('[data-gender]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (session.checked) return;
-        session.selectedGender = btn.dataset.gender;
-        render();
-      });
+      btn.addEventListener('click', () => handleChoice('gender', btn.dataset.gender, entry.gender, 'spell'));
     });
 
-    container.querySelector('[data-action="check"]')?.addEventListener('click', checkAnswer);
+    container.querySelector('[data-action="continue-step"]')?.addEventListener('click', () => {
+      if (!currentMeta) return;
+      session.step = currentMeta.next;
+      session.stepWrongChoice = null;
+      session.spellInput = '';
+      session.spellError = null;
+      render();
+    });
+
+    const spellForm = container.querySelector('[data-testid="spell-form"]');
+    const spellInput = container.querySelector('[data-testid="spell-input"]');
+    if (spellInput) {
+      spellInput.addEventListener('input', () => {
+        session.spellInput = spellInput.value;
+      });
+      spellInput.focus();
+      const len = spellInput.value.length;
+      try {
+        spellInput.setSelectionRange(len, len);
+      } catch {
+        // Ignore selection errors on unsupported input states
+      }
+    }
+
+    spellForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const value = spellInput ? spellInput.value : session.spellInput;
+      session.spellInput = value;
+      if (normalizeSpell(value) === normalizeSpell(entry.nom)) {
+        if (!session.stepMistakes) session.correct += 1;
+        session.spellError = null;
+        session.step = 'done';
+        render();
+      } else {
+        session.stepMistakes = true;
+        session.spellError = 'Not quite — check the Latin ending and try again (no accents needed).';
+        render();
+      }
+    });
+
+    container.querySelector('[data-action="reveal-spell"]')?.addEventListener('click', () => {
+      session.stepMistakes = true;
+      session.spellError = null;
+      session.step = 'done';
+      render();
+    });
+
     container.querySelector('[data-action="next"]')?.addEventListener('click', nextWord);
     container.querySelector('[data-action="speak"]')?.addEventListener('click', () => {
       speakLatin(`${entry.nom}, ${entry.gen}`);
     });
   }
 
-  function checkAnswer() {
-    if (session.checked) return;
-    if (!session.selectedNom || !session.selectedGen || !session.selectedGender) return;
-    const { entry } = session.questions[session.index];
-    const ok =
-      session.selectedNom === entry.nom &&
-      session.selectedGen === entry.gen &&
-      session.selectedGender === entry.gender;
-    session.checked = true;
-    session.lastWasCorrect = ok;
-    if (ok) session.correct += 1;
-    render();
+  function handleChoice(stepKey, chosen, target, nextStep) {
+    if (session.step !== stepKey || session.stepWrongChoice !== null) return;
+    if (chosen === target) {
+      session.step = nextStep;
+      session.stepWrongChoice = null;
+      session.spellInput = '';
+      session.spellError = null;
+      render();
+    } else {
+      session.stepWrongChoice = chosen;
+      session.stepMistakes = true;
+      render();
+    }
   }
 
   function nextWord() {
     session.index += 1;
-    session.selectedNom = null;
-    session.selectedGen = null;
-    session.selectedGender = null;
-    session.checked = false;
-    session.lastWasCorrect = false;
+    session.step = 'nom';
+    session.stepWrongChoice = null;
+    session.stepMistakes = false;
+    session.spellInput = '';
+    session.spellError = null;
     render();
   }
 
   function onKeyDown(e) {
     if (destroyed || session.index >= session.questions.length) return;
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-    if (e.key === 'Enter' && session.checked) {
-      e.preventDefault();
-      nextWord();
+    if (e.key === 'Enter') {
+      if (session.step === 'done') {
+        e.preventDefault();
+        nextWord();
+      } else if (session.stepWrongChoice !== null) {
+        e.preventDefault();
+        const meta = STEP_META.find((s) => s.key === session.step);
+        if (meta) {
+          session.step = meta.next;
+          session.stepWrongChoice = null;
+          session.spellInput = '';
+          session.spellError = null;
+          render();
+        }
+      }
     }
   }
 
