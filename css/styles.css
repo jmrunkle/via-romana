@@ -800,15 +800,21 @@ main.container {
 
 .map-city-node {
   cursor: pointer;
-  transition: transform 0.18s ease;
-  transform-box: fill-box;
-  transform-origin: center;
 }
 
-.map-city-node:hover,
 .map-city-node:focus-visible {
-  transform: scale(1.08);
   outline: none;
+}
+
+.map-city-marker {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.16s ease;
+}
+
+.map-city-node:hover .map-city-marker,
+.map-city-node:focus-visible .map-city-marker {
+  transform: scale(1.14);
 }
 
 .map-city-node .city-ring {
@@ -818,6 +824,8 @@ main.container {
   transition: stroke 0.18s ease, fill 0.18s ease;
 }
 
+.map-city-node:hover .city-ring,
+.map-city-node:focus-visible .city-ring,
 .map-city-node.is-selected .city-ring {
   stroke: var(--gold);
   fill: rgba(197, 155, 39, 0.22);
@@ -827,6 +835,12 @@ main.container {
   fill: rgba(255, 253, 248, 0.92);
   stroke: rgba(198, 183, 156, 0.85);
   stroke-width: 1;
+  transition: stroke 0.16s ease;
+}
+
+.map-city-node:hover:not(.is-selected) .map-city-label-bg,
+.map-city-node:focus-visible:not(.is-selected) .map-city-label-bg {
+  stroke: var(--gold-dark);
 }
 
 .map-city-node.is-selected .map-city-label-bg {

@@ -517,7 +517,7 @@ function buildEmpireMapSvg(profile, unlockState) {
            aria-label="${escapeHtml(city.name)}, ${escapeHtml(city.province)} (${status})"
            data-city-id="${escapeHtml(city.id)}">
           <circle class="city-ring" cx="0" cy="0" r="18"/>
-          ${markerSvg}
+          <g class="map-city-marker">${markerSvg}</g>
           <rect class="map-city-label-bg" x="${rectX}" y="${off.dy - 12}" width="${labelW}" height="19" rx="5"/>
           <text class="map-city-label" x="${textX}" y="${off.dy + 1.5}" text-anchor="middle">${escapeHtml(city.name)}</text>
         </g>`;
