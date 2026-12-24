@@ -793,7 +793,7 @@ async function renderDashboard() {
                 </button>
                 <button type="button" class="drill-launch-btn drill-launch-btn--slate" data-launch-lesson="${escapeHtml(meta.id)}" data-launch-mode="builder">
                   <span class="drill-launch-title">3. Form &amp; Gender Builder</span>
-                  <span class="drill-launch-desc">Build Nominative, Genitive, Gender &amp; Spelling</span>
+                  <span class="drill-launch-desc">Build Nominative, Genitive &amp; Gender step by step</span>
                 </button>
               </div>
 
