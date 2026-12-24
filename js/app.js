@@ -476,13 +476,13 @@ function buildEmpireMapSvg(profile) {
 
       <!-- Province Region Watermarks -->
       <g font-family="Georgia, serif" font-size="11" letter-spacing="2.2" fill="#665B50" opacity="0.62" text-anchor="middle">
-        <text x="292" y="165">GALLIA</text>
+        <text x="292" y="148">GALLIA</text>
         <text x="172" y="274">HISPANIA</text>
         <text x="438" y="182">ITALIA</text>
         <text x="646" y="246">ACHAEA</text>
         <text x="284" y="438">AFRICA</text>
         <text x="772" y="458">AEGYPTUS</text>
-        <text x="224" y="72">BRITANNIA</text>
+        <text x="225" y="64" font-size="9.5" letter-spacing="1.2">BRITANNIA</text>
       </g>
 
       <!-- Roman Roads -->

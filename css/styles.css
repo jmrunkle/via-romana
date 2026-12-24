@@ -1328,17 +1328,14 @@ main.container {
   position: relative;
   width: 100%;
   min-height: 310px;
-  background: var(--bg-marble);
-  border: 1px solid var(--border-strong);
-  border-top: 4px solid var(--crimson);
+  background: transparent;
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
   cursor: pointer;
   transform-style: preserve-3d;
-  transition: transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s ease;
+  transition: transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-.flashcard:hover {
+.flashcard:hover .flashcard-face {
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -1358,13 +1355,20 @@ main.container {
   text-align: center;
   padding: 28px 24px;
   border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  background: var(--bg-marble);
+  overflow: hidden;
+}
+
+.flashcard-face--front {
+  border-top: 4px solid var(--crimson);
 }
 
 .flashcard-face--back {
   transform: rotateY(180deg);
   background: linear-gradient(180deg, #FFFDF8 0%, #F8F3E8 100%);
   border-top: 4px solid var(--gold);
-  margin-top: -4px;
 }
 
 .card-direction-pill {
@@ -1913,6 +1917,11 @@ main.container {
 @media (max-width: 600px) {
   .container {
     padding: 0 14px;
+  }
+
+  .brand-title {
+    font-size: 1.18rem;
+    white-space: nowrap;
   }
 
   .brand-subtitle {
