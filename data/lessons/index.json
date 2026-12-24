@@ -7,7 +7,10 @@
       "id": "roma",
       "name": "Roma",
       "province": "Italia",
-      "lessonRange": [1, 11],
+      "lessonRange": [
+        1,
+        11
+      ],
       "x": 455,
       "y": 245,
       "motto": "Caput Mundi",
@@ -17,7 +20,10 @@
       "id": "ostia",
       "name": "Ostia",
       "province": "Latium",
-      "lessonRange": [12, 21],
+      "lessonRange": [
+        12,
+        21
+      ],
       "x": 428,
       "y": 268,
       "motto": "Portus Romae",
@@ -27,7 +33,10 @@
       "id": "capua",
       "name": "Capua",
       "province": "Campania",
-      "lessonRange": [22, 31],
+      "lessonRange": [
+        22,
+        31
+      ],
       "x": 492,
       "y": 278,
       "motto": "Altera Roma",
@@ -37,7 +46,10 @@
       "id": "pompeii",
       "name": "Pompeii",
       "province": "Campania",
-      "lessonRange": [32, 42],
+      "lessonRange": [
+        32,
+        42
+      ],
       "x": 512,
       "y": 306,
       "motto": "Sub Vesuvio",
@@ -47,7 +59,10 @@
       "id": "carthago",
       "name": "Carthago",
       "province": "Africa",
-      "lessonRange": [43, 52],
+      "lessonRange": [
+        43,
+        52
+      ],
       "x": 418,
       "y": 392,
       "motto": "Per Mare Nostrum",
@@ -57,7 +72,10 @@
       "id": "alexandria",
       "name": "Alexandria",
       "province": "Aegyptus",
-      "lessonRange": [53, 63],
+      "lessonRange": [
+        53,
+        63
+      ],
       "x": 755,
       "y": 425,
       "motto": "Pharus Sapientiae",
@@ -67,7 +85,10 @@
       "id": "athenae",
       "name": "Athenae",
       "province": "Achaea",
-      "lessonRange": [64, 73],
+      "lessonRange": [
+        64,
+        73
+      ],
       "x": 652,
       "y": 316,
       "motto": "Fons Litterarum",
@@ -77,7 +98,10 @@
       "id": "massilia",
       "name": "Massilia",
       "province": "Gallia",
-      "lessonRange": [74, 83],
+      "lessonRange": [
+        74,
+        83
+      ],
       "x": 336,
       "y": 204,
       "motto": "Porta Galliae",
@@ -87,7 +111,10 @@
       "id": "londinium",
       "name": "Londinium",
       "province": "Britannia",
-      "lessonRange": [84, 94],
+      "lessonRange": [
+        84,
+        94
+      ],
       "x": 235,
       "y": 95,
       "motto": "Finis Imperii",
@@ -103,6 +130,24 @@
       "province": "Italia",
       "entryCount": 21,
       "file": "data/lessons/lesson_001.json"
+    },
+    {
+      "id": "lesson_002",
+      "lessonNumber": 2,
+      "title": "Of the Elements",
+      "city": "Roma",
+      "province": "Italia",
+      "entryCount": 14,
+      "file": "data/lessons/lesson_002.json"
+    },
+    {
+      "id": "lesson_012",
+      "lessonNumber": 12,
+      "title": "Of Waters & the Sea",
+      "city": "Ostia",
+      "province": "Latium",
+      "entryCount": 12,
+      "file": "data/lessons/lesson_012.json"
     }
   ]
 }

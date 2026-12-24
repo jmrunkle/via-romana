@@ -1,0 +1,163 @@
+{
+  "id": "lesson_012",
+  "lessonNumber": 12,
+  "title": "Of Waters & the Sea",
+  "city": "Ostia",
+  "province": "Latium",
+  "entries": [
+    {
+      "id": "l012_01",
+      "english": "Water",
+      "nom": "Aqua",
+      "gen": "Aquae",
+      "gender": "f",
+      "derivatives": [
+        "aquatic",
+        "aquarium",
+        "aqueduct"
+      ],
+      "note": "Aqua denotes fresh or flowing water, the lifeblood of Roman aqueducts; English derivatives: aquatic, aquarium, aqueduct."
+    },
+    {
+      "id": "l012_02",
+      "english": "The Sea",
+      "nom": "Măre",
+      "gen": "Măris",
+      "gender": "n",
+      "derivatives": [
+        "marine",
+        "mariner",
+        "maritime"
+      ],
+      "note": "Măre names the open sea, such as Mare Nostrum; English derivatives: marine, mariner, maritime."
+    },
+    {
+      "id": "l012_03",
+      "english": "A River",
+      "nom": "Flūmen",
+      "gen": "Flūmĭnis",
+      "gender": "n",
+      "derivatives": [
+        "flume",
+        "fluvial",
+        "effluvium"
+      ],
+      "note": "Flūmen refers to a large flowing river; English derivatives: flume, fluvial, effluvium."
+    },
+    {
+      "id": "l012_04",
+      "english": "A Fountain",
+      "nom": "Fons",
+      "gen": "Fontis",
+      "gender": "m",
+      "derivatives": [
+        "font",
+        "fountain",
+        "fount"
+      ],
+      "note": "Fons signifies a spring or welling fountain of water; English derivatives: font, fountain, fount."
+    },
+    {
+      "id": "l012_05",
+      "english": "A Lake",
+      "nom": "Lăcus",
+      "gen": "Lăcūs",
+      "gender": "m",
+      "derivatives": [
+        "lake",
+        "lacustrine",
+        "lagoon"
+      ],
+      "note": "Lăcus means an inland lake or basin of water; English derivatives: lake, lacustrine, lagoon."
+    },
+    {
+      "id": "l012_06",
+      "english": "A Wave",
+      "nom": "Unda",
+      "gen": "Undae",
+      "gender": "f",
+      "derivatives": [
+        "undulate",
+        "inundate",
+        "abundant"
+      ],
+      "note": "Unda denotes a rolling wave or billow of the sea; English derivatives: undulate, inundate, abundant."
+    },
+    {
+      "id": "l012_07",
+      "english": "A Harbor",
+      "nom": "Portus",
+      "gen": "Portūs",
+      "gender": "m",
+      "derivatives": [
+        "port",
+        "portal",
+        "harbor"
+      ],
+      "note": "Portus names a sheltered harbor where ships anchor safely; English derivatives: port, portal, harbor."
+    },
+    {
+      "id": "l012_08",
+      "english": "An Island",
+      "nom": "Insŭla",
+      "gen": "Insŭlae",
+      "gender": "f",
+      "derivatives": [
+        "insular",
+        "insulate",
+        "peninsula"
+      ],
+      "note": "Insŭla refers to an island surrounded by water; English derivatives: insular, insulate, peninsula."
+    },
+    {
+      "id": "l012_09",
+      "english": "The Shore",
+      "nom": "Lītus",
+      "gen": "Lītŏris",
+      "gender": "n",
+      "derivatives": [
+        "littoral",
+        "literati"
+      ],
+      "note": "Lītus signifies the sea-shore or sandy coast; English derivatives: littoral, literati."
+    },
+    {
+      "id": "l012_10",
+      "english": "A River-bank",
+      "nom": "Rīpa",
+      "gen": "Rīpae",
+      "gender": "f",
+      "derivatives": [
+        "riparian",
+        "river",
+        "arrive"
+      ],
+      "note": "Rīpa means the raised bank of a river or stream; English derivatives: riparian, river, arrive."
+    },
+    {
+      "id": "l012_11",
+      "english": "A Drop",
+      "nom": "Gutta",
+      "gen": "Guttae",
+      "gender": "f",
+      "derivatives": [
+        "guttural",
+        "guttation"
+      ],
+      "note": "Gutta denotes a single falling drop of liquid; English derivatives: guttural, guttation."
+    },
+    {
+      "id": "l012_12",
+      "english": "Ice",
+      "nom": "Glăciēs",
+      "gen": "Glăciēī",
+      "gender": "f",
+      "derivatives": [
+        "glacier",
+        "glacial",
+        "glaciate"
+      ],
+      "note": "Glăciēs refers to frozen water or solid ice; English derivatives: glacier, glacial, glaciate."
+    }
+  ]
+}

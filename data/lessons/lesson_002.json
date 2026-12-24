@@ -1,0 +1,185 @@
+{
+  "id": "lesson_002",
+  "lessonNumber": 2,
+  "title": "Of the Elements",
+  "city": "Roma",
+  "province": "Italia",
+  "entries": [
+    {
+      "id": "l002_01",
+      "english": "Fire",
+      "nom": "Ignis",
+      "gen": "Ignis",
+      "gender": "m",
+      "derivatives": [
+        "ignite",
+        "igneous",
+        "ignition"
+      ],
+      "note": "Ignis denotes fire itself, the warmest of the four classical elements; English derivatives: ignite, igneous, ignition."
+    },
+    {
+      "id": "l002_02",
+      "english": "A Flame",
+      "nom": "Flamma",
+      "gen": "Flammae",
+      "gender": "f",
+      "derivatives": [
+        "flame",
+        "flammable",
+        "inflame"
+      ],
+      "note": "Flamma names a bright leaping blaze or flame; English derivatives: flame, flammable, inflame."
+    },
+    {
+      "id": "l002_03",
+      "english": "Smoke",
+      "nom": "Fūmus",
+      "gen": "Fūmī",
+      "gender": "m",
+      "derivatives": [
+        "fume",
+        "fumigate",
+        "perfume"
+      ],
+      "note": "Fūmus signifies rising smoke from burning wood or fire; English derivatives: fume, fumigate, perfume."
+    },
+    {
+      "id": "l002_04",
+      "english": "Ashes",
+      "nom": "Cĭnis",
+      "gen": "Cĭnĕris",
+      "gender": "m",
+      "derivatives": [
+        "cinder",
+        "incinerate",
+        "incineration"
+      ],
+      "note": "Cĭnis refers to cold grey ash left after burning; English derivatives: cinder, incinerate, incineration."
+    },
+    {
+      "id": "l002_05",
+      "english": "Glowing Embers",
+      "nom": "Făvilla",
+      "gen": "Făvillae",
+      "gender": "f",
+      "derivatives": [
+        "favilla",
+        "favillous"
+      ],
+      "note": "Făvilla names hot glowing embers or live ashes; English derivatives: favilla, favillous."
+    },
+    {
+      "id": "l002_06",
+      "english": "A Spark",
+      "nom": "Scintilla",
+      "gen": "Scintillae",
+      "gender": "f",
+      "derivatives": [
+        "scintilla",
+        "scintillate",
+        "tinsel"
+      ],
+      "note": "Scintilla means a tiny flying spark of fire; English derivatives: scintilla, scintillate, tinsel."
+    },
+    {
+      "id": "l002_07",
+      "english": "A Coal",
+      "nom": "Carbo",
+      "gen": "Carbōnis",
+      "gender": "m",
+      "derivatives": [
+        "carbon",
+        "carbonate",
+        "carbuncle"
+      ],
+      "note": "Carbo denotes coal or charcoal glowing in the hearth; English derivatives: carbon, carbonate, carbuncle."
+    },
+    {
+      "id": "l002_08",
+      "english": "The Air",
+      "nom": "Āēr",
+      "gen": "Āĕris",
+      "gender": "m",
+      "derivatives": [
+        "aerial",
+        "aerate",
+        "aeronaut"
+      ],
+      "note": "Āēr refers to the breathable lower atmosphere or air; English derivatives: aerial, aerate, aeronaut."
+    },
+    {
+      "id": "l002_09",
+      "english": "The Wind",
+      "nom": "Ventus",
+      "gen": "Ventī",
+      "gender": "m",
+      "derivatives": [
+        "vent",
+        "ventilate",
+        "ventilation"
+      ],
+      "note": "Ventus signifies moving air or wind blowing across the sky; English derivatives: vent, ventilate, ventilation."
+    },
+    {
+      "id": "l002_10",
+      "english": "A Cloud",
+      "nom": "Nūbēs",
+      "gen": "Nūbis",
+      "gender": "f",
+      "derivatives": [
+        "nubile",
+        "obnubilate"
+      ],
+      "note": "Nūbēs names a thick rain-cloud drifting overhead; English derivatives: nubile, obnubilate."
+    },
+    {
+      "id": "l002_11",
+      "english": "Rain",
+      "nom": "Plŭvia",
+      "gen": "Plŭviae",
+      "gender": "f",
+      "derivatives": [
+        "pluvial",
+        "pluviometer"
+      ],
+      "note": "Plŭvia denotes falling rain or a passing shower; English derivatives: pluvial, pluviometer."
+    },
+    {
+      "id": "l002_12",
+      "english": "Snow",
+      "nom": "Nix",
+      "gen": "Nĭvis",
+      "gender": "f",
+      "derivatives": [
+        "niveous",
+        "Nevada"
+      ],
+      "note": "Nix signifies fallen snow blanketing the ground; English derivatives: niveous, Nevada."
+    },
+    {
+      "id": "l002_13",
+      "english": "Hail",
+      "nom": "Grando",
+      "gen": "Grandĭnis",
+      "gender": "f",
+      "derivatives": [
+        "grandinous"
+      ],
+      "note": "Grando refers to frozen pellets of hail falling in storms; English derivatives: grandinous."
+    },
+    {
+      "id": "l002_14",
+      "english": "The Earth",
+      "nom": "Terra",
+      "gen": "Terrae",
+      "gender": "f",
+      "derivatives": [
+        "terrain",
+        "terrace",
+        "terrestrial"
+      ],
+      "note": "Terra names the solid earth, land, or soil beneath our feet; English derivatives: terrain, terrace, terrestrial."
+    }
+  ]
+}
