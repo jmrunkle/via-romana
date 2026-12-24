@@ -325,8 +325,8 @@ export function renderFlashcardsDrill(container, ctx) {
           });
           render();
         },
-        nextModeLabel: 'Next: Form & Gender Builder →',
-        onNextMode: () => onSwitchMode('builder'),
+        nextModeLabel: 'Next: Derivative Bridge →',
+        onNextMode: () => onSwitchMode('derivatives'),
         onMap: onBackToMap,
       });
       return;
@@ -728,8 +728,8 @@ export function renderBuilderDrill(container, ctx) {
           session = createBuilderSession(lesson.entries);
           render();
         },
-        nextModeLabel: 'Next: Derivative Bridge →',
-        onNextMode: () => onSwitchMode('derivatives'),
+        nextModeLabel: 'Review Flashcards',
+        onNextMode: () => onSwitchMode('flashcards'),
         onMap: onBackToMap,
       });
       return;
@@ -991,8 +991,8 @@ export function renderDerivativeDrill(container, ctx) {
           session = createDerivativeSession(lesson.entries);
           render();
         },
-        nextModeLabel: 'Return to Flashcards',
-        onNextMode: () => onSwitchMode('flashcards'),
+        nextModeLabel: 'Next: Form & Gender Builder →',
+        onNextMode: () => onSwitchMode('builder'),
         onMap: onBackToMap,
       });
       return;

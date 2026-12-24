@@ -539,7 +539,10 @@ async function renderDashboard() {
   const sealedCitiesCount = cities.filter((c) => getCityStatus(profile, c) === 'sealed').length;
   const cityLessons = getCityLessons(selectedCity);
   const cityStatus = getCityStatus(profile, selectedCity);
-  const firstLesson = loadedLessons[0];
+  const citySealedLessons = cityLessons.filter((l) => isLessonSealed(profile, l.id)).length;
+  const firstLesson =
+    loadedLessons.find((l) => getDueEntries(l.entries, profile, 'en_la').length > 0) ||
+    loadedLessons[0];
 
   const cityLessonsHtml = cityLessons.length
     ? cityLessons
@@ -592,23 +595,23 @@ async function renderDashboard() {
               </div>
 
               <div class="drill-checklist">
-                <span class="drill-check-pill ${lp.flashcards ? 'is-done' : ''}">${lp.flashcards ? '✓' : '○'} Flashcards</span>
-                <span class="drill-check-pill ${lp.builder ? 'is-done' : ''}">${lp.builder ? '✓' : '○'} Form &amp; Gender</span>
-                <span class="drill-check-pill ${lp.derivatives ? 'is-done' : ''}">${lp.derivatives ? '✓' : '○'} Derivative Bridge</span>
+                <span class="drill-check-pill ${lp.flashcards ? 'is-done' : ''}">${lp.flashcards ? '✓' : '1.'} Flashcards</span>
+                <span class="drill-check-pill ${lp.derivatives ? 'is-done' : ''}">${lp.derivatives ? '✓' : '2.'} Derivative Bridge</span>
+                <span class="drill-check-pill ${lp.builder ? 'is-done' : ''}">${lp.builder ? '✓' : '3.'} Form &amp; Gender</span>
               </div>
 
               <div class="drill-launch-grid">
                 <button type="button" class="drill-launch-btn drill-launch-btn--primary" data-launch-lesson="${escapeHtml(meta.id)}" data-launch-mode="flashcards">
-                  <span class="drill-launch-title">SRS Flashcards</span>
+                  <span class="drill-launch-title">1. SRS Flashcards</span>
                   <span class="drill-launch-desc">EN ↔ LA recall, derivatives &amp; audio</span>
                 </button>
-                <button type="button" class="drill-launch-btn drill-launch-btn--slate" data-launch-lesson="${escapeHtml(meta.id)}" data-launch-mode="builder">
-                  <span class="drill-launch-title">Form &amp; Gender Builder</span>
-                  <span class="drill-launch-desc">Tap Nominative, Genitive &amp; Gender</span>
-                </button>
                 <button type="button" class="drill-launch-btn drill-launch-btn--gold" data-launch-lesson="${escapeHtml(meta.id)}" data-launch-mode="derivatives">
-                  <span class="drill-launch-title">Derivative Bridge</span>
+                  <span class="drill-launch-title">2. Derivative Bridge</span>
                   <span class="drill-launch-desc">Match English words to Latin stems</span>
+                </button>
+                <button type="button" class="drill-launch-btn drill-launch-btn--slate" data-launch-lesson="${escapeHtml(meta.id)}" data-launch-mode="builder">
+                  <span class="drill-launch-title">3. Form &amp; Gender Builder</span>
+                  <span class="drill-launch-desc">Build Nominative, Genitive, Gender &amp; Spelling</span>
                 </button>
               </div>
 
@@ -653,7 +656,11 @@ async function renderDashboard() {
     cityStatus === 'sealed'
       ? `<span class="seal-status-badge seal-status-badge--sealed">● Wax Seal Stamped</span>`
       : cityStatus === 'available'
-        ? `<span class="seal-status-badge seal-status-badge--active">◐ Active Province</span>`
+        ? `<span class="seal-status-badge seal-status-badge--active">◐ ${
+            citySealedLessons > 0
+              ? `${citySealedLessons} / ${cityLessons.length} Lessons Sealed`
+              : `${cityLessons.length} ${cityLessons.length === 1 ? 'Lesson' : 'Lessons'} Ready`
+          }</span>`
         : `<span class="seal-status-badge">○ Lessons ${selectedCity.lessonRange[0]}–${selectedCity.lessonRange[1]}</span>`;
 
   app.innerHTML = `
@@ -841,9 +848,9 @@ async function startDrill(lessonId, mode) {
     </div>
 
     <div class="mode-tabs" role="tablist" aria-label="Drill mode">
-      <button type="button" role="tab" aria-selected="${mode === 'flashcards'}" class="mode-tab ${mode === 'flashcards' ? 'is-active' : ''}" data-switch-mode="flashcards">SRS Flashcards</button>
-      <button type="button" role="tab" aria-selected="${mode === 'builder'}" class="mode-tab ${mode === 'builder' ? 'is-active' : ''}" data-switch-mode="builder">Form &amp; Gender Builder</button>
-      <button type="button" role="tab" aria-selected="${mode === 'derivatives'}" class="mode-tab ${mode === 'derivatives' ? 'is-active' : ''}" data-switch-mode="derivatives">Derivative Bridge</button>
+      <button type="button" role="tab" aria-selected="${mode === 'flashcards'}" class="mode-tab ${mode === 'flashcards' ? 'is-active' : ''}" data-switch-mode="flashcards">1. SRS Flashcards</button>
+      <button type="button" role="tab" aria-selected="${mode === 'derivatives'}" class="mode-tab ${mode === 'derivatives' ? 'is-active' : ''}" data-switch-mode="derivatives">2. Derivative Bridge</button>
+      <button type="button" role="tab" aria-selected="${mode === 'builder'}" class="mode-tab ${mode === 'builder' ? 'is-active' : ''}" data-switch-mode="builder">3. Form &amp; Gender Builder</button>
     </div>
 
     <div id="drill-mount"></div>
