@@ -1177,6 +1177,15 @@ main.container {
   color: var(--gold-dark);
 }
 
+.gender-badge--c,
+.gender-badge--adj,
+.gender-badge--indecl,
+.gender-badge--v {
+  background: var(--bg-parchment);
+  border-color: var(--border-strong);
+  color: var(--ink-muted);
+}
+
 .upcoming-box {
   display: flex;
   flex-direction: column;

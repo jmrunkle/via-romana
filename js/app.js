@@ -6,8 +6,7 @@
 import {
   escapeHtml,
   genderBadgeHtml,
-  getCardState,
-  getDueEntries,
+  isCardDue,
   renderBuilderDrill,
   renderDerivativeDrill,
   renderFlashcardsDrill,
@@ -508,6 +507,48 @@ function columnIconSvg() {
    Dashboard Renderer
    ========================================================================== */
 
+function summarizeProfileCards(profile, now = Date.now()) {
+  const byEntry = new Map();
+  for (const [key, card] of Object.entries(profile.cards || {})) {
+    const sep = key.lastIndexOf('__');
+    if (sep <= 0 || !card) continue;
+    const entryId = key.slice(0, sep);
+    let rec = byEntry.get(entryId);
+    if (!rec) {
+      rec = { studied: false, due: false };
+      byEntry.set(entryId, rec);
+    }
+    if (Number(card.lastReviewed) > 0) rec.studied = true;
+    if (isCardDue(card, now)) rec.due = true;
+  }
+
+  let totalDue = 0;
+  let totalWordsStudied = 0;
+  const perLesson = new Map();
+  let firstDueLessonId = null;
+
+  for (const [entryId, rec] of byEntry.entries()) {
+    const m = entryId.match(/^l(\d+)_/);
+    const lessonId = m ? `lesson_${String(Number(m[1])).padStart(3, '0')}` : null;
+    if (rec.studied) totalWordsStudied += 1;
+    if (rec.due) {
+      totalDue += 1;
+      if (lessonId && !firstDueLessonId) firstDueLessonId = lessonId;
+    }
+    if (lessonId) {
+      let lr = perLesson.get(lessonId);
+      if (!lr) {
+        lr = { studied: 0, due: 0 };
+        perLesson.set(lessonId, lr);
+      }
+      if (rec.studied) lr.studied += 1;
+      if (rec.due) lr.due += 1;
+    }
+  }
+
+  return { totalDue, totalWordsStudied, perLesson, firstDueLessonId };
+}
+
 async function renderDashboard() {
   const app = document.getElementById('app');
   const profile = getActiveProfile();
@@ -515,52 +556,29 @@ async function renderDashboard() {
   const selectedCity = cities.find((c) => c.id === state.selectedCityId) || cities[0];
   state.selectedCityId = selectedCity.id;
 
-  // Preload all available lessons so due counts and vocabulary preview are instant
-  const loadedLessons = [];
-  for (const meta of state.registry.lessons) {
-    try {
-      loadedLessons.push(await loadLesson(meta.id));
-    } catch {
-      // Skip unloaded lesson gracefully
-    }
-  }
-
-  let totalDue = 0;
-  let totalWordsStudied = 0;
-  for (const lesson of loadedLessons) {
-    totalDue += getDueEntries(lesson.entries, profile, 'mixed').length;
-    for (const entry of lesson.entries) {
-      const en = getCardState(profile, entry.id, 'en_la');
-      const la = getCardState(profile, entry.id, 'la_en');
-      if (en.lastReviewed > 0 || la.lastReviewed > 0) totalWordsStudied += 1;
-    }
-  }
+  // Compute due/studied stats directly from profile.cards without fetching all 94 lesson shards
+  const { totalDue, totalWordsStudied, perLesson, firstDueLessonId } = summarizeProfileCards(profile);
 
   const sealedCitiesCount = cities.filter((c) => getCityStatus(profile, c) === 'sealed').length;
   const cityLessons = getCityLessons(selectedCity);
   const cityStatus = getCityStatus(profile, selectedCity);
   const citySealedLessons = cityLessons.filter((l) => isLessonSealed(profile, l.id)).length;
-  const dueLesson = loadedLessons.find((l) => getDueEntries(l.entries, profile, 'mixed').length > 0);
+  const dueLessonMeta = firstDueLessonId
+    ? state.registry.lessons.find((l) => l.id === firstDueLessonId)
+    : null;
 
   const cityLessonsHtml = cityLessons.length
     ? cityLessons
         .map((meta) => {
-          const lessonData = state.lessonCache.get(meta.id);
+          const vocabOpen = state.vocabExpandedIds.has(meta.id);
+          const lessonData = vocabOpen ? state.lessonCache.get(meta.id) : null;
           const lp = profile.lessons[meta.id]?.drillsCompleted || {};
           const doneCount = countDrillsDone(profile, meta.id);
           const sealed = isLessonSealed(profile, meta.id);
           const pct = Math.round((doneCount / 3) * 100);
-          const vocabOpen = state.vocabExpandedIds.has(meta.id);
-          const dueInLesson = lessonData
-            ? getDueEntries(lessonData.entries, profile, 'mixed').length
-            : 0;
-          const studiedInLesson = lessonData
-            ? lessonData.entries.filter((entry) => {
-                const en = getCardState(profile, entry.id, 'en_la');
-                const la = getCardState(profile, entry.id, 'la_en');
-                return en.lastReviewed > 0 || la.lastReviewed > 0;
-              }).length
-            : 0;
+          const lr = perLesson.get(meta.id) || { studied: 0, due: 0 };
+          const dueInLesson = lr.due;
+          const studiedInLesson = lr.studied;
           const lessonSubText =
             dueInLesson > 0
               ? `${dueInLesson} due for review · ${studiedInLesson} / ${meta.entryCount} studied`
@@ -574,12 +592,12 @@ async function renderDashboard() {
                   (entry) => `
                   <tr>
                     <td><span class="vocab-lemma">${escapeHtml(entry.nom)}</span></td>
-                    <td><span class="vocab-gen">${escapeHtml(entry.gen)}</span></td>
-                    <td>${genderBadgeHtml(entry.gender)}</td>
+                    <td><span class="vocab-gen">${escapeHtml(entry.gen || '—')}</span></td>
+                    <td>${genderBadgeHtml(entry.gender) || '—'}</td>
                     <td>${escapeHtml(entry.english)}</td>
                     <td>${(entry.derivatives || []).map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`).join(' ')}</td>
                     <td>
-                      <button type="button" class="btn-audio btn-sm" data-speak-word="${escapeHtml(`${entry.nom}, ${entry.gen}`)}" aria-label="Read ${escapeHtml(entry.nom)} aloud">🔊</button>
+                      <button type="button" class="btn-audio btn-sm" data-speak-word="${escapeHtml(entry.gen && entry.gen !== 'indecl.' ? `${entry.nom}, ${entry.gen}` : entry.nom)}" aria-label="Read ${escapeHtml(entry.nom)} aloud">🔊</button>
                     </td>
                   </tr>`
                 )
@@ -681,7 +699,7 @@ async function renderDashboard() {
         <p class="dashboard-lead">Master classical Latin nouns, stems, and English derivatives along the roads of the Roman Empire. Complete all three drills for a lesson to stamp its Imperial wax seal.</p>
       </div>
       ${
-        dueLesson && totalDue > 0
+        dueLessonMeta && totalDue > 0
           ? `<button type="button" class="btn btn-primary" id="quick-review-btn">Review Due Cards (${totalDue})</button>`
           : ''
       }
@@ -768,7 +786,7 @@ async function renderDashboard() {
 
   // Wire Quick Review button
   document.getElementById('quick-review-btn')?.addEventListener('click', () => {
-    if (dueLesson) startDrill(dueLesson.id, 'flashcards');
+    if (dueLessonMeta) startDrill(dueLessonMeta.id, 'flashcards');
   });
 
   // Wire SVG map city clicks & keyboard activation
@@ -802,16 +820,24 @@ async function renderDashboard() {
     });
   });
 
-  // Wire vocab preview toggles
+  // Wire vocab preview toggles (lazy-load lesson JSON on demand)
   app.querySelectorAll('[data-toggle-vocab]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       const id = btn.dataset.toggleVocab;
       if (state.vocabExpandedIds.has(id)) {
         state.vocabExpandedIds.delete(id);
+        renderDashboard();
       } else {
-        state.vocabExpandedIds.add(id);
+        btn.disabled = true;
+        try {
+          await loadLesson(id);
+          state.vocabExpandedIds.add(id);
+        } catch {
+          btn.disabled = false;
+          return;
+        }
+        renderDashboard();
       }
-      renderDashboard();
     });
   });
 
