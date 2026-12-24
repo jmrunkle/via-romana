@@ -56,12 +56,29 @@ function kbdHtml(label, extraClass = '') {
 }
 
 function shouldIgnoreShortcut(e) {
-  if (e.ctrlKey || e.metaKey || e.altKey) return true;
-  const tag = e.target?.tagName;
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  if (e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return true;
+  if (e.target?.closest?.('input, textarea, select, [contenteditable="true"]')) return true;
+  const active = typeof document !== 'undefined' ? document.activeElement : null;
+  if (
+    active &&
+    (active.tagName === 'INPUT' ||
+      active.tagName === 'TEXTAREA' ||
+      active.tagName === 'SELECT' ||
+      active.isContentEditable)
+  ) {
+    return true;
+  }
   const menu = typeof document !== 'undefined' ? document.getElementById('profile-menu') : null;
   if (menu && !menu.hidden) return true;
   return false;
+}
+
+function isSpaceKey(e) {
+  return e.code === 'Space' || e.key === ' ' || e.key === 'Spacebar' || e.keyCode === 32;
+}
+
+function isEnterKey(e) {
+  return e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter' || e.keyCode === 13;
 }
 
 function getDigitIndex(e) {
@@ -70,7 +87,85 @@ function getDigitIndex(e) {
   if (e.code === 'Numpad2') return 1;
   if (e.code === 'Numpad3') return 2;
   if (e.code === 'Numpad4') return 3;
+  if (!e.shiftKey) {
+    if (e.code === 'Digit1') return 0;
+    if (e.code === 'Digit2') return 1;
+    if (e.code === 'Digit3') return 2;
+    if (e.code === 'Digit4') return 3;
+    if (e.keyCode >= 49 && e.keyCode <= 52) return e.keyCode - 49;
+  }
+  if (e.keyCode >= 97 && e.keyCode <= 100) return e.keyCode - 97;
   return -1;
+}
+
+function getGenderKey(e) {
+  const lower = typeof e.key === 'string' ? e.key.toLowerCase() : '';
+  if (lower === 'm' || lower === 'f' || lower === 'n') return lower;
+  if (e.code === 'KeyM') return 'm';
+  if (e.code === 'KeyF') return 'f';
+  if (e.code === 'KeyN') return 'n';
+  return null;
+}
+
+let activeShortcutHandler = null;
+let shortcutListenersInstalled = false;
+let suppressNextSpaceKeyUp = false;
+
+function ensureShortcutListeners() {
+  if (shortcutListenersInstalled || typeof document === 'undefined') return;
+  shortcutListenersInstalled = true;
+
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (!activeShortcutHandler || shouldIgnoreShortcut(e)) return;
+      const prevActive = document.activeElement;
+      const handled = activeShortcutHandler(e);
+      if (handled === true) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        if (isSpaceKey(e)) {
+          suppressNextSpaceKeyUp = true;
+        }
+        if (
+          prevActive &&
+          prevActive === document.activeElement &&
+          typeof HTMLElement !== 'undefined' &&
+          prevActive instanceof HTMLElement &&
+          !['INPUT', 'TEXTAREA', 'SELECT'].includes(prevActive.tagName) &&
+          !prevActive.isContentEditable
+        ) {
+          prevActive.blur();
+        }
+      }
+    },
+    { capture: true }
+  );
+
+  document.addEventListener(
+    'keyup',
+    (e) => {
+      if (suppressNextSpaceKeyUp && isSpaceKey(e)) {
+        suppressNextSpaceKeyUp = false;
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+      }
+    },
+    { capture: true }
+  );
+}
+
+function registerDrillShortcut(handler) {
+  ensureShortcutListeners();
+  activeShortcutHandler = handler;
+  return () => {
+    if (activeShortcutHandler === handler) {
+      activeShortcutHandler = null;
+      suppressNextSpaceKeyUp = false;
+    }
+  };
 }
 
 export function stripDiacritics(text) {
@@ -321,7 +416,7 @@ function renderSummaryCard({
             : ''
       }
       <div class="summary-actions">
-        ${nextModeLabel ? `<button type="button" class="btn btn-primary" data-action="next-mode">${escapeHtml(nextModeLabel)}</button>` : ''}
+        ${nextModeLabel ? `<button type="button" class="btn btn-primary" data-action="next-mode">${escapeHtml(nextModeLabel)} ${kbdHtml('Enter')}</button>` : ''}
         <button type="button" class="btn btn-gold" data-action="retry">${escapeHtml(primaryLabel)}</button>
         <button type="button" class="btn btn-slate" data-action="map">Return to Empire Map</button>
       </div>
@@ -536,6 +631,7 @@ export function renderFlashcardsDrill(container, ctx) {
     // Direction toggles
     container.querySelectorAll('[data-dir]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        btn.blur();
         const nextDir = btn.dataset.dir;
         if (nextDir === session.direction) return;
         session = createFlashcardsSession(lesson.entries, getProfile(), {
@@ -549,6 +645,7 @@ export function renderFlashcardsDrill(container, ctx) {
     // Deck filter toggles
     container.querySelectorAll('[data-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        btn.blur();
         const nextFilter = btn.dataset.filter;
         session = createFlashcardsSession(lesson.entries, getProfile(), {
           direction: session.direction,
@@ -562,6 +659,7 @@ export function renderFlashcardsDrill(container, ctx) {
     container.querySelectorAll('[data-action="speak"]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
+        btn.blur();
         speakLatin(speakPhrase);
       });
     });
@@ -602,29 +700,44 @@ export function renderFlashcardsDrill(container, ctx) {
   }
 
   function onKeyDown(e) {
-    if (destroyed || session.queue.length === 0 || shouldIgnoreShortcut(e)) return;
-    if (e.key === ' ' || e.code === 'Space' || e.key === 'Enter') {
-      e.preventDefault();
+    if (destroyed) return false;
+    if (session.queue.length === 0) {
+      if (isEnterKey(e)) {
+        onSwitchMode('derivatives');
+        return true;
+      }
+      return false;
+    }
+    if (isSpaceKey(e)) {
       session.flipped = !session.flipped;
       render();
-    } else if (session.flipped) {
+      return true;
+    }
+    if (isEnterKey(e) && !session.flipped) {
+      session.flipped = true;
+      render();
+      return true;
+    }
+    if (session.flipped) {
       const digit = getDigitIndex(e);
       if (digit === 0) {
-        e.preventDefault();
         rateCurrent('needs_work');
-      } else if (digit === 1) {
-        e.preventDefault();
+        return true;
+      }
+      if (digit === 1) {
         rateCurrent('got_it');
+        return true;
       }
     }
+    return false;
   }
 
-  window.addEventListener('keydown', onKeyDown);
+  const unregisterShortcut = registerDrillShortcut(onKeyDown);
   render();
 
   return () => {
     destroyed = true;
-    window.removeEventListener('keydown', onKeyDown);
+    unregisterShortcut();
   };
 }
 
@@ -1106,13 +1219,16 @@ export function renderBuilderDrill(container, ctx) {
       reinforceInput.addEventListener('input', () => {
         session.spellInput = reinforceInput.value;
       });
-      reinforceInput.focus();
-      const len = reinforceInput.value.length;
-      try {
-        reinforceInput.setSelectionRange(len, len);
-      } catch {
-        // Ignore selection errors on unsupported input states
-      }
+      setTimeout(() => {
+        if (destroyed || !reinforceInput.isConnected) return;
+        reinforceInput.focus();
+        const len = reinforceInput.value.length;
+        try {
+          reinforceInput.setSelectionRange(len, len);
+        } catch {
+          // Ignore selection errors on unsupported input states
+        }
+      }, 0);
     }
 
     reinforceForm?.addEventListener('submit', (e) => {
@@ -1135,7 +1251,8 @@ export function renderBuilderDrill(container, ctx) {
     });
 
     container.querySelector('[data-action="next"]')?.addEventListener('click', nextWord);
-    container.querySelector('[data-action="speak"]')?.addEventListener('click', () => {
+    container.querySelector('[data-action="speak"]')?.addEventListener('click', (e) => {
+      e.currentTarget.blur();
       speakLatin(entry.gen && entry.gen !== 'indecl.' ? `${entry.nom}, ${entry.gen}` : entry.nom);
     });
   }
@@ -1176,51 +1293,78 @@ export function renderBuilderDrill(container, ctx) {
   }
 
   function onKeyDown(e) {
-    if (destroyed || session.index >= session.questions.length || shouldIgnoreShortcut(e)) return;
+    if (destroyed) return false;
+    if (session.index >= session.questions.length) {
+      if (isEnterKey(e)) {
+        onSwitchMode('flashcards');
+        return true;
+      }
+      return false;
+    }
     const q = session.questions[session.index];
     const { entry } = q;
     const meta = getStepMeta(entry).find((s) => s.key === session.step);
 
-    if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') {
-      if (session.step === 'done') {
-        e.preventDefault();
-        nextWord();
-        return;
-      }
-      if (session.stepWrongChoice !== null && session.step === 'gender' && meta) {
-        e.preventDefault();
-        advanceToStep(meta.next, entry);
-        return;
-      }
+    if (session.step === 'done' && (isEnterKey(e) || isSpaceKey(e))) {
+      nextWord();
+      return true;
     }
 
-    if (session.stepWrongChoice !== null || !meta) return;
+    if (session.stepWrongChoice !== null) {
+      if (session.step === 'gender' && meta && (isEnterKey(e) || isSpaceKey(e))) {
+        advanceToStep(meta.next, entry);
+        return true;
+      }
+      if ((session.step === 'nom' || session.step === 'gen') && isEnterKey(e)) {
+        const reinforceInput = container.querySelector('[data-testid="reinforce-input"]');
+        const reinforceForm = container.querySelector('[data-testid="reinforce-form"]');
+        if (reinforceInput && reinforceInput.value.trim().length > 0 && reinforceForm) {
+          if (typeof reinforceForm.requestSubmit === 'function') {
+            reinforceForm.requestSubmit();
+          } else {
+            reinforceForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+          }
+          return true;
+        }
+        if (reinforceInput) {
+          reinforceInput.focus();
+          return true;
+        }
+      }
+      return false;
+    }
+
+    if (!meta) return false;
 
     const digit = getDigitIndex(e);
     if (session.step === 'nom' && digit >= 0 && digit < q.nomOptions.length) {
-      e.preventDefault();
       handleChoice('nom', q.nomOptions[digit], entry.nom, meta.next, entry);
-    } else if (session.step === 'gen' && digit >= 0 && digit < q.genOptions.length) {
-      e.preventDefault();
+      return true;
+    }
+    if (session.step === 'gen' && digit >= 0 && digit < q.genOptions.length) {
       handleChoice('gen', q.genOptions[digit], entry.gen, meta.next, entry);
-    } else if (session.step === 'gender') {
-      const lower = e.key.toLowerCase();
+      return true;
+    }
+    if (session.step === 'gender') {
+      const genderKey = getGenderKey(e);
       if (digit >= 0 && digit < q.genderOptions.length) {
-        e.preventDefault();
         handleChoice('gender', q.genderOptions[digit], entry.gender, meta.next, entry);
-      } else if (lower === 'm' || lower === 'f' || lower === 'n') {
-        e.preventDefault();
-        handleChoice('gender', lower, entry.gender, meta.next, entry);
+        return true;
+      }
+      if (genderKey) {
+        handleChoice('gender', genderKey, entry.gender, meta.next, entry);
+        return true;
       }
     }
+    return false;
   }
 
-  window.addEventListener('keydown', onKeyDown);
+  const unregisterShortcut = registerDrillShortcut(onKeyDown);
   render();
 
   return () => {
     destroyed = true;
-    window.removeEventListener('keydown', onKeyDown);
+    unregisterShortcut();
   };
 }
 
@@ -1398,7 +1542,8 @@ export function renderDerivativeDrill(container, ctx) {
       btn.addEventListener('click', () => selectOption(btn.dataset.rootId));
     });
 
-    container.querySelector('[data-action="speak"]')?.addEventListener('click', () => {
+    container.querySelector('[data-action="speak"]')?.addEventListener('click', (e) => {
+      e.currentTarget.blur();
       speakLatin(`${entry.nom}, ${entry.gen}`);
     });
 
@@ -1425,25 +1570,33 @@ export function renderDerivativeDrill(container, ctx) {
   }
 
   function onKeyDown(e) {
-    if (destroyed || session.index >= session.questions.length || shouldIgnoreShortcut(e)) return;
+    if (destroyed) return false;
+    if (session.questions.length === 0 || session.index >= session.questions.length) {
+      if (isEnterKey(e)) {
+        onSwitchMode('builder');
+        return true;
+      }
+      return false;
+    }
     const q = session.questions[session.index];
     if (!session.checked) {
       const digit = getDigitIndex(e);
       if (digit >= 0 && digit < q.options.length) {
-        e.preventDefault();
         selectOption(q.options[digit].id);
+        return true;
       }
-    } else if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') {
-      e.preventDefault();
+    } else if (isEnterKey(e) || isSpaceKey(e)) {
       nextBridge();
+      return true;
     }
+    return false;
   }
 
-  window.addEventListener('keydown', onKeyDown);
+  const unregisterShortcut = registerDrillShortcut(onKeyDown);
   render();
 
   return () => {
     destroyed = true;
-    window.removeEventListener('keydown', onKeyDown);
+    unregisterShortcut();
   };
 }

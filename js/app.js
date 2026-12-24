@@ -16,7 +16,7 @@ import {
   renderFlashcardsDrill,
   speakLatin,
   waxSealSvg,
-} from './engine.js';
+} from './engine.js?v=2';
 
 const STORAGE_KEY = 'via_romana_progress_v1';
 
@@ -30,6 +30,7 @@ const state = {
   activeMode: 'flashcards', // 'flashcards' | 'builder' | 'derivatives'
   vocabExpandedIds: new Set(),
   activeDrillCleanup: null,
+  drillLaunchSeq: 0,
 };
 
 /* ==========================================================================
@@ -372,7 +373,15 @@ function toggleProfileMenu(force) {
   const show = typeof force === 'boolean' ? force : menu.hidden;
   menu.hidden = !show;
   btn.setAttribute('aria-expanded', String(show));
-  if (show) renderProfileHeader();
+  if (show) {
+    renderProfileHeader();
+  } else {
+    const control = document.getElementById('profile-control');
+    const active = document.activeElement;
+    if (control && active instanceof HTMLElement && control.contains(active)) {
+      active.blur();
+    }
+  }
 }
 
 function wireHeaderControls() {
@@ -1029,6 +1038,7 @@ function cleanupActiveDrill() {
 }
 
 function navigateToDashboard() {
+  state.drillLaunchSeq += 1;
   cleanupActiveDrill();
   state.view = 'dashboard';
   renderDashboard();
@@ -1036,6 +1046,7 @@ function navigateToDashboard() {
 }
 
 async function startDrill(lessonId, mode) {
+  const launchSeq = (state.drillLaunchSeq += 1);
   cleanupActiveDrill();
   const profileCheck = getActiveProfile();
   const metaCheck = state.registry?.lessons.find((l) => l.id === lessonId);
@@ -1047,6 +1058,14 @@ async function startDrill(lessonId, mode) {
   }
 
   const lesson = await loadLesson(lessonId);
+  if (launchSeq !== state.drillLaunchSeq) return;
+  cleanupActiveDrill();
+  if (
+    document.activeElement instanceof HTMLElement &&
+    !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)
+  ) {
+    document.activeElement.blur();
+  }
   state.view = 'drill';
   state.activeLessonId = lessonId;
   state.activeMode = mode;
