@@ -150,7 +150,7 @@ export function scheduleCard(cardState, rating, now = Date.now()) {
     lastReviewed: now,
   };
 
-  if (rating === 'again') {
+  if (rating === 'needs_work' || rating === 'again') {
     return {
       reps: 0,
       interval: 0,
@@ -161,22 +161,7 @@ export function scheduleCard(cardState, rating, now = Date.now()) {
     };
   }
 
-  if (rating === 'easy') {
-    const interval =
-      state.reps === 0
-        ? 4
-        : Math.round(Math.max(4, state.interval * state.ease * 1.3));
-    return {
-      reps: state.reps + 1,
-      interval,
-      ease: Math.min(3.0, +(state.ease + 0.15).toFixed(2)),
-      due: now + interval * DAY_MS,
-      lapses: state.lapses,
-      lastReviewed: now,
-    };
-  }
-
-  // Default: 'good'
+  // Default: 'got_it'
   const interval =
     state.reps === 0
       ? 1
@@ -186,7 +171,7 @@ export function scheduleCard(cardState, rating, now = Date.now()) {
   return {
     reps: state.reps + 1,
     interval,
-    ease: state.ease,
+    ease: Math.min(3.0, +(state.ease + 0.05).toFixed(2)),
     due: now + interval * DAY_MS,
     lapses: state.lapses,
     lastReviewed: now,
@@ -204,9 +189,8 @@ export function formatInterval(nextState, now = Date.now()) {
 
 export function previewIntervals(cardState, now = Date.now()) {
   return {
-    again: formatInterval(scheduleCard(cardState, 'again', now), now),
-    good: formatInterval(scheduleCard(cardState, 'good', now), now),
-    easy: formatInterval(scheduleCard(cardState, 'easy', now), now),
+    needs_work: formatInterval(scheduleCard(cardState, 'needs_work', now), now),
+    got_it: formatInterval(scheduleCard(cardState, 'got_it', now), now),
   };
 }
 
@@ -305,7 +289,7 @@ export function createFlashcardsSession(entries, profile, options = {}) {
     initialTotal: sourceQueue.length,
     completedCount: 0,
     flipped: false,
-    ratings: { again: 0, good: 0, easy: 0 },
+    ratings: { needs_work: 0, got_it: 0 },
   };
 }
 
@@ -329,7 +313,7 @@ export function renderFlashcardsDrill(container, ctx) {
         container,
         title: 'Optime! Flashcards Complete',
         scoreText: `${session.completedCount} cards reviewed`,
-        subtitle: `Again: ${session.ratings.again} · Good: ${session.ratings.good} · Easy: ${session.ratings.easy}. Intervals saved for your next return.`,
+        subtitle: `Needs Work: ${session.ratings.needs_work} · Got It: ${session.ratings.got_it}. Intervals saved for your next return.`,
         lessonSealedNow: result?.sealedNow,
         lessonAlreadySealed: result?.alreadySealed,
         cityName: lesson.city,
@@ -448,20 +432,16 @@ export function renderFlashcardsDrill(container, ctx) {
             ? `<button type="button" class="btn btn-primary" data-action="flip" style="min-width:220px;">Show Answer</button>
                <div class="keyboard-tip">Tip: tap the card or press Space / Enter to flip.</div>`
             : `<div class="rating-bar" role="group" aria-label="Rate your recall">
-                 <button type="button" class="rating-btn rating-btn--again" data-rate="again">
-                   <span>Again</span>
-                   <small>${escapeHtml(intervals.again)} · re-queue</small>
+                 <button type="button" class="rating-btn rating-btn--needs-work" data-rate="needs_work">
+                   <span>Needs Work</span>
+                   <small>${escapeHtml(intervals.needs_work)} · re-queue</small>
                  </button>
-                 <button type="button" class="rating-btn rating-btn--good" data-rate="good">
-                   <span>Good</span>
-                   <small>${escapeHtml(intervals.good)}</small>
-                 </button>
-                 <button type="button" class="rating-btn rating-btn--easy" data-rate="easy">
-                   <span>Easy</span>
-                   <small>${escapeHtml(intervals.easy)}</small>
+                 <button type="button" class="rating-btn rating-btn--got-it" data-rate="got_it">
+                   <span>Got It</span>
+                   <small>${escapeHtml(intervals.got_it)}</small>
                  </button>
                </div>
-               <div class="keyboard-tip">Shortcuts: 1 Again · 2 Good · 3 Easy</div>`
+               <div class="keyboard-tip">Shortcuts: 1 Needs Work · 2 Got It</div>`
         }
       </div>
     `;
@@ -529,7 +509,7 @@ export function renderFlashcardsDrill(container, ctx) {
     onRateCard(current.entry.id, current.dir, next, rating);
 
     session.ratings[rating] = (session.ratings[rating] || 0) + 1;
-    if (rating === 'again') {
+    if (rating === 'needs_work') {
       const insertAt = Math.min(3, session.queue.length);
       session.queue.splice(insertAt, 0, current);
     } else {
@@ -547,9 +527,8 @@ export function renderFlashcardsDrill(container, ctx) {
       session.flipped = !session.flipped;
       render();
     } else if (session.flipped) {
-      if (e.key === '1') rateCurrent('again');
-      else if (e.key === '2') rateCurrent('good');
-      else if (e.key === '3') rateCurrent('easy');
+      if (e.key === '1') rateCurrent('needs_work');
+      else if (e.key === '2') rateCurrent('got_it');
     }
   }
 

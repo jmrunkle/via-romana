@@ -1469,10 +1469,10 @@ main.container {
 
 .rating-bar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   width: 100%;
-  max-width: 560px;
+  max-width: 460px;
 }
 
 .rating-btn {
@@ -1500,19 +1500,13 @@ main.container {
   opacity: 0.86;
 }
 
-.rating-btn--again {
+.rating-btn--needs-work {
   background: var(--crimson-soft);
   border-color: var(--crimson);
   color: var(--crimson-dark);
 }
 
-.rating-btn--good {
-  background: var(--slate-soft);
-  border-color: var(--slate);
-  color: var(--slate-dark);
-}
-
-.rating-btn--easy {
+.rating-btn--got-it {
   background: var(--olive-soft);
   border-color: var(--olive);
   color: var(--olive-dark);
