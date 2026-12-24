@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "source": "John Ray, Nomenclator Classicus (1675)",
+  "totalPlannedLessons": 94,
+  "cities": [
+    {
+      "id": "roma",
+      "name": "Roma",
+      "province": "Italia",
+      "lessonRange": [1, 11],
+      "x": 455,
+      "y": 245,
+      "motto": "Caput Mundi",
+      "description": "The Eternal City, beginning of every Roman road and your first step through the heavens and earth."
+    },
+    {
+      "id": "ostia",
+      "name": "Ostia",
+      "province": "Latium",
+      "lessonRange": [12, 21],
+      "x": 428,
+      "y": 268,
+      "motto": "Portus Romae",
+      "description": "Ancient harbor at the mouth of the Tiber, gateway to the Mediterranean trade routes."
+    },
+    {
+      "id": "capua",
+      "name": "Capua",
+      "province": "Campania",
+      "lessonRange": [22, 31],
+      "x": 492,
+      "y": 278,
+      "motto": "Altera Roma",
+      "description": "Southern jewel along the Via Appia, famed for its fertile plains and classical amphitheater."
+    },
+    {
+      "id": "pompeii",
+      "name": "Pompeii",
+      "province": "Campania",
+      "lessonRange": [32, 42],
+      "x": 512,
+      "y": 306,
+      "motto": "Sub Vesuvio",
+      "description": "Coastal Roman city preserved beneath volcanic ash, offering a living window into daily Roman life."
+    },
+    {
+      "id": "carthago",
+      "name": "Carthago",
+      "province": "Africa",
+      "lessonRange": [43, 52],
+      "x": 418,
+      "y": 392,
+      "motto": "Per Mare Nostrum",
+      "description": "Storied port across the Sicilian strait, rebuilt as a thriving center of Roman learning and commerce."
+    },
+    {
+      "id": "alexandria",
+      "name": "Alexandria",
+      "province": "Aegyptus",
+      "lessonRange": [53, 63],
+      "x": 755,
+      "y": 425,
+      "motto": "Pharus Sapientiae",
+      "description": "City of the great Lighthouse and Library, where ancient scholars gathered the names of all things."
+    },
+    {
+      "id": "athenae",
+      "name": "Athenae",
+      "province": "Achaea",
+      "lessonRange": [64, 73],
+      "x": 652,
+      "y": 316,
+      "motto": "Fons Litterarum",
+      "description": "Cradle of philosophy, rhetoric, and letters revered throughout the Roman Empire."
+    },
+    {
+      "id": "massilia",
+      "name": "Massilia",
+      "province": "Gallia",
+      "lessonRange": [74, 83],
+      "x": 336,
+      "y": 204,
+      "motto": "Porta Galliae",
+      "description": "Sunlit southern harbor linking the Mediterranean sea-lanes with the roads of Gaul."
+    },
+    {
+      "id": "londinium",
+      "name": "Londinium",
+      "province": "Britannia",
+      "lessonRange": [84, 94],
+      "x": 235,
+      "y": 95,
+      "motto": "Finis Imperii",
+      "description": "Northern bastion upon the Thames, completing the imperial circuit of classical vocabulary."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson_001",
+      "lessonNumber": 1,
+      "title": "Of Heaven",
+      "city": "Roma",
+      "province": "Italia",
+      "entryCount": 21,
+      "file": "data/lessons/lesson_001.json"
+    }
+  ]
+}

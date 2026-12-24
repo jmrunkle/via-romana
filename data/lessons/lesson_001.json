@@ -1,0 +1,198 @@
+{
+  "id": "lesson_001",
+  "lessonNumber": 1,
+  "title": "Of Heaven",
+  "city": "Roma",
+  "province": "Italia",
+  "entries": [
+    {
+      "id": "l001_01",
+      "english": "The Skie",
+      "nom": "Aethēr",
+      "gen": "Aethēris",
+      "gender": "m",
+      "derivatives": ["ether", "ethereal"],
+      "note": "The clear space high above the clouds."
+    },
+    {
+      "id": "l001_02",
+      "english": "A Star",
+      "nom": "Stella",
+      "gen": "Stellae",
+      "gender": "f",
+      "derivatives": ["stellar", "constellation", "interstellar"],
+      "note": "A single star shining in the night sky."
+    },
+    {
+      "id": "l001_03",
+      "english": "A Constellation",
+      "nom": "Sīdus",
+      "gen": "Sīdĕris",
+      "gender": "n",
+      "derivatives": ["sidereal", "consider", "desire"],
+      "note": "A group or figure of stars; stem sīder- gives sidereal (measured by the stars)."
+    },
+    {
+      "id": "l001_04",
+      "english": "A Blazing-star (Comet)",
+      "nom": "Cŏmeta",
+      "gen": "Cŏmetae",
+      "gender": "m",
+      "derivatives": ["comet", "cometary"],
+      "note": "Literally a 'long-haired' star trailing a bright tail; 1st-declension masculine."
+    },
+    {
+      "id": "l001_05",
+      "english": "A Planet",
+      "nom": "Plănēta",
+      "gen": "Plănētae",
+      "gender": "m",
+      "derivatives": ["planet", "planetary", "planetarium"],
+      "note": "A 'wandering' star moving against the fixed stars; 1st-declension masculine."
+    },
+    {
+      "id": "l001_06",
+      "english": "Saturn",
+      "nom": "Sāturnus",
+      "gen": "Sāturnī",
+      "gender": "m",
+      "derivatives": ["Saturn", "Saturday", "saturnine"],
+      "note": "The outermost classical planet, named for the Roman god of time and harvest."
+    },
+    {
+      "id": "l001_07",
+      "english": "Jupiter",
+      "nom": "Jūpitēr",
+      "gen": "Jŏvis",
+      "gender": "m",
+      "derivatives": ["jovial", "Jovian"],
+      "note": "Largest of the planets; its oblique stem Jŏv- yields English jovial and Jovian."
+    },
+    {
+      "id": "l001_08",
+      "english": "Mars",
+      "nom": "Mars",
+      "gen": "Martis",
+      "gender": "m",
+      "derivatives": ["martial", "Martian", "March"],
+      "note": "The red planet; stem Mart- yields martial, Martian, and the month of March."
+    },
+    {
+      "id": "l001_09",
+      "english": "The Sun",
+      "nom": "Sōl",
+      "gen": "Sōlis",
+      "gender": "m",
+      "derivatives": ["solar", "solstice", "parasol"],
+      "note": "The daytime luminary; stem sōl- gives solar and solstice ('sun-standing')."
+    },
+    {
+      "id": "l001_10",
+      "english": "Venus",
+      "nom": "Vēnŭs",
+      "gen": "Vĕnĕris",
+      "gender": "f",
+      "derivatives": ["venerate", "venerable", "venereal"],
+      "note": "The brightest planet (Morning and Evening Star); 3rd-declension stem Vĕnĕr-."
+    },
+    {
+      "id": "l001_11",
+      "english": "Mercury",
+      "nom": "Mercūrius",
+      "gen": "Mercūriī",
+      "gender": "m",
+      "derivatives": ["mercurial", "Mercury"],
+      "note": "The swiftest inner planet, named for the fleet-footed messenger."
+    },
+    {
+      "id": "l001_12",
+      "english": "The Moon",
+      "nom": "Lūna",
+      "gen": "Lūnae",
+      "gender": "f",
+      "derivatives": ["lunar", "lunatic", "sublunary"],
+      "note": "The ruler of the night sky; stem lūn- gives lunar and sublunary."
+    },
+    {
+      "id": "l001_13",
+      "english": "The New Moon",
+      "nom": "Nŏvīlūnium",
+      "gen": "Nŏvīlūniī",
+      "gender": "n",
+      "derivatives": ["novilunar", "novelty", "renovate"],
+      "note": "Compound of nŏvus ('new') and lūna ('moon'): the dark conjunction opening a lunar month."
+    },
+    {
+      "id": "l001_14",
+      "english": "The Half Moon",
+      "nom": "Lūna sēmiplēna",
+      "gen": "Lūnae sēmiplēnae",
+      "gender": "f",
+      "derivatives": ["semiplenary", "semicircle"],
+      "note": "Literally 'half-full moon' (sēmi- 'half' + plēnus 'full'), seen at first or last quarter."
+    },
+    {
+      "id": "l001_15",
+      "english": "The Full Moon",
+      "nom": "Plēnilūnium",
+      "gen": "Plēnilūniī",
+      "gender": "n",
+      "derivatives": ["plenilunar", "plenitude", "plenary"],
+      "note": "Compound of plēnus ('full') and lūna ('moon'): when the entire lunar disk is illuminated."
+    },
+    {
+      "id": "l001_16",
+      "english": "A Sun-beam",
+      "nom": "Rādius",
+      "gen": "Rādiī",
+      "gender": "m",
+      "derivatives": ["radius", "radiant", "radiate", "radio"],
+      "note": "A ray or beam of light, or a spoke radiating from a wheel's center."
+    },
+    {
+      "id": "l001_17",
+      "english": "An Eclipse",
+      "nom": "Eclipsis",
+      "gen": "Eclipsis",
+      "gender": "f",
+      "derivatives": ["eclipse", "ecliptic"],
+      "note": "A failing or forsaking of light when sun or moon falls into shadow."
+    },
+    {
+      "id": "l001_18",
+      "english": "The East",
+      "nom": "Ŏriens",
+      "gen": "Ŏrientis",
+      "gender": "m",
+      "derivatives": ["orient", "oriental", "orientation"],
+      "note": "From ŏrior ('to rise'): the quarter of the sky where the sun rises."
+    },
+    {
+      "id": "l001_19",
+      "english": "The West",
+      "nom": "Occidens",
+      "gen": "Occidentis",
+      "gender": "m",
+      "derivatives": ["occident", "occidental"],
+      "note": "From occĭdo ('to fall/set'): the quarter of the sky where the sun goes down."
+    },
+    {
+      "id": "l001_20",
+      "english": "The North",
+      "nom": "Septentrio",
+      "gen": "Septentriōnis",
+      "gender": "m",
+      "derivatives": ["septentrional"],
+      "note": "From septem triōnēs ('seven plough-oxen'), the seven bright stars of the Great Bear."
+    },
+    {
+      "id": "l001_21",
+      "english": "The South",
+      "nom": "Mērīdiēs",
+      "gen": "Mērīdiēī",
+      "gender": "m",
+      "derivatives": ["meridian", "meridional", "antemeridian"],
+      "note": "Fifth-declension masculine (medius + diēs): midday, and the south where the sun stands at noon."
+    }
+  ]
+}
