@@ -1,32 +1,72 @@
 /* ==========================================================================
-   Via Romana — Drill Engine & SRS Scheduler
-   Modes:
-     1. Bidirectional SRS Flashcards (EN→LA, LA→EN, Mixed)
-     2. Form & Gender Builder (Tap-Only)
-     3. Derivative Bridge (English derivative → Latin root)
+   Via Romana — Objective Mastery Engine, Word Lessons & Daily Drills
+   Replaces self-reported flashcards with provable multi-skill evidence:
+     - Word Lesson (Introduction & English Derivative Mnemonics)
+     - Meaning Match (LA → EN Recognition)
+     - Latin Recall Stage 1 (EN → LA Tap Recognition)
+     - Form & Gender Builder (Incremental Nominative → Genitive → Gender)
+     - Latin Recall Stage 2 (EN → LA Typed Production)
    ========================================================================== */
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const TEN_MIN_MS = 10 * 60 * 1000;
 
 export const MASTERY_THRESHOLD = 0.8;
-export const MIN_MASTERY_ATTEMPTS = 2;
 export const MASTERY_WINDOW = 10;
+export const MEANING_TARGET = 2;
+export const RECALL_TAP_TARGET = 1;
+export const RECALL_TYPE_TARGET = 1;
+export const FORM_TARGET = 1;
+export const DAILY_DRILL_SIZE = 10;
+export const MAX_NEW_PER_DAILY = 4;
 
-export function recordWordAttempt(profile, entryId, isCorrect) {
-  if (!profile || !entryId) return null;
-  if (!profile.mastery || typeof profile.mastery !== 'object') {
-    profile.mastery = {};
-  }
-  const prev = profile.mastery[entryId];
-  const recent = Array.isArray(prev?.recent) ? prev.recent.slice(-(MASTERY_WINDOW - 1)) : [];
-  recent.push(isCorrect ? 1 : 0);
-  const rec = {
-    attempts: (Number(prev?.attempts) || 0) + 1,
-    correct: (Number(prev?.correct) || 0) + (isCorrect ? 1 : 0),
-    recent,
+/* ==========================================================================
+   Word Evidence Records & SRS Scheduler
+   ========================================================================== */
+
+export function defaultWordRecord() {
+  return {
+    state: 'new', // 'new' | 'learning' | 'mastered'
+    introducedAt: 0,
+    meaningStreak: 0,
+    recallTapStreak: 0,
+    recallTypeStreak: 0,
+    formStreak: 0,
+    attempts: 0,
+    correct: 0,
+    recent: [],
+    missCount: 0,
+    consecutiveMisses: 0,
+    weakSkills: { meaning: 0, recall: 0, form: 0 },
+    reps: 0,
+    intervalDays: 0,
+    ease: 2.5,
+    dueAt: 0,
+    lastReviewedAt: 0,
   };
-  profile.mastery[entryId] = rec;
+}
+
+export function getWordRecord(profile, entryId) {
+  const stored = profile?.words?.[entryId];
+  if (!stored || typeof stored !== 'object') return defaultWordRecord();
+  const base = defaultWordRecord();
+  return {
+    ...base,
+    ...stored,
+    recent: Array.isArray(stored.recent) ? stored.recent.slice(-MASTERY_WINDOW) : [],
+    weakSkills: {
+      meaning: Number(stored.weakSkills?.meaning) || 0,
+      recall: Number(stored.weakSkills?.recall) || 0,
+      form: Number(stored.weakSkills?.form) || 0,
+    },
+  };
+}
+
+function ensureProfileWord(profile, entryId) {
+  if (!profile.words || typeof profile.words !== 'object') {
+    profile.words = {};
+  }
+  const rec = getWordRecord(profile, entryId);
+  profile.words[entryId] = rec;
   return rec;
 }
 
@@ -38,9 +78,170 @@ export function getWordAccuracy(rec) {
 }
 
 export function isWordMastered(rec) {
-  const recent = Array.isArray(rec?.recent) ? rec.recent : [];
-  return recent.length >= MIN_MASTERY_ATTEMPTS && getWordAccuracy(rec) >= MASTERY_THRESHOLD;
+  return Boolean(rec && rec.state === 'mastered');
 }
+
+export function isWordProblem(rec) {
+  if (!rec || (Number(rec.attempts) || 0) <= 0) return false;
+  if ((Number(rec.consecutiveMisses) || 0) >= 1) return true;
+  return (Number(rec.missCount) || 0) >= 2 && getWordAccuracy(rec) < 0.75;
+}
+
+export function isWordDue(rec, now = Date.now()) {
+  return Boolean(
+    rec &&
+      Number(rec.lastReviewedAt) > 0 &&
+      Number(rec.dueAt) > 0 &&
+      Number(rec.dueAt) <= now
+  );
+}
+
+export function getWordProgressSteps(rec) {
+  const r = rec || defaultWordRecord();
+  const meaning = (Number(r.meaningStreak) || 0) >= MEANING_TARGET;
+  const recallTap = (Number(r.recallTapStreak) || 0) >= RECALL_TAP_TARGET;
+  const form = (Number(r.formStreak) || 0) >= FORM_TARGET;
+  const recallType = (Number(r.recallTypeStreak) || 0) >= RECALL_TYPE_TARGET;
+  const done = [meaning, recallTap, form, recallType].filter(Boolean).length;
+  return {
+    done,
+    total: 4,
+    skills: { meaning, recallTap, form, recallType },
+  };
+}
+
+export function markWordIntroduced(profile, entryId, now = Date.now()) {
+  if (!profile || !entryId) return null;
+  const rec = ensureProfileWord(profile, entryId);
+  if (rec.state === 'new') {
+    rec.state = 'learning';
+    rec.introducedAt = rec.introducedAt || now;
+  }
+  return rec;
+}
+
+export function clearRemediationFlag(profile, entryId) {
+  if (!profile || !entryId) return null;
+  const rec = ensureProfileWord(profile, entryId);
+  if (rec.consecutiveMisses >= 2) {
+    rec.consecutiveMisses = 1;
+  }
+  return rec;
+}
+
+function skillGroupFor(skill) {
+  if (skill === 'meaning') return 'meaning';
+  if (skill === 'form') return 'form';
+  return 'recall';
+}
+
+export function recordSkillResult(profile, entryId, skill, isCorrect, now = Date.now()) {
+  if (!profile || !entryId) return { rec: null, becameMastered: false };
+  const rec = ensureProfileWord(profile, entryId);
+  const wasMastered = rec.state === 'mastered';
+  if (rec.state === 'new') {
+    rec.state = 'learning';
+    rec.introducedAt = rec.introducedAt || now;
+  }
+
+  rec.attempts = (Number(rec.attempts) || 0) + 1;
+  rec.recent = Array.isArray(rec.recent) ? rec.recent.slice(-(MASTERY_WINDOW - 1)) : [];
+  rec.recent.push(isCorrect ? 1 : 0);
+  rec.lastReviewedAt = now;
+
+  if (isCorrect) {
+    rec.correct = (Number(rec.correct) || 0) + 1;
+    rec.consecutiveMisses = 0;
+
+    if (skill === 'meaning') rec.meaningStreak = (Number(rec.meaningStreak) || 0) + 1;
+    else if (skill === 'recall_tap') rec.recallTapStreak = (Number(rec.recallTapStreak) || 0) + 1;
+    else if (skill === 'recall_type') rec.recallTypeStreak = (Number(rec.recallTypeStreak) || 0) + 1;
+    else if (skill === 'form') rec.formStreak = (Number(rec.formStreak) || 0) + 1;
+
+    const reps = Number(rec.reps) || 0;
+    let nextInterval;
+    if (reps === 0) nextInterval = 1;
+    else if (reps === 1) nextInterval = 3;
+    else if (reps === 2) nextInterval = 7;
+    else if (reps === 3) nextInterval = 14;
+    else nextInterval = Math.min(30, Math.round(Math.max(14, Number(rec.intervalDays) || 14) * (Number(rec.ease) || 2.5)));
+
+    rec.reps = reps + 1;
+    rec.intervalDays = nextInterval;
+    rec.ease = Math.min(2.8, +((Number(rec.ease) || 2.5) + 0.05).toFixed(2));
+    rec.dueAt = now + nextInterval * DAY_MS;
+
+    const steps = getWordProgressSteps(rec);
+    rec.state = steps.done === steps.total ? 'mastered' : 'learning';
+  } else {
+    if (skill === 'meaning') rec.meaningStreak = 0;
+    else if (skill === 'recall_tap') rec.recallTapStreak = 0;
+    else if (skill === 'recall_type') rec.recallTypeStreak = 0; // Keeps Stage 2 unlocked
+    else if (skill === 'form') rec.formStreak = 0;
+
+    const group = skillGroupFor(skill);
+    rec.missCount = (Number(rec.missCount) || 0) + 1;
+    rec.consecutiveMisses = (Number(rec.consecutiveMisses) || 0) + 1;
+    rec.weakSkills[group] = (Number(rec.weakSkills[group]) || 0) + 1;
+    rec.reps = 0;
+    rec.intervalDays = 0;
+    rec.ease = Math.max(1.3, +((Number(rec.ease) || 2.5) - 0.2).toFixed(2));
+    rec.dueAt = now;
+    rec.state = 'learning';
+  }
+
+  return {
+    rec,
+    becameMastered: !wasMastered && rec.state === 'mastered',
+    lostMastery: wasMastered && rec.state !== 'mastered',
+  };
+}
+
+export function pickSkillForWord(rec, focusMode = 'auto') {
+  const r = rec || defaultWordRecord();
+  if (focusMode === 'meaning') return 'meaning';
+  if (focusMode === 'recall') {
+    return (Number(r.recallTapStreak) || 0) < RECALL_TAP_TARGET ? 'recall_tap' : 'recall_type';
+  }
+  if (focusMode === 'form') return 'form';
+
+  if (r.state === 'new') return 'learn';
+  if ((Number(r.consecutiveMisses) || 0) >= 2) return 'remediate';
+
+  if (r.state !== 'mastered') {
+    if ((Number(r.meaningStreak) || 0) < MEANING_TARGET) return 'meaning';
+    if ((Number(r.recallTapStreak) || 0) < RECALL_TAP_TARGET) return 'recall_tap';
+    if ((Number(r.formStreak) || 0) < FORM_TARGET) return 'form';
+    if ((Number(r.recallTypeStreak) || 0) < RECALL_TYPE_TARGET) return 'recall_type';
+  }
+
+  // Mastered SRS review: rotate across the 3 strong skills, biased by weakSkills
+  const candidates = [
+    { skill: 'recall_type', weight: Number(r.weakSkills?.recall) || 0 },
+    { skill: 'meaning', weight: Number(r.weakSkills?.meaning) || 0 },
+    { skill: 'form', weight: Number(r.weakSkills?.form) || 0 },
+  ];
+  const maxWeak = Math.max(...candidates.map((c) => c.weight));
+  if (maxWeak > 0) {
+    const top = candidates.filter((c) => c.weight === maxWeak);
+    return top[(Number(r.reps) || 0) % top.length].skill;
+  }
+  return candidates[(Number(r.reps) || 0) % candidates.length].skill;
+}
+
+export function skillLabel(skill) {
+  if (skill === 'learn') return 'Word Lesson';
+  if (skill === 'remediate') return 'Quick Refresher';
+  if (skill === 'meaning') return 'Meaning Match (LA → EN)';
+  if (skill === 'recall_tap') return 'Latin Recall · Stage 1 (Tap)';
+  if (skill === 'recall_type') return 'Latin Recall · Stage 2 (Type)';
+  if (skill === 'form') return 'Form & Gender Builder';
+  return 'Practice';
+}
+
+/* ==========================================================================
+   Shared Utilities, Badges & Capture-Phase Keyboard Shortcuts
+   ========================================================================== */
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -178,6 +379,13 @@ export function stripDiacritics(text) {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
+export function normalizeSpell(text) {
+  return stripDiacritics(String(text ?? '').normalize('NFC'))
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+
 export function genderLabel(code) {
   if (code === 'm') return 'm.';
   if (code === 'f') return 'f.';
@@ -241,10 +449,6 @@ export function shuffle(list) {
   return arr;
 }
 
-/* ==========================================================================
-   Speech Synthesis Helper
-   ========================================================================== */
-
 export function speakLatin(text) {
   try {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
@@ -271,478 +475,119 @@ export function speakLatin(text) {
   }
 }
 
-/* ==========================================================================
-   SRS Scheduler (Leitner / SM-2 Lite)
-   ========================================================================== */
-
-export function cardKey(entryId, direction) {
-  return `${entryId}__${direction}`;
-}
-
-export function defaultCardState() {
-  return {
-    reps: 0,
-    interval: 0,
-    ease: 2.5,
-    due: 0,
-    lapses: 0,
-    lastReviewed: 0,
-  };
-}
-
-export function getCardState(profile, entryId, direction) {
-  const stored = profile?.cards?.[cardKey(entryId, direction)];
-  if (!stored) return defaultCardState();
-  return {
-    reps: Number(stored.reps) || 0,
-    interval: Number(stored.interval) || 0,
-    ease: Number(stored.ease) || 2.5,
-    due: Number(stored.due) || 0,
-    lapses: Number(stored.lapses) || 0,
-    lastReviewed: Number(stored.lastReviewed) || 0,
-  };
-}
-
-export function scheduleCard(cardState, rating, now = Date.now()) {
-  const state = {
-    reps: Number(cardState?.reps) || 0,
-    interval: Number(cardState?.interval) || 0,
-    ease: Number(cardState?.ease) || 2.5,
-    due: Number(cardState?.due) || 0,
-    lapses: Number(cardState?.lapses) || 0,
-    lastReviewed: now,
-  };
-
-  if (rating === 'needs_work' || rating === 'again') {
-    return {
-      reps: 0,
-      interval: 0,
-      ease: Math.max(1.3, +(state.ease - 0.2).toFixed(2)),
-      due: now,
-      lapses: state.lapses + 1,
-      lastReviewed: now,
-    };
-  }
-
-  // Default: 'got_it'
-  const interval =
-    state.reps === 0
-      ? 1
-      : state.reps === 1
-        ? 3
-        : Math.round(Math.max(1, state.interval * state.ease));
-  return {
-    reps: state.reps + 1,
-    interval,
-    ease: Math.min(3.0, +(state.ease + 0.05).toFixed(2)),
-    due: now + interval * DAY_MS,
-    lapses: state.lapses,
-    lastReviewed: now,
-  };
-}
-
-export function formatInterval(nextState, now = Date.now()) {
-  const diffMs = Math.max(0, nextState.due - now);
-  if (diffMs < 60 * 60 * 1000) return '<10m';
-  const days = Math.max(1, Math.round(diffMs / DAY_MS));
-  if (days < 30) return `${days}d`;
-  const months = Math.round(days / 30);
-  return `${months}mo`;
-}
-
-export function previewIntervals(cardState, now = Date.now()) {
-  return {
-    needs_work: formatInterval(scheduleCard(cardState, 'needs_work', now), now),
-    got_it: formatInterval(scheduleCard(cardState, 'got_it', now), now),
-  };
-}
-
-export function isCardDue(cardState, now = Date.now()) {
-  return Boolean(cardState && cardState.lastReviewed > 0 && cardState.due <= now);
-}
-
-export function getDueEntries(entries, profile, direction = 'en_la', now = Date.now()) {
-  const dirs = direction === 'mixed' ? ['en_la', 'la_en'] : [direction];
-  return entries.filter((entry) =>
-    dirs.some((dir) => isCardDue(getCardState(profile, entry.id, dir), now))
-  );
-}
-
-/* ==========================================================================
-   Shared Summary Renderer
-   ========================================================================== */
-
-function renderSummaryCard({
-  container,
-  title,
-  scoreText,
-  subtitle,
-  lessonSealedNow,
-  lessonAlreadySealed,
-  unlockedLessons = [],
-  unlockedCities = [],
-  cityName,
-  primaryLabel,
-  onPrimary,
-  nextModeLabel,
-  onNextMode,
-  onMap,
-}) {
-  const showSeal = lessonSealedNow || lessonAlreadySealed;
-  const unlockItems = [];
-  for (const l of unlockedLessons) unlockItems.push(`Lesson ${l.lessonNumber}: ${l.title}`);
-  for (const c of unlockedCities) unlockItems.push(`City Unlocked: ${c}`);
-  const unlockHtml = unlockItems.length
-    ? `<div class="summary-unlock-notice" data-testid="unlock-notice">
-         <strong>80% Mastery Reached!</strong> Unlocked ${unlockItems.map((u) => escapeHtml(u)).join(' · ')}
-       </div>`
-    : '';
-  container.innerHTML = `
-    <div class="marble-card marble-card--crimson summary-card" data-testid="drill-summary">
-      ${showSeal ? waxSealSvg('summary-seal') : ''}
-      <h2>${escapeHtml(title)}</h2>
-      <div class="summary-score">${escapeHtml(scoreText)}</div>
-      <p class="card-note">${escapeHtml(subtitle)}</p>
-      ${unlockHtml}
-      ${
-        lessonSealedNow
-          ? `<div class="summary-seal-notice">
-               Imperial Wax Seal earned! <strong>${escapeHtml(cityName)}</strong> has been stamped on your Empire Map.
-             </div>`
-          : lessonAlreadySealed
-            ? `<div class="summary-seal-notice">
-                 All three drills are complete — this lesson carries the Imperial Wax Seal.
-               </div>`
-            : ''
-      }
-      <div class="summary-actions">
-        ${nextModeLabel ? `<button type="button" class="btn btn-primary" data-action="next-mode">${escapeHtml(nextModeLabel)} ${kbdHtml('Enter')}</button>` : ''}
-        <button type="button" class="btn btn-gold" data-action="retry">${escapeHtml(primaryLabel)}</button>
-        <button type="button" class="btn btn-slate" data-action="map">Return to Empire Map</button>
-      </div>
+function mnemonicHtml(entry, heading = 'Memory Bridge (English Derivatives)') {
+  if (!Array.isArray(entry?.derivatives) || entry.derivatives.length === 0) return '';
+  const chips = entry.derivatives
+    .map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`)
+    .join('');
+  return `
+    <div class="mnemonic-box">
+      <div class="mnemonic-label">${escapeHtml(heading)}</div>
+      <div class="derivatives-row mnemonic-chips">${chips}</div>
     </div>
   `;
+}
 
-  container.querySelector('[data-action="retry"]')?.addEventListener('click', onPrimary);
-  container.querySelector('[data-action="next-mode"]')?.addEventListener('click', onNextMode);
-  container.querySelector('[data-action="map"]')?.addEventListener('click', onMap);
+function skillDotsHtml(rec) {
+  const steps = getWordProgressSteps(rec);
+  const items = [
+    { key: 'meaning', label: 'Meaning', done: steps.skills.meaning, title: `Meaning Match (${Math.min(rec.meaningStreak || 0, MEANING_TARGET)}/${MEANING_TARGET})` },
+    { key: 'recallTap', label: 'Tap', done: steps.skills.recallTap, title: `Recall Stage 1: Tap (${Math.min(rec.recallTapStreak || 0, RECALL_TAP_TARGET)}/${RECALL_TAP_TARGET})` },
+    { key: 'form', label: 'Form', done: steps.skills.form, title: `Form & Gender (${Math.min(rec.formStreak || 0, FORM_TARGET)}/${FORM_TARGET})` },
+    { key: 'recallType', label: 'Type', done: steps.skills.recallType, title: `Recall Stage 2: Type (${Math.min(rec.recallTypeStreak || 0, RECALL_TYPE_TARGET)}/${RECALL_TYPE_TARGET})` },
+  ];
+  return `
+    <div class="skill-dots" aria-label="Word mastery steps ${steps.done} of ${steps.total}">
+      ${items
+        .map(
+          (item) =>
+            `<span class="skill-dot-pill ${item.done ? 'is-done' : ''}" title="${escapeHtml(item.title)}">${item.done ? '✓ ' : ''}${escapeHtml(item.label)}</span>`
+        )
+        .join('')}
+    </div>
+  `;
+}
+
+function buildFirstLetterHint(text) {
+  const words = stripDiacritics(text).trim().split(/\s+/).filter(Boolean);
+  return words
+    .map((w) => {
+      if (w.length <= 1) return w;
+      return `${w[0]}${'_'.repeat(Math.min(w.length - 1, 8))}`;
+    })
+    .join('  ');
+}
+
+function focusLater(el, destroyedCheck) {
+  if (!el) return;
+  setTimeout(() => {
+    if (destroyedCheck() || !el.isConnected) return;
+    el.focus();
+    const len = el.value?.length || 0;
+    try {
+      el.setSelectionRange(len, len);
+    } catch {
+      // Ignore selection errors
+    }
+  }, 0);
 }
 
 /* ==========================================================================
-   Mode 1: Bidirectional SRS Flashcards
+   Distractor Generation (Weighted toward Same Lesson & Problem Words)
    ========================================================================== */
 
-export function createFlashcardsSession(entries, profile, options = {}) {
-  const direction = options.direction || 'en_la';
-  const now = Date.now();
-  const duePairs = [];
-  const allPairs = [];
+export function selectWordDistractors(target, pool, profile, count = 3) {
+  const targetEng = normalizeSpell(target.english);
+  const targetNom = normalizeSpell(target.nom);
+  const seenEng = new Set([targetEng]);
+  const seenNom = new Set([targetNom]);
 
-  for (const entry of entries) {
-    const dirs = direction === 'mixed' ? ['en_la', 'la_en'] : [direction];
-    for (const dir of dirs) {
-      const pair = { entry, dir };
-      allPairs.push(pair);
-      if (isCardDue(getCardState(profile, entry.id, dir), now)) {
-        duePairs.push(pair);
-      }
-    }
-  }
-
-  let deckFilter = options.deckFilter || 'due';
-  if (deckFilter === 'due' && duePairs.length === 0) {
-    deckFilter = 'all';
-  }
-
-  const sourceQueue = deckFilter === 'due' ? duePairs : allPairs;
-  return {
-    direction,
-    deckFilter,
-    dueCount: duePairs.length,
-    totalPool: allPairs.length,
-    queue: shuffle(sourceQueue),
-    initialTotal: sourceQueue.length,
-    completedCount: 0,
-    flipped: false,
-    ratings: { needs_work: 0, got_it: 0 },
-  };
-}
-
-export function renderFlashcardsDrill(container, ctx) {
-  const { lesson, getProfile, onRateCard, onComplete, onSwitchMode, onBackToMap } = ctx;
-  let session = createFlashcardsSession(lesson.entries, getProfile(), {
-    direction: ctx.initialDirection || 'en_la',
-    deckFilter: ctx.initialDeckFilter || 'due',
-  });
-  let destroyed = false;
-
-  function render() {
-    if (destroyed) return;
-    if (session.queue.length === 0) {
-      const result = onComplete({
-        mode: 'flashcards',
-        reviewed: session.completedCount,
-        ratings: session.ratings,
-      });
-      renderSummaryCard({
-        container,
-        title: 'Optime! Flashcards Complete',
-        scoreText: `${session.completedCount} cards reviewed`,
-        subtitle: `Needs Work: ${session.ratings.needs_work} · Got It: ${session.ratings.got_it}. Intervals saved for your next return.`,
-        lessonSealedNow: result?.sealedNow,
-        lessonAlreadySealed: result?.alreadySealed,
-        unlockedLessons: result?.unlockedLessons,
-        unlockedCities: result?.unlockedCities,
-        cityName: lesson.city,
-        primaryLabel: 'Study Deck Again',
-        onPrimary: () => {
-          session = createFlashcardsSession(lesson.entries, getProfile(), {
-            direction: session.direction,
-            deckFilter: 'all',
-          });
-          render();
-        },
-        nextModeLabel: 'Next: Derivative Bridge →',
-        onNextMode: () => onSwitchMode('derivatives'),
-        onMap: onBackToMap,
-      });
-      return;
-    }
-
-    const current = session.queue[0];
-    const { entry, dir } = current;
-    const cardState = getCardState(getProfile(), entry.id, dir);
-    const intervals = previewIntervals(cardState);
-    const progressPct = session.initialTotal
-      ? Math.min(100, Math.round((session.completedCount / session.initialTotal) * 100))
-      : 0;
-    const dirLabel = dir === 'en_la' ? 'EN → LA' : 'LA → EN';
-    const hasGen = Boolean(entry.gen && entry.gen !== 'indecl.');
-    const speakPhrase = hasGen ? `${entry.nom}, ${entry.gen}` : entry.nom;
-    const badge = genderBadgeHtml(entry.gender);
-    const fullFormText = entry.gen ? `${entry.nom}, ${entry.gen}` : entry.nom;
-
-    const frontHtml =
-      dir === 'en_la'
-        ? `
-          <div class="card-prompt">${escapeHtml(entry.english)}</div>
-          <div class="card-hint">${hasGen ? 'Recall the Latin nominative, genitive, and gender aloud.' : 'Recall the Latin form aloud.'}</div>
-        `
-        : `
-          <div class="card-prompt latin-text">${escapeHtml(entry.nom)}</div>
-          ${entry.gen || badge ? `<div class="card-prompt-gen latin-text">${entry.gen ? escapeHtml(entry.gen) : ''}${entry.gen && badge ? ' · ' : ''}${badge}</div>` : ''}
-          <div class="card-hint">Recall the English meaning and derivatives.</div>
-        `;
-
-    const backHtml =
-      dir === 'en_la'
-        ? `
-          <div class="card-answer-main latin-text">${escapeHtml(entry.nom)}</div>
-          ${
-            entry.gen || badge
-              ? `<div class="card-answer-sub latin-text">
-                   ${entry.gen ? `<span>${escapeHtml(entry.gen)}</span>` : ''}
-                   ${badge}
-                   ${genderFullName(entry.gender) ? `<span class="gender-choice-sub">${escapeHtml(genderFullName(entry.gender))}</span>` : ''}
-                 </div>`
-              : ''
-          }
-          ${
-            entry.derivatives?.length
-              ? `<div class="derivatives-row">${entry.derivatives
-                  .map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`)
-                  .join('')}</div>`
-              : ''
-          }
-          ${entry.note ? `<p class="card-note">${escapeHtml(entry.note)}</p>` : ''}
-        `
-        : `
-          <div class="card-answer-main">${escapeHtml(entry.english)}</div>
-          <div class="card-answer-sub latin-text">
-            <span>${escapeHtml(fullFormText)}</span>
-            ${badge}
-          </div>
-          ${
-            entry.derivatives?.length
-              ? `<div class="derivatives-row">${entry.derivatives
-                  .map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`)
-                  .join('')}</div>`
-              : ''
-          }
-          ${entry.note ? `<p class="card-note">${escapeHtml(entry.note)}</p>` : ''}
-        `;
-
-    container.innerHTML = `
-      <div class="drill-controls-row">
-        <div class="segmented" role="group" aria-label="Flashcard direction">
-          <button type="button" data-dir="en_la" class="${session.direction === 'en_la' ? 'is-active' : ''}">EN → LA</button>
-          <button type="button" data-dir="la_en" class="${session.direction === 'la_en' ? 'is-active' : ''}">LA → EN</button>
-          <button type="button" data-dir="mixed" class="${session.direction === 'mixed' ? 'is-active' : ''}">Mixed</button>
-        </div>
-        <div class="segmented" role="group" aria-label="Card selection">
-          <button type="button" data-filter="due" class="${session.deckFilter === 'due' ? 'is-active' : ''}" ${session.dueCount === 0 ? 'disabled' : ''}>Due (${session.dueCount})</button>
-          <button type="button" data-filter="all" class="${session.deckFilter === 'all' ? 'is-active' : ''}">All (${session.totalPool})</button>
-        </div>
-      </div>
-
-      <div class="drill-progress-bar">
-        <div class="drill-progress-meta">
-          <span>Card ${Math.min(session.completedCount + 1, Math.max(session.initialTotal, session.completedCount + 1))} of ${session.initialTotal}</span>
-          <span>${session.queue.length} remaining in round</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" style="width:${progressPct}%"></div>
-        </div>
-      </div>
-
-      <div class="flashcard-stage">
-        <div class="flashcard ${session.flipped ? 'is-flipped' : ''}" role="button" tabindex="0" aria-label="Flashcard — click or press Space to flip" data-testid="flashcard">
-          <div class="flashcard-face flashcard-face--front">
-            <span class="card-direction-pill">${escapeHtml(dirLabel)}</span>
-            <button type="button" class="btn-audio card-audio-corner" data-action="speak" aria-label="Read Latin aloud">🔊 Read Aloud</button>
-            ${frontHtml}
-          </div>
-          <div class="flashcard-face flashcard-face--back">
-            <span class="card-direction-pill">${escapeHtml(dirLabel)} · Answer</span>
-            <button type="button" class="btn-audio card-audio-corner" data-action="speak" aria-label="Read Latin aloud">🔊 Read Aloud</button>
-            ${backHtml}
-          </div>
-        </div>
-      </div>
-
-      <div class="flashcard-actions">
-        ${
-          !session.flipped
-            ? `<button type="button" class="btn btn-primary" data-action="flip" style="min-width:220px;">${kbdHtml('Space')} Show Answer</button>`
-            : `<div class="rating-bar" role="group" aria-label="Rate your recall">
-                 <button type="button" class="rating-btn rating-btn--needs-work" data-rate="needs_work">
-                   <span class="rating-btn-label">${kbdHtml('1')} Needs Work</span>
-                   <small>${escapeHtml(intervals.needs_work)} · re-queue</small>
-                 </button>
-                 <button type="button" class="rating-btn rating-btn--got-it" data-rate="got_it">
-                   <span class="rating-btn-label">${kbdHtml('2')} Got It</span>
-                   <small>${escapeHtml(intervals.got_it)}</small>
-                 </button>
-               </div>`
-        }
-      </div>
-    `;
-
-    // Direction toggles
-    container.querySelectorAll('[data-dir]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        btn.blur();
-        const nextDir = btn.dataset.dir;
-        if (nextDir === session.direction) return;
-        session = createFlashcardsSession(lesson.entries, getProfile(), {
-          direction: nextDir,
-          deckFilter: session.deckFilter,
-        });
-        render();
-      });
-    });
-
-    // Deck filter toggles
-    container.querySelectorAll('[data-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        btn.blur();
-        const nextFilter = btn.dataset.filter;
-        session = createFlashcardsSession(lesson.entries, getProfile(), {
-          direction: session.direction,
-          deckFilter: nextFilter,
-        });
-        render();
-      });
-    });
-
-    // Audio buttons (stop propagation so card doesn't flip)
-    container.querySelectorAll('[data-action="speak"]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        btn.blur();
-        speakLatin(speakPhrase);
-      });
-    });
-
-    const cardEl = container.querySelector('[data-testid="flashcard"]');
-    const flipCard = () => {
-      session.flipped = !session.flipped;
-      render();
-    };
-    cardEl?.addEventListener('click', flipCard);
-
-    container.querySelector('[data-action="flip"]')?.addEventListener('click', flipCard);
-
-    container.querySelectorAll('[data-rate]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        rateCurrent(btn.dataset.rate);
-      });
+  const candidates = [];
+  const seenIds = new Set([target.id]);
+  for (const item of pool) {
+    if (!item || !item.id || seenIds.has(item.id)) continue;
+    seenIds.add(item.id);
+    const engKey = normalizeSpell(item.english);
+    const nomKey = normalizeSpell(item.nom);
+    if (!engKey || !nomKey) continue;
+    if (seenEng.has(engKey) || seenNom.has(nomKey)) continue;
+    const rec = profile?.words?.[item.id];
+    const missWeight = (Number(rec?.missCount) || 0) * 2;
+    const sameLessonBonus = item.lessonId && target.lessonId && item.lessonId === target.lessonId ? 4 : 0;
+    const prefixBonus = String(item.id).split('_')[0] === String(target.id).split('_')[0] ? 4 : 0;
+    candidates.push({
+      item,
+      engKey,
+      nomKey,
+      weight: 1 + missWeight + Math.max(sameLessonBonus, prefixBonus),
     });
   }
 
-  function rateCurrent(rating) {
-    if (!session.flipped || session.queue.length === 0) return;
-    const current = session.queue.shift();
-    const prev = getCardState(getProfile(), current.entry.id, current.dir);
-    const next = scheduleCard(prev, rating);
-    onRateCard(current.entry.id, current.dir, next, rating);
-    ctx.onWordAttempt?.(current.entry.id, rating !== 'needs_work');
-
-    session.ratings[rating] = (session.ratings[rating] || 0) + 1;
-    if (rating === 'needs_work') {
-      const insertAt = Math.min(3, session.queue.length);
-      session.queue.splice(insertAt, 0, current);
-    } else {
-      session.completedCount += 1;
+  const picked = [];
+  const remaining = candidates.slice();
+  while (picked.length < count && remaining.length > 0) {
+    const totalWeight = remaining.reduce((sum, c) => sum + c.weight, 0);
+    let roll = Math.random() * totalWeight;
+    let idx = remaining.length - 1;
+    for (let i = 0; i < remaining.length; i++) {
+      roll -= remaining[i].weight;
+      if (roll <= 0) {
+        idx = i;
+        break;
+      }
     }
-    session.flipped = false;
-    render();
+    const chosen = remaining.splice(idx, 1)[0];
+    if (seenEng.has(chosen.engKey) || seenNom.has(chosen.nomKey)) continue;
+    seenEng.add(chosen.engKey);
+    seenNom.add(chosen.nomKey);
+    picked.push(chosen.item);
   }
 
-  function onKeyDown(e) {
-    if (destroyed) return false;
-    if (session.queue.length === 0) {
-      if (isEnterKey(e)) {
-        onSwitchMode('derivatives');
-        return true;
-      }
-      return false;
-    }
-    if (isSpaceKey(e)) {
-      session.flipped = !session.flipped;
-      render();
-      return true;
-    }
-    if (isEnterKey(e) && !session.flipped) {
-      session.flipped = true;
-      render();
-      return true;
-    }
-    if (session.flipped) {
-      const digit = getDigitIndex(e);
-      if (digit === 0) {
-        rateCurrent('needs_work');
-        return true;
-      }
-      if (digit === 1) {
-        rateCurrent('got_it');
-        return true;
-      }
-    }
-    return false;
-  }
-
-  const unregisterShortcut = registerDrillShortcut(onKeyDown);
-  render();
-
-  return () => {
-    destroyed = true;
-    unregisterShortcut();
-  };
+  return picked;
 }
 
 /* ==========================================================================
-   Mode 2: Form & Gender Builder (Tap-Only)
+   Form & Gender Distractor Generator (Same-Stem Swapped Latin Endings)
    ========================================================================== */
 
 const NOM_ENDINGS_STRIP = ['ium', 'ius', 'ens', 'io', 'er', 'es', 'is', 'us', 'um', 'a', 'o', 's'];
@@ -794,7 +639,6 @@ export function collectLessonEndings(entries, field, stripList, fallbackPool) {
       const { ending } = extractEndingFromWord(w, stripList);
       if (!ending) continue;
       const key = plainLower(ending);
-      // Skip consonant-only / cluster endings (like bare "s" or "tis") that attach awkwardly to arbitrary stems
       if (key === 's' || key === 'tis') continue;
       if (!seen.has(key)) {
         seen.add(key);
@@ -836,7 +680,6 @@ export function generateFormDistractors(entry, entries, field) {
     return true;
   };
 
-  // For genitives of stem-changing nouns, offer up to 1 false-regular form built from nominative stem
   if (isGen) {
     const nomWords = String(entry.nom ?? '').trim().normalize('NFC').split(/\s+/).filter(Boolean);
     if (nomWords.length === words.length && nomWords.length > 0) {
@@ -863,7 +706,6 @@ export function generateFormDistractors(entry, entries, field) {
     }
   }
 
-  // Final safety pass with unshuffled fallback pool if collision filters left fewer than 3
   if (distractors.length < 3) {
     for (const ending of fallbackPool) {
       if (distractors.length >= 3) break;
@@ -873,39 +715,6 @@ export function generateFormDistractors(entry, entries, field) {
   }
 
   return distractors.slice(0, 3);
-}
-
-function normalizeSpell(text) {
-  return stripDiacritics(String(text ?? '').normalize('NFC'))
-    .trim()
-    .replace(/\s+/g, ' ')
-    .toLowerCase();
-}
-
-export function createBuilderSession(entries) {
-  const ordered = shuffle(entries);
-  const questions = ordered.map((entry) => {
-    const nomDistractors = generateFormDistractors(entry, entries, 'nom');
-    const genDistractors = generateFormDistractors(entry, entries, 'gen');
-
-    return {
-      entry,
-      nomOptions: shuffle([entry.nom, ...nomDistractors]),
-      genOptions: shuffle([entry.gen, ...genDistractors]),
-      genderOptions: ['m', 'f', 'n'],
-    };
-  });
-
-  return {
-    questions,
-    index: 0,
-    correct: 0,
-    step: 'nom', // 'nom' | 'gen' | 'gender' | 'spell' | 'done'
-    stepWrongChoice: null,
-    stepMistakes: false,
-    spellInput: '',
-    spellError: null,
-  };
 }
 
 export function getBuilderStepsForEntry(entry) {
@@ -919,442 +728,226 @@ export function getBuilderStepsForEntry(entry) {
   return steps;
 }
 
-export function renderBuilderDrill(container, ctx) {
-  const { lesson, onComplete, onSwitchMode, onBackToMap } = ctx;
-  let session = createBuilderSession(lesson.entries);
+/* ==========================================================================
+   Shared Summary Card
+   ========================================================================== */
+
+function renderSummaryCard({
+  container,
+  title,
+  scoreText,
+  subtitle,
+  lessonSealedNow,
+  lessonAlreadySealed,
+  unlockedLessons = [],
+  unlockedCities = [],
+  cityName,
+  primaryLabel,
+  onPrimary,
+  secondaryLabel,
+  onSecondary,
+  onMap,
+}) {
+  const showSeal = lessonSealedNow || lessonAlreadySealed;
+  const unlockItems = [];
+  for (const l of unlockedLessons) unlockItems.push(`Lesson ${l.lessonNumber}: ${l.title}`);
+  for (const c of unlockedCities) unlockItems.push(`City Unlocked: ${c}`);
+  const unlockHtml = unlockItems.length
+    ? `<div class="summary-unlock-notice" data-testid="unlock-notice">
+         <strong>80% Mastery Reached!</strong> Unlocked ${unlockItems.map((u) => escapeHtml(u)).join(' · ')}
+       </div>`
+    : '';
+
+  container.innerHTML = `
+    <div class="marble-card marble-card--crimson summary-card" data-testid="drill-summary">
+      ${showSeal ? waxSealSvg('summary-seal') : ''}
+      <h2>${escapeHtml(title)}</h2>
+      <div class="summary-score">${escapeHtml(scoreText)}</div>
+      <p class="card-note">${escapeHtml(subtitle)}</p>
+      ${unlockHtml}
+      ${
+        lessonSealedNow
+          ? `<div class="summary-seal-notice">
+               Imperial Wax Seal earned! <strong>${escapeHtml(cityName)}</strong> has been stamped on your Empire Map.
+             </div>`
+          : lessonAlreadySealed
+            ? `<div class="summary-seal-notice">
+                 80%+ of this lesson is objectively mastered — it carries the Imperial Wax Seal.
+               </div>`
+            : ''
+      }
+      <div class="summary-actions">
+        ${primaryLabel ? `<button type="button" class="btn btn-primary" data-action="summary-primary">${escapeHtml(primaryLabel)} ${kbdHtml('Enter')}</button>` : ''}
+        ${secondaryLabel ? `<button type="button" class="btn btn-gold" data-action="summary-secondary">${escapeHtml(secondaryLabel)}</button>` : ''}
+        <button type="button" class="btn btn-slate" data-action="map">Return to Empire Map</button>
+      </div>
+    </div>
+  `;
+
+  container.querySelector('[data-action="summary-primary"]')?.addEventListener('click', onPrimary);
+  container.querySelector('[data-action="summary-secondary"]')?.addEventListener('click', onSecondary);
+  container.querySelector('[data-action="map"]')?.addEventListener('click', onMap);
+}
+
+/* ==========================================================================
+   Stage 1: Word Lesson (Introduction & English Derivatives as Mnemonics)
+   Does NOT credit mastery — marks words as Introduced ('new' -> 'learning').
+   ========================================================================== */
+
+export function renderWordLesson(container, ctx) {
+  const { lesson, getProfile, onIntroduceWord, onSwitchMode, onBackToMap } = ctx;
+  const unmasteredEntries = lesson.entries.filter((e) => !isWordMastered(getWordRecord(getProfile(), e.id)));
+  let filterMode = unmasteredEntries.length > 0 ? 'unmastered' : 'all';
+  let list = filterMode === 'unmastered' ? unmasteredEntries.slice() : lesson.entries.slice();
+  let index = 0;
   let destroyed = false;
 
-  const STEP_LABELS = {
-    nom: 'Nominative',
-    gen: 'Genitive',
-    gender: 'Gender',
-  };
+  function applyFilter(nextFilter) {
+    filterMode = nextFilter;
+    const latestUnmastered = lesson.entries.filter((e) => !isWordMastered(getWordRecord(getProfile(), e.id)));
+    list = nextFilter === 'unmastered' && latestUnmastered.length > 0 ? latestUnmastered : lesson.entries.slice();
+    index = 0;
+    render();
+  }
 
-  function getStepMeta(entry) {
-    const keys = getBuilderStepsForEntry(entry);
-    return keys.map((key, idx) => {
-      const nextKey = keys[idx + 1] || 'done';
-      const nextLabel = nextKey === 'done' ? 'Continue →' : `Continue to ${STEP_LABELS[nextKey]} →`;
-      return {
-        key,
-        num: idx + 1,
-        label: `${idx + 1}. ${STEP_LABELS[key]}`,
-        next: nextKey,
-        nextLabel,
-      };
-    });
+  function advance() {
+    const entry = list[index];
+    if (entry) onIntroduceWord?.(entry.id);
+    index += 1;
+    render();
+  }
+
+  function goPrev() {
+    if (index > 0) {
+      index -= 1;
+      render();
+    }
   }
 
   function render() {
     if (destroyed) return;
-    if (session.index >= session.questions.length) {
-      const result = onComplete({
-        mode: 'builder',
-        correct: session.correct,
-        total: session.questions.length,
-      });
-      const pct = Math.round((session.correct / session.questions.length) * 100);
+    if (index >= list.length) {
       renderSummaryCard({
         container,
-        title: 'Bene Factum! Form Builder Complete',
-        scoreText: `${session.correct} / ${session.questions.length} clean builds (${pct}%)`,
-        subtitle: 'You built each Latin form, stem, and gender step by step.',
-        lessonSealedNow: result?.sealedNow,
-        lessonAlreadySealed: result?.alreadySealed,
-        unlockedLessons: result?.unlockedLessons,
-        unlockedCities: result?.unlockedCities,
+        title: 'Lesson Preview Complete',
+        scoreText: `${list.length} ${list.length === 1 ? 'word' : 'words'} studied`,
+        subtitle: 'Previewing introduces each word and its memory bridges. Prove mastery next with Meaning Match, Tap → Type Recall, and Form drills.',
         cityName: lesson.city,
-        primaryLabel: 'Practice Again',
-        onPrimary: () => {
-          session = createBuilderSession(lesson.entries);
+        primaryLabel: 'Start Practice & Prove Mastery →',
+        onPrimary: () => onSwitchMode('practice'),
+        secondaryLabel: 'Review Lesson Again',
+        onSecondary: () => {
+          index = 0;
           render();
         },
-        nextModeLabel: 'Review Flashcards',
-        onNextMode: () => onSwitchMode('flashcards'),
         onMap: onBackToMap,
       });
       return;
     }
 
-    const q = session.questions[session.index];
-    const { entry } = q;
-    const stepMetaList = getStepMeta(entry);
-    const activeKeys = stepMetaList.map((s) => s.key);
-    const stepOrder = [...activeKeys, 'done'];
-    const stepIdx = stepOrder.indexOf(session.step);
-    const totalSteps = activeKeys.length;
-    const progressPct = Math.round(((session.index + Math.min(stepIdx, totalSteps) / totalSteps) / session.questions.length) * 100);
-    const currentMeta = stepMetaList.find((s) => s.key === session.step);
-    const reviewingWrong = session.stepWrongChoice !== null;
-    const hasGenStep = activeKeys.includes('gen');
-    const hasGenderStep = activeKeys.includes('gender');
-
-    const optionClass = (opt, target) => {
-      if (!reviewingWrong) return '';
-      if (opt === target) return 'is-correct';
-      if (session.stepWrongChoice === opt) return 'is-wrong';
-      return '';
-    };
-
-    const previewSlots = [];
-    if (stepIdx === 0) {
-      previewSlots.push(`<span class="preview-slot">${hasGenStep ? 'Nominative' : 'Latin Form'}</span>`);
-    } else {
-      previewSlots.push(`<span class="preview-slot is-solved latin-text">✓ ${escapeHtml(entry.nom)}</span>`);
-    }
-
-    if (hasGenStep) {
-      const genIdx = activeKeys.indexOf('gen');
-      previewSlots.push(
-        stepIdx > genIdx
-          ? `<span class="preview-slot is-solved latin-text">✓ ${escapeHtml(entry.gen)}</span>`
-          : `<span class="preview-slot">Genitive</span>`
-      );
-    } else if (entry.gen) {
-      previewSlots.push(`<span class="preview-slot is-solved latin-text">${escapeHtml(entry.gen)}</span>`);
-    }
-
-    if (hasGenderStep) {
-      const genderIdx = activeKeys.indexOf('gender');
-      previewSlots.push(
-        stepIdx > genderIdx
-          ? `<span class="preview-slot is-solved">${escapeHtml(`✓ ${genderLabel(entry.gender)}`)}</span>`
-          : `<span class="preview-slot">gender</span>`
-      );
-    } else if (genderLabel(entry.gender)) {
-      previewSlots.push(`<span class="preview-slot is-solved">${escapeHtml(genderLabel(entry.gender))}</span>`);
-    }
-
-    const stepsBarHtml = `
-      <div class="builder-steps-bar" aria-label="Word build progress">
-        ${stepMetaList.map((meta, i) => {
-          const isDone = stepIdx > i || session.step === 'done';
-          const isActive = session.step === meta.key;
-          return `<span class="builder-step-pill ${isDone ? 'is-done' : isActive ? 'is-active' : ''}">${isDone ? '✓ ' : ''}${escapeHtml(meta.label)}</span>`;
-        }).join('')}
-      </div>
-    `;
-
-    const fullEntryText = [entry.nom, entry.gen, genderLabel(entry.gender)].filter(Boolean).join(', ');
-    let bodyHtml = '';
-
-    if (session.step === 'nom') {
-      bodyHtml = `
-        <div class="builder-section">
-          <div class="builder-section-label">Step ${currentMeta.num} · Choose the ${hasGenStep ? 'Nominative Singular' : 'Latin Form'}</div>
-          <div class="choice-grid">
-            ${q.nomOptions
-              .map(
-                (opt, i) =>
-                  `<button type="button" class="choice-tile latin-text ${optionClass(opt, entry.nom)}" data-nom="${escapeHtml(opt)}" ${reviewingWrong ? 'disabled' : ''}>${kbdHtml(String(i + 1), 'kbd-badge--corner')}${escapeHtml(opt)}</button>`
-              )
-              .join('')}
-          </div>
-        </div>
-        ${
-          reviewingWrong
-            ? `<div class="feedback-banner feedback-banner--wrong" data-testid="step-feedback">
-                 <div class="feedback-title"><span>✕ Correct ${hasGenStep ? 'Nominative' : 'Form'}: <span class="latin-text">${escapeHtml(entry.nom)}</span></span></div>
-                 <form class="reinforce-form" data-testid="reinforce-form" novalidate>
-                   <p class="spell-prompt">Type <strong class="latin-text">${escapeHtml(entry.nom)}</strong> without accents to reinforce the proper ending:</p>
-                   <label for="builder-reinforce-input" class="sr-only">Type the correct Latin form without accents</label>
-                   <input id="builder-reinforce-input"
-                          class="spell-input latin-text"
-                          data-testid="reinforce-input"
-                          type="text"
-                          value="${escapeHtml(session.spellInput)}"
-                          placeholder="Type without accents..."
-                          autocomplete="off"
-                          autocorrect="off"
-                          autocapitalize="none"
-                          spellcheck="false">
-                   ${session.spellError ? `<div class="spell-error" role="alert">${escapeHtml(session.spellError)}</div>` : ''}
-                   <div class="spell-actions">
-                     <button type="submit" class="btn btn-primary" data-action="check-reinforce" style="min-width:190px;">Confirm Spelling ${kbdHtml('Enter')}</button>
-                     <button type="button" class="btn btn-ghost" data-action="skip-reinforce">Skip</button>
-                   </div>
-                 </form>
-               </div>`
-            : ''
-        }
-      `;
-    } else if (session.step === 'gen') {
-      bodyHtml = `
-        <div class="builder-section">
-          <div class="builder-section-label">Step ${currentMeta.num} · Choose the Genitive Singular</div>
-          <div class="choice-grid">
-            ${q.genOptions
-              .map(
-                (opt, i) =>
-                  `<button type="button" class="choice-tile latin-text ${optionClass(opt, entry.gen)}" data-gen="${escapeHtml(opt)}" ${reviewingWrong ? 'disabled' : ''}>${kbdHtml(String(i + 1), 'kbd-badge--corner')}${escapeHtml(opt)}</button>`
-              )
-              .join('')}
-          </div>
-        </div>
-        ${
-          reviewingWrong
-            ? `<div class="feedback-banner feedback-banner--wrong" data-testid="step-feedback">
-                 <div class="feedback-title"><span>✕ Correct Genitive: <span class="latin-text">${escapeHtml(entry.gen)}</span></span></div>
-                 <form class="reinforce-form" data-testid="reinforce-form" novalidate>
-                   <p class="spell-prompt">Type <strong class="latin-text">${escapeHtml(entry.gen)}</strong> without accents to reinforce the genitive ending:</p>
-                   <label for="builder-reinforce-input" class="sr-only">Type the correct Latin genitive without accents</label>
-                   <input id="builder-reinforce-input"
-                          class="spell-input latin-text"
-                          data-testid="reinforce-input"
-                          type="text"
-                          value="${escapeHtml(session.spellInput)}"
-                          placeholder="Type without accents..."
-                          autocomplete="off"
-                          autocorrect="off"
-                          autocapitalize="none"
-                          spellcheck="false">
-                   ${session.spellError ? `<div class="spell-error" role="alert">${escapeHtml(session.spellError)}</div>` : ''}
-                   <div class="spell-actions">
-                     <button type="submit" class="btn btn-primary" data-action="check-reinforce" style="min-width:190px;">Confirm Spelling ${kbdHtml('Enter')}</button>
-                     <button type="button" class="btn btn-ghost" data-action="skip-reinforce">Skip</button>
-                   </div>
-                 </form>
-               </div>`
-            : ''
-        }
-      `;
-    } else if (session.step === 'gender') {
-      bodyHtml = `
-        <div class="builder-section">
-          <div class="builder-section-label">Step ${currentMeta.num} · Choose the Gender</div>
-          <div class="choice-grid choice-grid--gender">
-            ${q.genderOptions
-              .map(
-                (opt, i) =>
-                  `<button type="button" class="choice-tile ${optionClass(opt, entry.gender)}" data-gender="${opt}" ${reviewingWrong ? 'disabled' : ''}>
-                     ${kbdHtml(String(i + 1), 'kbd-badge--corner')}
-                     ${escapeHtml(genderLabel(opt))}
-                     <span class="gender-choice-sub">${escapeHtml(genderFullName(opt))}</span>
-                   </button>`
-              )
-              .join('')}
-          </div>
-        </div>
-        ${
-          reviewingWrong
-            ? `<div class="feedback-banner feedback-banner--wrong" data-testid="step-feedback">
-                 <div class="feedback-title"><span>✕ Correct Gender: ${escapeHtml(genderLabel(entry.gender))} (${escapeHtml(genderFullName(entry.gender))})</span></div>
-                 <div class="feedback-body">Remember: <strong class="latin-text">${escapeHtml(fullEntryText)}</strong>.</div>
-               </div>
-               <div class="drill-footer-actions">
-                 <button type="button" class="btn btn-primary" data-action="continue-step" style="min-width:210px;">${escapeHtml(currentMeta.nextLabel)} ${kbdHtml('Enter')}</button>
-               </div>`
-            : ''
-        }
-      `;
-    } else {
-      bodyHtml = `
-        <div class="feedback-banner ${session.stepMistakes ? 'feedback-banner--review' : 'feedback-banner--correct'}" data-testid="builder-feedback">
-          <div class="feedback-title">
-            <span>${session.stepMistakes ? '✓ Word Completed — Review the Form' : '✓ Exact Form!'}</span>
-            <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
-          </div>
-          <div class="feedback-body">
-            <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}
-            ${entry.note ? `<br><span style="color:var(--ink-muted)">${escapeHtml(entry.note)}</span>` : ''}
-            ${
-              entry.derivatives?.length
-                ? `<div class="derivatives-row" style="justify-content:flex-start;margin-top:8px;">${entry.derivatives
-                    .map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`)
-                    .join('')}</div>`
-                : ''
-            }
-          </div>
-        </div>
-        <div class="drill-footer-actions">
-          <button type="button" class="btn btn-primary" data-action="next" style="min-width:210px;">${session.index + 1 >= session.questions.length ? 'Finish Drill' : 'Next Word →'} ${kbdHtml('Enter')}</button>
-        </div>
-      `;
-    }
+    const entry = list[index];
+    const rec = getWordRecord(getProfile(), entry.id);
+    const hasGen = Boolean(entry.gen && entry.gen !== 'indecl.');
+    const speakPhrase = hasGen ? `${entry.nom}, ${entry.gen}` : entry.nom;
+    const badge = genderBadgeHtml(entry.gender);
+    const progressPct = Math.round(((index + 1) / list.length) * 100);
+    const unmasteredNow = lesson.entries.filter((e) => !isWordMastered(getWordRecord(getProfile(), e.id))).length;
+    const statusText =
+      rec.state === 'mastered'
+        ? 'Mastered'
+        : isWordProblem(rec)
+          ? 'Trouble Spot'
+          : rec.state === 'learning'
+            ? 'Learning'
+            : 'New Word';
 
     container.innerHTML = `
+      <div class="drill-controls-row">
+        <div class="segmented" role="group" aria-label="Word lesson filter">
+          <button type="button" data-lesson-filter="unmastered" class="${filterMode === 'unmastered' ? 'is-active' : ''}" ${unmasteredNow === 0 ? 'disabled' : ''}>Unmastered (${unmasteredNow})</button>
+          <button type="button" data-lesson-filter="all" class="${filterMode === 'all' ? 'is-active' : ''}">All (${lesson.entries.length})</button>
+        </div>
+        <span class="lesson-study-notice">Study aid · does not count toward mastery</span>
+      </div>
+
       <div class="drill-progress-bar">
         <div class="drill-progress-meta">
-          <span>Word ${session.index + 1} of ${session.questions.length}</span>
-          <span>Clean builds: ${session.correct}</span>
+          <span>Word ${index + 1} of ${list.length}</span>
+          <span>${escapeHtml(statusText)}</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" style="width:${progressPct}%"></div>
         </div>
       </div>
 
-      <div class="marble-card marble-card--slate">
-        ${stepsBarHtml}
-        <div class="builder-prompt-card">
-          <div class="builder-kicker">Build the Latin Dictionary Entry</div>
-          <div class="builder-english">${escapeHtml(entry.english)}</div>
-          <div class="builder-preview" aria-live="polite">
-            ${previewSlots.join(', ')}
-          </div>
+      <div class="marble-card marble-card--gold lesson-word-card" data-testid="word-lesson-card">
+        <div class="lesson-card-head">
+          <span class="card-direction-pill lesson-pill-inline">Word Lesson · ${escapeHtml(statusText)}</span>
+          <button type="button" class="btn-audio" data-action="speak" aria-label="Read Latin aloud">🔊 Read Aloud</button>
         </div>
 
-        ${bodyHtml}
+        <div class="lesson-word-main">
+          <div class="lesson-latin latin-text">${escapeHtml(entry.nom)}</div>
+          ${
+            entry.gen || badge
+              ? `<div class="lesson-gen-row latin-text">
+                   ${entry.gen ? `<span>${escapeHtml(entry.gen)}</span>` : ''}
+                   ${badge}
+                   ${genderFullName(entry.gender) ? `<span class="gender-choice-sub">${escapeHtml(genderFullName(entry.gender))}</span>` : ''}
+                 </div>`
+              : ''
+          }
+          <div class="lesson-english">${escapeHtml(entry.english)}</div>
+        </div>
+
+        ${mnemonicHtml(entry)}
+
+        ${entry.note ? `<p class="lesson-stem-note">${escapeHtml(entry.note)}</p>` : ''}
+
+        <div class="lesson-skill-row">
+          <span class="lesson-skill-caption">Mastery evidence:</span>
+          ${skillDotsHtml(rec)}
+        </div>
+
+        <div class="lesson-card-actions">
+          ${index > 0 ? `<button type="button" class="btn btn-ghost" data-action="prev">← Previous</button>` : ''}
+          <button type="button" class="btn btn-primary" data-action="next" style="min-width:230px;">${index + 1 >= list.length ? 'Finish Lesson & Practice' : 'Mark Studied & Next →'} ${kbdHtml('Enter')}</button>
+        </div>
       </div>
     `;
 
-    // Wire choice buttons for current step
-    container.querySelectorAll('[data-nom]').forEach((btn) => {
-      btn.addEventListener('click', () => handleChoice('nom', btn.dataset.nom, entry.nom, currentMeta.next, entry));
-    });
-    container.querySelectorAll('[data-gen]').forEach((btn) => {
-      btn.addEventListener('click', () => handleChoice('gen', btn.dataset.gen, entry.gen, currentMeta.next, entry));
-    });
-    container.querySelectorAll('[data-gender]').forEach((btn) => {
-      btn.addEventListener('click', () => handleChoice('gender', btn.dataset.gender, entry.gender, currentMeta.next, entry));
-    });
-
-    container.querySelector('[data-action="continue-step"]')?.addEventListener('click', () => {
-      if (!currentMeta) return;
-      advanceToStep(currentMeta.next, entry);
-    });
-
-    const reinforceForm = container.querySelector('[data-testid="reinforce-form"]');
-    const reinforceInput = container.querySelector('[data-testid="reinforce-input"]');
-    if (reinforceInput) {
-      reinforceInput.addEventListener('input', () => {
-        session.spellInput = reinforceInput.value;
+    container.querySelectorAll('[data-lesson-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.blur();
+        applyFilter(btn.dataset.lessonFilter);
       });
-      setTimeout(() => {
-        if (destroyed || !reinforceInput.isConnected) return;
-        reinforceInput.focus();
-        const len = reinforceInput.value.length;
-        try {
-          reinforceInput.setSelectionRange(len, len);
-        } catch {
-          // Ignore selection errors on unsupported input states
-        }
-      }, 0);
-    }
-
-    reinforceForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!currentMeta) return;
-      const expected = session.step === 'gen' ? entry.gen : entry.nom;
-      const value = reinforceInput ? reinforceInput.value : session.spellInput;
-      session.spellInput = value;
-      if (normalizeSpell(value) === normalizeSpell(expected)) {
-        advanceToStep(currentMeta.next, entry);
-      } else {
-        session.spellError = `Not quite — type "${stripDiacritics(expected)}" (no accents needed).`;
-        render();
-      }
     });
 
-    container.querySelector('[data-action="skip-reinforce"]')?.addEventListener('click', () => {
-      if (!currentMeta) return;
-      advanceToStep(currentMeta.next, entry);
-    });
-
-    container.querySelector('[data-action="next"]')?.addEventListener('click', nextWord);
     container.querySelector('[data-action="speak"]')?.addEventListener('click', (e) => {
       e.currentTarget.blur();
-      speakLatin(entry.gen && entry.gen !== 'indecl.' ? `${entry.nom}, ${entry.gen}` : entry.nom);
+      speakLatin(speakPhrase);
     });
-  }
 
-  function advanceToStep(nextStep, entry) {
-    session.step = nextStep;
-    session.stepWrongChoice = null;
-    session.spellInput = '';
-    session.spellError = null;
-    if (nextStep === 'done') {
-      if (!session.stepMistakes) session.correct += 1;
-      ctx.onWordAttempt?.(entry.id, !session.stepMistakes);
-    }
-    render();
-  }
-
-  function handleChoice(stepKey, chosen, target, nextStep, entry) {
-    if (session.step !== stepKey || session.stepWrongChoice !== null) return;
-    if (chosen === target) {
-      advanceToStep(nextStep, entry);
-    } else {
-      session.stepWrongChoice = chosen;
-      session.stepMistakes = true;
-      session.spellInput = '';
-      session.spellError = null;
-      render();
-    }
-  }
-
-  function nextWord() {
-    session.index += 1;
-    session.step = 'nom';
-    session.stepWrongChoice = null;
-    session.stepMistakes = false;
-    session.spellInput = '';
-    session.spellError = null;
-    render();
+    container.querySelector('[data-action="prev"]')?.addEventListener('click', goPrev);
+    container.querySelector('[data-action="next"]')?.addEventListener('click', advance);
   }
 
   function onKeyDown(e) {
     if (destroyed) return false;
-    if (session.index >= session.questions.length) {
+    if (index >= list.length) {
       if (isEnterKey(e)) {
-        onSwitchMode('flashcards');
+        onSwitchMode('practice');
         return true;
       }
       return false;
     }
-    const q = session.questions[session.index];
-    const { entry } = q;
-    const meta = getStepMeta(entry).find((s) => s.key === session.step);
-
-    if (session.step === 'done' && (isEnterKey(e) || isSpaceKey(e))) {
-      nextWord();
+    if (isEnterKey(e) || isSpaceKey(e)) {
+      advance();
       return true;
     }
-
-    if (session.stepWrongChoice !== null) {
-      if (session.step === 'gender' && meta && (isEnterKey(e) || isSpaceKey(e))) {
-        advanceToStep(meta.next, entry);
-        return true;
-      }
-      if ((session.step === 'nom' || session.step === 'gen') && isEnterKey(e)) {
-        const reinforceInput = container.querySelector('[data-testid="reinforce-input"]');
-        const reinforceForm = container.querySelector('[data-testid="reinforce-form"]');
-        if (reinforceInput && reinforceInput.value.trim().length > 0 && reinforceForm) {
-          if (typeof reinforceForm.requestSubmit === 'function') {
-            reinforceForm.requestSubmit();
-          } else {
-            reinforceForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-          }
-          return true;
-        }
-        if (reinforceInput) {
-          reinforceInput.focus();
-          return true;
-        }
-      }
-      return false;
-    }
-
-    if (!meta) return false;
-
-    const digit = getDigitIndex(e);
-    if (session.step === 'nom' && digit >= 0 && digit < q.nomOptions.length) {
-      handleChoice('nom', q.nomOptions[digit], entry.nom, meta.next, entry);
+    if (e.key === 'ArrowLeft' && index > 0) {
+      goPrev();
       return true;
-    }
-    if (session.step === 'gen' && digit >= 0 && digit < q.genOptions.length) {
-      handleChoice('gen', q.genOptions[digit], entry.gen, meta.next, entry);
-      return true;
-    }
-    if (session.step === 'gender') {
-      const genderKey = getGenderKey(e);
-      if (digit >= 0 && digit < q.genderOptions.length) {
-        handleChoice('gender', q.genderOptions[digit], entry.gender, meta.next, entry);
-        return true;
-      }
-      if (genderKey) {
-        handleChoice('gender', genderKey, entry.gender, meta.next, entry);
-        return true;
-      }
     }
     return false;
   }
@@ -1369,229 +962,1122 @@ export function renderBuilderDrill(container, ctx) {
 }
 
 /* ==========================================================================
-   Mode 3: Derivative Bridge
+   Stage 2: Objective Practice & Mastery Engine
+   Powers Lesson Practice (Auto / Meaning / Recall / Form), Daily Drill (10),
+   and Problem Areas Workout.
    ========================================================================== */
 
-export function createDerivativeSession(entries) {
-  const eligible = entries.filter((e) => Array.isArray(e.derivatives) && e.derivatives.length > 0);
-  const questions = shuffle(eligible).map((entry) => {
-    const chosen = entry.derivatives[Math.floor(Math.random() * entry.derivatives.length)];
-    const chosenLower = chosen.toLowerCase();
+export function renderPracticeDrill(container, ctx) {
+  const {
+    items,
+    distractorPool,
+    sessionKind = 'lesson', // 'lesson' | 'daily' | 'problems'
+    sessionTitle = 'Practice',
+    cityName = 'Roma',
+    initialFocusMode = 'auto',
+    getProfile,
+    onIntroduceWord,
+    onClearRemediation,
+    onRecordSkill,
+    onComplete,
+    onContinueMore,
+    hasMoreDaily = false,
+    onSwitchMode,
+    onBackToMap,
+  } = ctx;
 
-    // Ensure distractors do not share the chosen derivative
-    const distractorPool = shuffle(
-      entries.filter(
-        (other) =>
-          other.id !== entry.id &&
-          !(other.derivatives || []).some((d) => d.toLowerCase() === chosenLower)
-      )
-    );
-    const distractors = distractorPool.slice(0, 3);
-
-    return {
-      entry,
-      derivative: chosen,
-      options: shuffle([entry, ...distractors]),
-    };
-  });
-
-  return {
-    questions,
-    index: 0,
-    correct: 0,
-    selectedId: null,
-    checked: false,
-    lastWasCorrect: false,
-  };
-}
-
-export function renderDerivativeDrill(container, ctx) {
-  const { lesson, onComplete, onSwitchMode, onBackToMap } = ctx;
-  let session = createDerivativeSession(lesson.entries);
+  let focusMode = sessionKind === 'lesson' ? initialFocusMode : 'auto';
+  let queue = [];
+  let initialTotal = 0;
+  let completedCount = 0;
+  let cleanCount = 0;
+  let missTotal = 0;
+  let masteredInSession = 0;
+  let active = null; // { item, skill, phase, ... }
   let destroyed = false;
+
+  const STEP_LABELS = {
+    nom: 'Nominative',
+    gen: 'Genitive',
+    gender: 'Gender',
+  };
+
+  function buildQueueForMode() {
+    if (sessionKind !== 'lesson') {
+      queue = items.slice();
+    } else {
+      const profile = getProfile();
+      const unmastered = [];
+      const mastered = [];
+      for (const item of items) {
+        const rec = getWordRecord(profile, item.entry.id);
+        if (isWordMastered(rec)) mastered.push(item);
+        else unmastered.push(item);
+      }
+      // Prioritize unmastered words first when practicing a lesson
+      const base = focusMode === 'auto'
+        ? [...shuffle(unmastered), ...shuffle(mastered)].slice(0, unmastered.length > 0 ? unmastered.length : items.length)
+        : shuffle(items);
+      queue = base;
+    }
+    initialTotal = queue.length;
+    completedCount = 0;
+    cleanCount = 0;
+    missTotal = 0;
+    masteredInSession = 0;
+    active = null;
+    loadNextActive();
+  }
+
+  function prepareActiveForItem(item) {
+    const profile = getProfile();
+    const rec = getWordRecord(profile, item.entry.id);
+    const skill = pickSkillForWord(rec, focusMode);
+    const { entry } = item;
+
+    if (skill === 'meaning') {
+      const distractors = selectWordDistractors(entry, distractorPool, profile, 3);
+      return {
+        item,
+        skill,
+        options: shuffle([entry, ...distractors]),
+        selectedId: null,
+        checked: false,
+        lastCorrect: false,
+      };
+    }
+
+    if (skill === 'recall_tap') {
+      const distractors = selectWordDistractors(entry, distractorPool, profile, 3);
+      return {
+        item,
+        skill,
+        options: shuffle([entry, ...distractors]),
+        selectedId: null,
+        checked: false,
+        lastCorrect: false,
+        needsReinforce: false,
+        spellInput: '',
+        spellError: null,
+      };
+    }
+
+    if (skill === 'recall_type') {
+      return {
+        item,
+        skill,
+        input: '',
+        hintUsed: false,
+        revealed: false,
+        checked: false,
+        outcome: null, // 'correct' | 'hinted' | 'wrong'
+        needsReinforce: false,
+        spellInput: '',
+        spellError: null,
+      };
+    }
+
+    if (skill === 'form') {
+      const nomDistractors = generateFormDistractors(entry, distractorPool, 'nom');
+      const genDistractors = generateFormDistractors(entry, distractorPool, 'gen');
+      return {
+        item,
+        skill,
+        nomOptions: shuffle([entry.nom, ...nomDistractors]),
+        genOptions: shuffle([entry.gen, ...genDistractors]),
+        genderOptions: ['m', 'f', 'n'],
+        step: 'nom',
+        stepWrongChoice: null,
+        stepMistakes: false,
+        spellInput: '',
+        spellError: null,
+      };
+    }
+
+    // 'learn' or 'remediate'
+    return {
+      item,
+      skill,
+    };
+  }
+
+  function loadNextActive() {
+    if (queue.length === 0) {
+      active = null;
+      return;
+    }
+    const nextItem = queue.shift();
+    active = prepareActiveForItem(nextItem);
+  }
+
+  function requeueItem(item, offset = 2) {
+    const insertAt = Math.min(offset, queue.length);
+    queue.splice(insertAt, 0, item);
+  }
+
+  function finishCurrentItem({ advanceCount = true, isClean = true, becameMastered = false } = {}) {
+    if (becameMastered) masteredInSession += 1;
+    if (advanceCount) {
+      completedCount += 1;
+      if (isClean) cleanCount += 1;
+    }
+    loadNextActive();
+    render();
+  }
+
+  function getBuilderStepMeta(entry) {
+    const keys = getBuilderStepsForEntry(entry);
+    return keys.map((key, idx) => {
+      const nextKey = keys[idx + 1] || 'done';
+      const nextLabel = nextKey === 'done' ? 'Continue →' : `Continue to ${STEP_LABELS[nextKey]} →`;
+      return {
+        key,
+        num: idx + 1,
+        label: `${idx + 1}. ${STEP_LABELS[key]}`,
+        next: nextKey,
+        nextLabel,
+      };
+    });
+  }
+
+  function recordOutcome(entryId, skill, isCorrect) {
+    const result = onRecordSkill?.(entryId, skill, isCorrect) || { becameMastered: false };
+    if (isCorrect) {
+      if (result.becameMastered) masteredInSession += 1;
+    } else {
+      missTotal += 1;
+    }
+    return result;
+  }
+
+  function renderModeTabs() {
+    if (sessionKind !== 'lesson') return '';
+    const modes = [
+      { id: 'auto', label: 'Auto-Rotate' },
+      { id: 'meaning', label: 'Meaning (LA→EN)' },
+      { id: 'recall', label: 'Recall (EN→LA)' },
+      { id: 'form', label: 'Form & Gender' },
+    ];
+    return `
+      <div class="drill-controls-row">
+        <div class="segmented" role="group" aria-label="Practice skill filter">
+          ${modes
+            .map(
+              (m) =>
+                `<button type="button" data-focus-mode="${m.id}" class="${focusMode === m.id ? 'is-active' : ''}">${escapeHtml(m.label)}</button>`
+            )
+            .join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMetaRow(item, skill, rec) {
+    const lessonTag =
+      sessionKind !== 'lesson' && item.lessonMeta
+        ? `<span class="skill-meta-lesson">L${item.lessonMeta.lessonNumber} · ${escapeHtml(item.lessonMeta.title)}</span>`
+        : '';
+    const troubleBadge = isWordProblem(rec)
+      ? `<span class="stage-pill-tag stage-pill-tag--problem">Problem Area</span>`
+      : '';
+    const stageBadge =
+      skill === 'recall_tap'
+        ? `<span class="stage-pill-tag stage-pill-tag--slate">Stage 1 of 2 · Tap</span>`
+        : skill === 'recall_type'
+          ? `<span class="stage-pill-tag stage-pill-tag--gold">Stage 2 of 2 · Type to Master</span>`
+          : skill === 'remediate'
+            ? `<span class="stage-pill-tag stage-pill-tag--problem">Refresher After 2 Misses</span>`
+            : '';
+    return `
+      <div class="practice-card-meta">
+        <span class="card-direction-pill lesson-pill-inline">${escapeHtml(skillLabel(skill))}</span>
+        ${stageBadge}
+        ${troubleBadge}
+        ${lessonTag}
+      </div>
+    `;
+  }
+
+  function renderSummary() {
+    const totalChecks = cleanCount + missTotal;
+    const pct = totalChecks > 0 ? Math.round((cleanCount / totalChecks) * 100) : 100;
+    const result = onComplete?.({
+      kind: sessionKind,
+      completed: completedCount,
+      clean: cleanCount,
+      misses: missTotal,
+      masteredInSession,
+    });
+
+    const summaryTitle =
+      sessionKind === 'daily'
+        ? 'Daily Drill Complete!'
+        : sessionKind === 'problems'
+          ? 'Problem Areas Workout Complete!'
+          : 'Practice Round Complete!';
+    const subtitle =
+      masteredInSession > 0
+        ? `You proved ${masteredInSession} newly mastered ${masteredInSession === 1 ? 'word' : 'words'} with objective answers.`
+        : 'Every clean answer advances your mastery streaks and spaced-review intervals.';
+
+    const primaryLabel =
+      sessionKind === 'daily' && hasMoreDaily
+        ? 'Continue Another 10 →'
+        : sessionKind === 'lesson'
+          ? 'Practice Another Round'
+          : 'Run Another Session';
+    const onPrimary =
+      sessionKind === 'daily' && hasMoreDaily && typeof onContinueMore === 'function'
+        ? onContinueMore
+        : () => {
+            buildQueueForMode();
+            render();
+          };
+    const secondaryLabel = sessionKind === 'lesson' ? 'Open Word Lesson' : null;
+    const onSecondary = sessionKind === 'lesson' ? () => onSwitchMode?.('learn') : null;
+
+    renderSummaryCard({
+      container,
+      title: summaryTitle,
+      scoreText: `${cleanCount} clean · ${missTotal} missed (${pct}%)`,
+      subtitle,
+      lessonSealedNow: result?.sealedNow,
+      lessonAlreadySealed: result?.alreadySealed,
+      unlockedLessons: result?.unlockedLessons,
+      unlockedCities: result?.unlockedCities,
+      cityName,
+      primaryLabel,
+      onPrimary,
+      secondaryLabel,
+      onSecondary,
+      onMap: onBackToMap,
+    });
+  }
 
   function render() {
     if (destroyed) return;
-    if (session.questions.length === 0) {
-      const result = onComplete({
-        mode: 'derivatives',
-        correct: 0,
-        total: 0,
-      });
-      renderSummaryCard({
-        container,
-        title: 'No Derivatives Listed for This Lesson',
-        scoreText: 'Derivative Bridge marked complete',
-        subtitle: 'Continue straight to the Form & Gender Builder to practice spellings and endings.',
-        lessonSealedNow: result?.sealedNow,
-        lessonAlreadySealed: result?.alreadySealed,
-        cityName: lesson.city,
-        primaryLabel: 'Check Again',
-        onPrimary: () => {
-          session = createDerivativeSession(lesson.entries);
-          render();
-        },
-        nextModeLabel: 'Next: Form & Gender Builder →',
-        onNextMode: () => onSwitchMode('builder'),
-        onMap: onBackToMap,
-      });
+    if (!active) {
+      renderSummary();
       return;
     }
 
-    if (session.index >= session.questions.length) {
-      const result = onComplete({
-        mode: 'derivatives',
-        correct: session.correct,
-        total: session.questions.length,
-      });
-      const pct = session.questions.length
-        ? Math.round((session.correct / session.questions.length) * 100)
-        : 100;
-      renderSummaryCard({
-        container,
-        title: 'Eximie! Derivative Bridge Complete',
-        scoreText: `${session.correct} / ${session.questions.length} roots matched (${pct}%)`,
-        subtitle: 'You bridged English vocabulary directly back to its classical Latin stems.',
-        lessonSealedNow: result?.sealedNow,
-        lessonAlreadySealed: result?.alreadySealed,
-        unlockedLessons: result?.unlockedLessons,
-        unlockedCities: result?.unlockedCities,
-        cityName: lesson.city,
-        primaryLabel: 'Run Bridge Again',
-        onPrimary: () => {
-          session = createDerivativeSession(lesson.entries);
-          render();
-        },
-        nextModeLabel: 'Next: Form & Gender Builder →',
-        onNextMode: () => onSwitchMode('builder'),
-        onMap: onBackToMap,
-      });
-      return;
+    const { item, skill } = active;
+    const { entry } = item;
+    const profile = getProfile();
+    const rec = getWordRecord(profile, entry.id);
+    const hasGen = Boolean(entry.gen && entry.gen !== 'indecl.');
+    const speakPhrase = hasGen ? `${entry.nom}, ${entry.gen}` : entry.nom;
+    const badge = genderBadgeHtml(entry.gender);
+    const fullEntryText = [entry.nom, entry.gen, genderLabel(entry.gender)].filter(Boolean).join(', ');
+    const progressPct = initialTotal > 0 ? Math.min(100, Math.round((completedCount / initialTotal) * 100)) : 0;
+    const currentDisplay = Math.min(completedCount + 1, Math.max(initialTotal, completedCount + 1));
+
+    let bodyHtml = '';
+
+    if (skill === 'learn' || skill === 'remediate') {
+      const isRem = skill === 'remediate';
+      bodyHtml = `
+        <div class="marble-card ${isRem ? 'marble-card--crimson' : 'marble-card--gold'} lesson-word-card" data-testid="${isRem ? 'remediate-card' : 'intro-card'}">
+          <div class="lesson-card-head">
+            ${renderMetaRow(item, skill, rec)}
+            <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
+          </div>
+          <div class="lesson-word-main">
+            <div class="lesson-latin latin-text">${escapeHtml(entry.nom)}</div>
+            ${
+              entry.gen || badge
+                ? `<div class="lesson-gen-row latin-text">
+                     ${entry.gen ? `<span>${escapeHtml(entry.gen)}</span>` : ''}
+                     ${badge}
+                     ${genderFullName(entry.gender) ? `<span class="gender-choice-sub">${escapeHtml(genderFullName(entry.gender))}</span>` : ''}
+                   </div>`
+                : ''
+            }
+            <div class="lesson-english">${escapeHtml(entry.english)}</div>
+          </div>
+          ${mnemonicHtml(entry, isRem ? 'Memory Hook — Lock It In' : 'Memory Bridge (English Derivatives)')}
+          ${entry.note ? `<p class="lesson-stem-note">${escapeHtml(entry.note)}</p>` : ''}
+          <div class="lesson-card-actions">
+            <button type="button" class="btn btn-primary" data-action="ready-practice" style="min-width:230px;">${isRem ? 'Got It — Try Again →' : 'Ready to Practice →'} ${kbdHtml('Enter')}</button>
+          </div>
+        </div>
+      `;
+    } else if (skill === 'meaning') {
+      const optClass = (opt) => {
+        if (!active.checked) return '';
+        if (opt.id === entry.id) return 'is-correct';
+        if (active.selectedId === opt.id) return 'is-wrong';
+        return '';
+      };
+
+      bodyHtml = `
+        <div class="marble-card" data-testid="meaning-card">
+          <div class="lesson-card-head">
+            ${renderMetaRow(item, skill, rec)}
+            <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
+          </div>
+          <div class="builder-prompt-card">
+            <div class="builder-kicker">Choose the Correct English Meaning</div>
+            <div class="lesson-latin latin-text">${escapeHtml(entry.nom)}</div>
+            ${
+              entry.gen || badge
+                ? `<div class="lesson-gen-row latin-text" style="margin-top:4px;">
+                     ${entry.gen ? `<span>${escapeHtml(entry.gen)}</span>` : ''}
+                     ${badge}
+                   </div>`
+                : ''
+            }
+          </div>
+
+          <div class="choice-grid">
+            ${active.options
+              .map(
+                (opt, i) =>
+                  `<button type="button" class="choice-tile ${optClass(opt)}" data-meaning-id="${escapeHtml(opt.id)}" ${active.checked ? 'disabled' : ''}>${kbdHtml(String(i + 1), 'kbd-badge--corner')}${escapeHtml(opt.english)}</button>`
+              )
+              .join('')}
+          </div>
+
+          ${
+            active.checked
+              ? `<div class="feedback-banner ${active.lastCorrect ? 'feedback-banner--correct' : 'feedback-banner--wrong'}" data-testid="practice-feedback">
+                   <div class="feedback-title">
+                     <span>${active.lastCorrect ? '✓ Correct Meaning!' : `✕ Not Quite — "${escapeHtml(entry.english)}"`}</span>
+                     <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
+                   </div>
+                   <div class="feedback-body">
+                     <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}
+                     ${entry.note ? `<br><span style="color:var(--ink-muted)">${escapeHtml(entry.note)}</span>` : ''}
+                     ${mnemonicHtml(entry)}
+                   </div>
+                 </div>
+                 <div class="drill-footer-actions">
+                   <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">${queue.length === 0 ? 'Finish Session' : 'Next Word →'} ${kbdHtml('Enter')}</button>
+                 </div>`
+              : ''
+          }
+        </div>
+      `;
+    } else if (skill === 'recall_tap') {
+      const optClass = (opt) => {
+        if (!active.checked) return '';
+        if (opt.id === entry.id) return 'is-correct';
+        if (active.selectedId === opt.id) return 'is-wrong';
+        return '';
+      };
+
+      bodyHtml = `
+        <div class="marble-card marble-card--slate" data-testid="recall-tap-card">
+          ${renderMetaRow(item, skill, rec)}
+          <div class="builder-prompt-card">
+            <div class="builder-kicker">Choose the Matching Latin Word</div>
+            <div class="builder-english">${escapeHtml(entry.english)}</div>
+          </div>
+
+          <div class="choice-grid">
+            ${active.options
+              .map(
+                (opt, i) =>
+                  `<button type="button" class="choice-tile latin-text ${optClass(opt)}" data-recall-id="${escapeHtml(opt.id)}" ${active.checked ? 'disabled' : ''}>${kbdHtml(String(i + 1), 'kbd-badge--corner')}${escapeHtml(opt.nom)}</button>`
+              )
+              .join('')}
+          </div>
+
+          ${
+            active.checked && active.lastCorrect
+              ? `<div class="feedback-banner feedback-banner--correct" data-testid="practice-feedback">
+                   <div class="feedback-title">
+                     <span>✓ Stage 1 Cleared — Typed Recall Unlocked!</span>
+                     <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
+                   </div>
+                   <div class="feedback-body">
+                     <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}
+                     ${mnemonicHtml(entry)}
+                   </div>
+                 </div>
+                 <div class="drill-footer-actions">
+                   <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">${queue.length === 0 ? 'Finish Session' : 'Next Word →'} ${kbdHtml('Enter')}</button>
+                 </div>`
+              : active.checked && !active.lastCorrect
+                ? `<div class="feedback-banner feedback-banner--wrong" data-testid="practice-feedback">
+                     <div class="feedback-title">
+                       <span>✕ Correct Answer: <span class="latin-text">${escapeHtml(entry.nom)}</span></span>
+                       <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
+                     </div>
+                     <div class="feedback-body">
+                       <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}
+                       ${mnemonicHtml(entry)}
+                     </div>
+                     <form class="reinforce-form" data-testid="reinforce-form" novalidate>
+                       <p class="spell-prompt">Type <strong class="latin-text">${escapeHtml(entry.nom)}</strong> without accents to reinforce it:</p>
+                       <label for="practice-reinforce-input" class="sr-only">Type the correct Latin word without accents</label>
+                       <input id="practice-reinforce-input" class="spell-input latin-text" data-testid="reinforce-input" type="text" value="${escapeHtml(active.spellInput)}" placeholder="Type without accents..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+                       ${active.spellError ? `<div class="spell-error" role="alert">${escapeHtml(active.spellError)}</div>` : ''}
+                       <div class="spell-actions">
+                         <button type="submit" class="btn btn-primary" style="min-width:190px;">Confirm Spelling ${kbdHtml('Enter')}</button>
+                         <button type="button" class="btn btn-ghost" data-action="skip-reinforce">Skip</button>
+                       </div>
+                     </form>
+                   </div>`
+                : ''
+          }
+        </div>
+      `;
+    } else if (skill === 'recall_type') {
+      const wordCount = String(entry.nom || '').trim().split(/\s+/).filter(Boolean).length;
+      const multiHint = wordCount > 1 ? `<div class="hint-chip">${wordCount} words</div>` : '';
+      const hintLine = active.hintUsed && !active.checked
+        ? `<div class="hint-chip hint-chip--active">Hint: <span class="latin-text">${escapeHtml(buildFirstLetterHint(entry.nom))}</span></div>`
+        : '';
+
+      bodyHtml = `
+        <div class="marble-card marble-card--gold" data-testid="recall-type-card">
+          ${renderMetaRow(item, skill, rec)}
+          <div class="builder-prompt-card">
+            <div class="builder-kicker">Type the Latin Nominative (No Accents Needed)</div>
+            <div class="builder-english">${escapeHtml(entry.english)}</div>
+            <div class="hint-row">${multiHint}${hintLine}</div>
+          </div>
+
+          ${
+            !active.checked
+              ? `<form class="recall-type-form" data-testid="recall-type-form" novalidate>
+                   <label for="recall-type-input" class="sr-only">Type the Latin nominative without accents</label>
+                   <input id="recall-type-input"
+                          class="spell-input latin-text"
+                          data-testid="recall-type-input"
+                          type="text"
+                          value="${escapeHtml(active.input)}"
+                          placeholder="Type Latin nominative..."
+                          autocomplete="off"
+                          autocorrect="off"
+                          autocapitalize="none"
+                          spellcheck="false">
+                   <div class="spell-actions">
+                     <button type="submit" class="btn btn-primary" style="min-width:180px;">Check Answer ${kbdHtml('Enter')}</button>
+                     <button type="button" class="btn btn-gold" data-action="show-hint" ${active.hintUsed ? 'disabled' : ''}>Hint (1st Letter)</button>
+                     <button type="button" class="btn btn-ghost" data-action="reveal-answer">Show Answer</button>
+                   </div>
+                 </form>`
+              : active.outcome === 'correct'
+                ? `<div class="feedback-banner feedback-banner--correct" data-testid="practice-feedback">
+                     <div class="feedback-title">
+                       <span>✓ Exact Recall!</span>
+                       <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
+                     </div>
+                     <div class="feedback-body">
+                       <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}
+                       ${mnemonicHtml(entry)}
+                     </div>
+                   </div>
+                   <div class="drill-footer-actions">
+                     <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">${queue.length === 0 ? 'Finish Session' : 'Next Word →'} ${kbdHtml('Enter')}</button>
+                   </div>`
+                : active.outcome === 'hinted'
+                  ? `<div class="feedback-banner feedback-banner--review" data-testid="practice-feedback">
+                       <div class="feedback-title">
+                         <span>✓ Correct with Hint — Try Again Without One</span>
+                         <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
+                       </div>
+                       <div class="feedback-body">
+                         <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}. We'll bring this word back soon so you can prove it unassisted.
+                         ${mnemonicHtml(entry)}
+                       </div>
+                     </div>
+                     <div class="drill-footer-actions">
+                       <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">Continue → ${kbdHtml('Enter')}</button>
+                     </div>`
+                  : `<div class="feedback-banner feedback-banner--wrong" data-testid="practice-feedback">
+                       <div class="feedback-title">
+                         <span>✕ ${active.revealed ? 'Answer Revealed' : 'Not Quite'} — <span class="latin-text">${escapeHtml(entry.nom)}</span></span>
+                         <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
+                       </div>
+                       <div class="feedback-body">
+                         <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}
+                         ${mnemonicHtml(entry)}
+                       </div>
+                       <form class="reinforce-form" data-testid="reinforce-form" novalidate>
+                         <p class="spell-prompt">Type <strong class="latin-text">${escapeHtml(entry.nom)}</strong> without accents to reinforce the spelling:</p>
+                         <label for="practice-reinforce-input" class="sr-only">Type the correct Latin word without accents</label>
+                         <input id="practice-reinforce-input" class="spell-input latin-text" data-testid="reinforce-input" type="text" value="${escapeHtml(active.spellInput)}" placeholder="Type without accents..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+                         ${active.spellError ? `<div class="spell-error" role="alert">${escapeHtml(active.spellError)}</div>` : ''}
+                         <div class="spell-actions">
+                           <button type="submit" class="btn btn-primary" style="min-width:190px;">Confirm Spelling ${kbdHtml('Enter')}</button>
+                           <button type="button" class="btn btn-ghost" data-action="skip-reinforce">Skip</button>
+                         </div>
+                       </form>
+                     </div>`
+          }
+        </div>
+      `;
+    } else if (skill === 'form') {
+      const stepMetaList = getBuilderStepMeta(entry);
+      const activeKeys = stepMetaList.map((s) => s.key);
+      const stepOrder = [...activeKeys, 'done'];
+      const stepIdx = stepOrder.indexOf(active.step);
+      const currentMeta = stepMetaList.find((s) => s.key === active.step);
+      const reviewingWrong = active.stepWrongChoice !== null;
+      const hasGenStep = activeKeys.includes('gen');
+      const hasGenderStep = activeKeys.includes('gender');
+
+      const optionClass = (opt, target) => {
+        if (!reviewingWrong) return '';
+        if (opt === target) return 'is-correct';
+        if (active.stepWrongChoice === opt) return 'is-wrong';
+        return '';
+      };
+
+      const previewSlots = [];
+      if (stepIdx === 0) previewSlots.push(`<span class="preview-slot">${hasGenStep ? 'Nominative' : 'Latin Form'}</span>`);
+      else previewSlots.push(`<span class="preview-slot is-solved latin-text">✓ ${escapeHtml(entry.nom)}</span>`);
+      if (hasGenStep) {
+        const genIdx = activeKeys.indexOf('gen');
+        previewSlots.push(
+          stepIdx > genIdx
+            ? `<span class="preview-slot is-solved latin-text">✓ ${escapeHtml(entry.gen)}</span>`
+            : `<span class="preview-slot">Genitive</span>`
+        );
+      } else if (entry.gen) {
+        previewSlots.push(`<span class="preview-slot is-solved latin-text">${escapeHtml(entry.gen)}</span>`);
+      }
+      if (hasGenderStep) {
+        const genderIdx = activeKeys.indexOf('gender');
+        previewSlots.push(
+          stepIdx > genderIdx
+            ? `<span class="preview-slot is-solved">${escapeHtml(`✓ ${genderLabel(entry.gender)}`)}</span>`
+            : `<span class="preview-slot">gender</span>`
+        );
+      } else if (genderLabel(entry.gender)) {
+        previewSlots.push(`<span class="preview-slot is-solved">${escapeHtml(genderLabel(entry.gender))}</span>`);
+      }
+
+      const stepsBarHtml = `
+        <div class="builder-steps-bar" aria-label="Word build progress">
+          ${stepMetaList
+            .map((meta, i) => {
+              const isDone = stepIdx > i || active.step === 'done';
+              const isActive = active.step === meta.key;
+              return `<span class="builder-step-pill ${isDone ? 'is-done' : isActive ? 'is-active' : ''}">${isDone ? '✓ ' : ''}${escapeHtml(meta.label)}</span>`;
+            })
+            .join('')}
+        </div>
+      `;
+
+      let stepBody = '';
+      if (active.step === 'nom') {
+        stepBody = `
+          <div class="builder-section">
+            <div class="builder-section-label">Step ${currentMeta.num} · Choose the ${hasGenStep ? 'Nominative Singular' : 'Latin Form'}</div>
+            <div class="choice-grid">
+              ${active.nomOptions
+                .map(
+                  (opt, i) =>
+                    `<button type="button" class="choice-tile latin-text ${optionClass(opt, entry.nom)}" data-nom="${escapeHtml(opt)}" ${reviewingWrong ? 'disabled' : ''}>${kbdHtml(String(i + 1), 'kbd-badge--corner')}${escapeHtml(opt)}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+          ${
+            reviewingWrong
+              ? `<div class="feedback-banner feedback-banner--wrong" data-testid="step-feedback">
+                   <div class="feedback-title"><span>✕ Correct ${hasGenStep ? 'Nominative' : 'Form'}: <span class="latin-text">${escapeHtml(entry.nom)}</span></span></div>
+                   <form class="reinforce-form" data-testid="reinforce-form" novalidate>
+                     <p class="spell-prompt">Type <strong class="latin-text">${escapeHtml(entry.nom)}</strong> without accents to reinforce the proper ending:</p>
+                     <label for="builder-reinforce-input" class="sr-only">Type the correct Latin form without accents</label>
+                     <input id="builder-reinforce-input" class="spell-input latin-text" data-testid="reinforce-input" type="text" value="${escapeHtml(active.spellInput)}" placeholder="Type without accents..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+                     ${active.spellError ? `<div class="spell-error" role="alert">${escapeHtml(active.spellError)}</div>` : ''}
+                     <div class="spell-actions">
+                       <button type="submit" class="btn btn-primary" style="min-width:190px;">Confirm Spelling ${kbdHtml('Enter')}</button>
+                       <button type="button" class="btn btn-ghost" data-action="skip-reinforce">Skip</button>
+                     </div>
+                   </form>
+                 </div>`
+              : ''
+          }
+        `;
+      } else if (active.step === 'gen') {
+        stepBody = `
+          <div class="builder-section">
+            <div class="builder-section-label">Step ${currentMeta.num} · Choose the Genitive Singular</div>
+            <div class="choice-grid">
+              ${active.genOptions
+                .map(
+                  (opt, i) =>
+                    `<button type="button" class="choice-tile latin-text ${optionClass(opt, entry.gen)}" data-gen="${escapeHtml(opt)}" ${reviewingWrong ? 'disabled' : ''}>${kbdHtml(String(i + 1), 'kbd-badge--corner')}${escapeHtml(opt)}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+          ${
+            reviewingWrong
+              ? `<div class="feedback-banner feedback-banner--wrong" data-testid="step-feedback">
+                   <div class="feedback-title"><span>✕ Correct Genitive: <span class="latin-text">${escapeHtml(entry.gen)}</span></span></div>
+                   <form class="reinforce-form" data-testid="reinforce-form" novalidate>
+                     <p class="spell-prompt">Type <strong class="latin-text">${escapeHtml(entry.gen)}</strong> without accents to reinforce the genitive ending:</p>
+                     <label for="builder-reinforce-input" class="sr-only">Type the correct Latin genitive without accents</label>
+                     <input id="builder-reinforce-input" class="spell-input latin-text" data-testid="reinforce-input" type="text" value="${escapeHtml(active.spellInput)}" placeholder="Type without accents..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+                     ${active.spellError ? `<div class="spell-error" role="alert">${escapeHtml(active.spellError)}</div>` : ''}
+                     <div class="spell-actions">
+                       <button type="submit" class="btn btn-primary" style="min-width:190px;">Confirm Spelling ${kbdHtml('Enter')}</button>
+                       <button type="button" class="btn btn-ghost" data-action="skip-reinforce">Skip</button>
+                     </div>
+                   </form>
+                 </div>`
+              : ''
+          }
+        `;
+      } else if (active.step === 'gender') {
+        stepBody = `
+          <div class="builder-section">
+            <div class="builder-section-label">Step ${currentMeta.num} · Choose the Gender</div>
+            <div class="choice-grid choice-grid--gender">
+              ${active.genderOptions
+                .map(
+                  (opt, i) =>
+                    `<button type="button" class="choice-tile ${optionClass(opt, entry.gender)}" data-gender="${opt}" ${reviewingWrong ? 'disabled' : ''}>
+                       ${kbdHtml(String(i + 1), 'kbd-badge--corner')}
+                       ${escapeHtml(genderLabel(opt))}
+                       <span class="gender-choice-sub">${escapeHtml(genderFullName(opt))}</span>
+                     </button>`
+                )
+                .join('')}
+            </div>
+          </div>
+          ${
+            reviewingWrong
+              ? `<div class="feedback-banner feedback-banner--wrong" data-testid="step-feedback">
+                   <div class="feedback-title"><span>✕ Correct Gender: ${escapeHtml(genderLabel(entry.gender))} (${escapeHtml(genderFullName(entry.gender))})</span></div>
+                   <div class="feedback-body">Remember: <strong class="latin-text">${escapeHtml(fullEntryText)}</strong>.</div>
+                 </div>
+                 <div class="drill-footer-actions">
+                   <button type="button" class="btn btn-primary" data-action="continue-step" style="min-width:210px;">${escapeHtml(currentMeta.nextLabel)} ${kbdHtml('Enter')}</button>
+                 </div>`
+              : ''
+          }
+        `;
+      } else {
+        stepBody = `
+          <div class="feedback-banner ${active.stepMistakes ? 'feedback-banner--review' : 'feedback-banner--correct'}" data-testid="builder-feedback">
+            <div class="feedback-title">
+              <span>${active.stepMistakes ? '✓ Word Completed — Review the Form' : '✓ Exact Form!'}</span>
+              <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
+            </div>
+            <div class="feedback-body">
+              <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}
+              ${entry.note ? `<br><span style="color:var(--ink-muted)">${escapeHtml(entry.note)}</span>` : ''}
+              ${mnemonicHtml(entry)}
+            </div>
+          </div>
+          <div class="drill-footer-actions">
+            <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">${queue.length === 0 ? 'Finish Session' : 'Next Word →'} ${kbdHtml('Enter')}</button>
+          </div>
+        `;
+      }
+
+      bodyHtml = `
+        <div class="marble-card marble-card--slate" data-testid="form-builder-card">
+          ${renderMetaRow(item, skill, rec)}
+          ${stepsBarHtml}
+          <div class="builder-prompt-card">
+            <div class="builder-kicker">Build the Latin Dictionary Entry</div>
+            <div class="builder-english">${escapeHtml(entry.english)}</div>
+            <div class="builder-preview" aria-live="polite">${previewSlots.join(', ')}</div>
+          </div>
+          ${stepBody}
+        </div>
+      `;
     }
-
-    const q = session.questions[session.index];
-    const { entry } = q;
-    const progressPct = Math.round((session.index / session.questions.length) * 100);
-
-    const optClass = (opt) => {
-      if (!session.checked) return '';
-      if (opt.id === entry.id) return 'is-correct';
-      if (session.selectedId === opt.id) return 'is-wrong';
-      return '';
-    };
 
     container.innerHTML = `
+      ${renderModeTabs()}
       <div class="drill-progress-bar">
         <div class="drill-progress-meta">
-          <span>Bridge ${session.index + 1} of ${session.questions.length}</span>
-          <span>Correct: ${session.correct}</span>
+          <span>${escapeHtml(sessionTitle)} · Item ${currentDisplay} of ${initialTotal}</span>
+          <span>Clean: ${cleanCount} · Missed: ${missTotal}${masteredInSession > 0 ? ` · ★ ${masteredInSession} Mastered` : ''}</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" style="width:${progressPct}%"></div>
         </div>
       </div>
-
-      <div class="marble-card">
-        <div class="derivative-keystone">
-          <div class="builder-kicker">Which Latin Root Yields This English Word?</div>
-          <div class="derivative-word">${escapeHtml(q.derivative)}</div>
-        </div>
-
-        <div class="derivative-options">
-          ${q.options
-            .map(
-              (opt, i) => `
-                <button type="button" class="root-card ${optClass(opt)}" data-root-id="${escapeHtml(opt.id)}" ${session.checked ? 'disabled' : ''}>
-                  ${kbdHtml(String(i + 1), 'kbd-badge--corner')}
-                  <span class="root-card-nom latin-text">${escapeHtml(opt.nom)}</span>
-                  <span class="root-card-gen latin-text">${escapeHtml(opt.gen || '')}${opt.gen && genderBadgeHtml(opt.gender) ? ' ' : ''}${genderBadgeHtml(opt.gender)}</span>
-                </button>
-              `
-            )
-            .join('')}
-        </div>
-
-        ${
-          session.checked
-            ? `<div class="feedback-banner ${session.lastWasCorrect ? 'feedback-banner--correct' : 'feedback-banner--wrong'}" data-testid="derivative-feedback">
-                 <div class="feedback-title">
-                   <span>${session.lastWasCorrect ? '✓ Bridge Connected!' : '✕ Not Quite — See the Root'}</span>
-                   <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
-                 </div>
-                 <div class="feedback-body">
-                   <strong>${escapeHtml(q.derivative)}</strong> comes from
-                   <strong class="latin-text">${escapeHtml(entry.nom)}, ${escapeHtml(entry.gen)}</strong>
-                   ${genderBadgeHtml(entry.gender)} (<em>${escapeHtml(entry.english)}</em>).
-                   ${entry.note ? `<br><span style="color:var(--ink-muted)">${escapeHtml(entry.note)}</span>` : ''}
-                   <div class="derivatives-row" style="justify-content:flex-start;margin-top:8px;">
-                     ${entry.derivatives
-                       .map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`)
-                       .join('')}
-                   </div>
-                 </div>
-               </div>
-               <div class="drill-footer-actions">
-                 <button type="button" class="btn btn-primary" data-action="next" style="min-width:200px;">${session.index + 1 >= session.questions.length ? 'Finish Bridge' : 'Next Bridge →'} ${kbdHtml('Enter')}</button>
-               </div>`
-            : ''
-        }
-      </div>
+      ${bodyHtml}
     `;
 
-    container.querySelectorAll('[data-root-id]').forEach((btn) => {
-      btn.addEventListener('click', () => selectOption(btn.dataset.rootId));
+    // Wire mode filter pills (lesson practice only)
+    container.querySelectorAll('[data-focus-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.blur();
+        const nextMode = btn.dataset.focusMode;
+        if (nextMode === focusMode) return;
+        focusMode = nextMode;
+        buildQueueForMode();
+        render();
+      });
     });
 
-    container.querySelector('[data-action="speak"]')?.addEventListener('click', (e) => {
+    container.querySelectorAll('[data-action="speak"]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.currentTarget.blur();
+        speakLatin(speakPhrase);
+      });
+    });
+
+    // Learn / Remediate continue
+    container.querySelector('[data-action="ready-practice"]')?.addEventListener('click', () => {
+      if (skill === 'learn') {
+        onIntroduceWord?.(entry.id);
+      } else {
+        onClearRemediation?.(entry.id);
+      }
+      // Put right back at the front so the student proves it immediately!
+      requeueItem(item, 0);
+      loadNextActive();
+      render();
+    });
+
+    // Meaning Match
+    container.querySelectorAll('[data-meaning-id]').forEach((btn) => {
+      btn.addEventListener('click', () => handleMeaningChoice(btn.dataset.meaningId));
+    });
+
+    // Recall Stage 1 Tap
+    container.querySelectorAll('[data-recall-id]').forEach((btn) => {
+      btn.addEventListener('click', () => handleRecallTapChoice(btn.dataset.recallId));
+    });
+
+    // Recall Stage 2 Typed
+    const recallForm = container.querySelector('[data-testid="recall-type-form"]');
+    const recallInput = container.querySelector('[data-testid="recall-type-input"]');
+    if (recallInput) {
+      recallInput.addEventListener('input', () => {
+        active.input = recallInput.value;
+      });
+      focusLater(recallInput, () => destroyed);
+    }
+    recallForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!active || active.checked) return;
+      const val = recallInput ? recallInput.value : active.input;
+      active.input = val;
+      if (!val.trim()) {
+        recallInput?.focus();
+        return;
+      }
+      if (normalizeSpell(val) === normalizeSpell(entry.nom)) {
+        if (active.hintUsed) {
+          active.checked = true;
+          active.outcome = 'hinted';
+          requeueItem(item, 2);
+        } else {
+          active.checked = true;
+          active.outcome = 'correct';
+          recordOutcome(entry.id, 'recall_type', true);
+        }
+      } else {
+        active.checked = true;
+        active.outcome = 'wrong';
+        active.needsReinforce = true;
+        recordOutcome(entry.id, 'recall_type', false);
+        requeueItem(item, 2);
+      }
+      render();
+    });
+
+    container.querySelector('[data-action="show-hint"]')?.addEventListener('click', (e) => {
       e.currentTarget.blur();
-      speakLatin(`${entry.nom}, ${entry.gen}`);
+      active.hintUsed = true;
+      render();
     });
 
-    container.querySelector('[data-action="next"]')?.addEventListener('click', nextBridge);
+    container.querySelector('[data-action="reveal-answer"]')?.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      active.checked = true;
+      active.revealed = true;
+      active.outcome = 'wrong';
+      active.needsReinforce = true;
+      recordOutcome(entry.id, 'recall_type', false);
+      requeueItem(item, 2);
+      render();
+    });
+
+    // Form & Gender Builder choices
+    if (skill === 'form') {
+      const currentMeta = getBuilderStepMeta(entry).find((s) => s.key === active.step);
+      container.querySelectorAll('[data-nom]').forEach((btn) => {
+        btn.addEventListener('click', () => handleFormChoice('nom', btn.dataset.nom, entry.nom, currentMeta.next, entry));
+      });
+      container.querySelectorAll('[data-gen]').forEach((btn) => {
+        btn.addEventListener('click', () => handleFormChoice('gen', btn.dataset.gen, entry.gen, currentMeta.next, entry));
+      });
+      container.querySelectorAll('[data-gender]').forEach((btn) => {
+        btn.addEventListener('click', () => handleFormChoice('gender', btn.dataset.gender, entry.gender, currentMeta.next, entry));
+      });
+      container.querySelector('[data-action="continue-step"]')?.addEventListener('click', () => {
+        if (currentMeta) advanceFormStep(currentMeta.next, entry);
+      });
+    }
+
+    // Shared reinforcement input (Recall Tap miss, Recall Type miss, Form Nom/Gen miss)
+    const reinforceForm = container.querySelector('[data-testid="reinforce-form"]');
+    const reinforceInput = container.querySelector('[data-testid="reinforce-input"]');
+    if (reinforceInput) {
+      reinforceInput.addEventListener('input', () => {
+        active.spellInput = reinforceInput.value;
+      });
+      focusLater(reinforceInput, () => destroyed);
+    }
+
+    reinforceForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const expected = skill === 'form' && active.step === 'gen' ? entry.gen : entry.nom;
+      const val = reinforceInput ? reinforceInput.value : active.spellInput;
+      active.spellInput = val;
+      if (normalizeSpell(val) === normalizeSpell(expected)) {
+        if (skill === 'form') {
+          const currentMeta = getBuilderStepMeta(entry).find((s) => s.key === active.step);
+          if (currentMeta) advanceFormStep(currentMeta.next, entry);
+        } else {
+          finishCurrentItem({ advanceCount: false, isClean: false });
+        }
+      } else {
+        active.spellError = `Not quite — type "${stripDiacritics(expected)}" (no accents needed).`;
+        render();
+      }
+    });
+
+    container.querySelector('[data-action="skip-reinforce"]')?.addEventListener('click', () => {
+      if (skill === 'form') {
+        const currentMeta = getBuilderStepMeta(entry).find((s) => s.key === active.step);
+        if (currentMeta) advanceFormStep(currentMeta.next, entry);
+      } else {
+        finishCurrentItem({ advanceCount: false, isClean: false });
+      }
+    });
+
+    container.querySelector('[data-action="next-item"]')?.addEventListener('click', () => {
+      advanceAfterFeedback();
+    });
   }
 
-  function selectOption(id) {
-    if (session.checked) return;
-    const { entry } = session.questions[session.index];
-    session.selectedId = id;
-    session.checked = true;
-    session.lastWasCorrect = id === entry.id;
-    if (session.lastWasCorrect) session.correct += 1;
-    ctx.onWordAttempt?.(entry.id, session.lastWasCorrect);
+  function advanceAfterFeedback() {
+    if (!active) return;
+    if (active.skill === 'meaning') {
+      finishCurrentItem({ advanceCount: active.lastCorrect, isClean: active.lastCorrect });
+    } else if (active.skill === 'recall_tap') {
+      finishCurrentItem({ advanceCount: active.lastCorrect, isClean: active.lastCorrect });
+    } else if (active.skill === 'recall_type') {
+      finishCurrentItem({ advanceCount: active.outcome === 'correct', isClean: active.outcome === 'correct' });
+    } else if (active.skill === 'form') {
+      finishCurrentItem({ advanceCount: !active.stepMistakes, isClean: !active.stepMistakes });
+    }
+  }
+
+  function handleMeaningChoice(chosenId) {
+    if (!active || active.skill !== 'meaning' || active.checked) return;
+    const { entry } = active.item;
+    active.selectedId = chosenId;
+    active.checked = true;
+    active.lastCorrect = chosenId === entry.id;
+    recordOutcome(entry.id, 'meaning', active.lastCorrect);
+    if (!active.lastCorrect) {
+      requeueItem(active.item, 2);
+    }
     render();
   }
 
-  function nextBridge() {
-    session.index += 1;
-    session.selectedId = null;
-    session.checked = false;
-    session.lastWasCorrect = false;
+  function handleRecallTapChoice(chosenId) {
+    if (!active || active.skill !== 'recall_tap' || active.checked) return;
+    const { entry } = active.item;
+    active.selectedId = chosenId;
+    active.checked = true;
+    active.lastCorrect = chosenId === entry.id;
+    recordOutcome(entry.id, 'recall_tap', active.lastCorrect);
+    if (!active.lastCorrect) {
+      active.needsReinforce = true;
+      requeueItem(active.item, 2);
+    }
     render();
+  }
+
+  function advanceFormStep(nextStep, entry) {
+    active.step = nextStep;
+    active.stepWrongChoice = null;
+    active.spellInput = '';
+    active.spellError = null;
+    if (nextStep === 'done') {
+      recordOutcome(entry.id, 'form', !active.stepMistakes);
+      if (active.stepMistakes) {
+        requeueItem(active.item, 2);
+      }
+    }
+    render();
+  }
+
+  function handleFormChoice(stepKey, chosen, target, nextStep, entry) {
+    if (!active || active.skill !== 'form' || active.step !== stepKey || active.stepWrongChoice !== null) return;
+    if (chosen === target) {
+      advanceFormStep(nextStep, entry);
+    } else {
+      active.stepWrongChoice = chosen;
+      active.stepMistakes = true;
+      active.spellInput = '';
+      active.spellError = null;
+      render();
+    }
   }
 
   function onKeyDown(e) {
     if (destroyed) return false;
-    if (session.questions.length === 0 || session.index >= session.questions.length) {
+    if (!active) {
       if (isEnterKey(e)) {
-        onSwitchMode('builder');
+        if (sessionKind === 'daily' && hasMoreDaily && typeof onContinueMore === 'function') {
+          onContinueMore();
+        } else {
+          buildQueueForMode();
+          render();
+        }
         return true;
       }
       return false;
     }
-    const q = session.questions[session.index];
-    if (!session.checked) {
-      const digit = getDigitIndex(e);
-      if (digit >= 0 && digit < q.options.length) {
-        selectOption(q.options[digit].id);
+
+    const { item, skill } = active;
+    const { entry } = item;
+
+    if (skill === 'learn' || skill === 'remediate') {
+      if (isEnterKey(e) || isSpaceKey(e)) {
+        if (skill === 'learn') onIntroduceWord?.(entry.id);
+        else onClearRemediation?.(entry.id);
+        requeueItem(item, 0);
+        loadNextActive();
+        render();
         return true;
       }
-    } else if (isEnterKey(e) || isSpaceKey(e)) {
-      nextBridge();
-      return true;
+      return false;
     }
+
+    if (skill === 'meaning') {
+      if (!active.checked) {
+        const digit = getDigitIndex(e);
+        if (digit >= 0 && digit < active.options.length) {
+          handleMeaningChoice(active.options[digit].id);
+          return true;
+        }
+      } else if (isEnterKey(e) || isSpaceKey(e)) {
+        advanceAfterFeedback();
+        return true;
+      }
+      return false;
+    }
+
+    if (skill === 'recall_tap') {
+      if (!active.checked) {
+        const digit = getDigitIndex(e);
+        if (digit >= 0 && digit < active.options.length) {
+          handleRecallTapChoice(active.options[digit].id);
+          return true;
+        }
+      } else if (active.lastCorrect && (isEnterKey(e) || isSpaceKey(e))) {
+        advanceAfterFeedback();
+        return true;
+      } else if (!active.lastCorrect && isEnterKey(e)) {
+        const reinforceInput = container.querySelector('[data-testid="reinforce-input"]');
+        const reinforceForm = container.querySelector('[data-testid="reinforce-form"]');
+        if (reinforceInput && reinforceInput.value.trim().length > 0 && reinforceForm) {
+          reinforceForm.requestSubmit?.();
+          return true;
+        }
+        if (reinforceInput) {
+          reinforceInput.focus();
+          return true;
+        }
+      }
+      return false;
+    }
+
+    if (skill === 'recall_type') {
+      if (!active.checked && isEnterKey(e)) {
+        const recallInput = container.querySelector('[data-testid="recall-type-input"]');
+        const recallForm = container.querySelector('[data-testid="recall-type-form"]');
+        if (recallInput && recallInput.value.trim().length > 0 && recallForm) {
+          recallForm.requestSubmit?.();
+          return true;
+        }
+        if (recallInput) {
+          recallInput.focus();
+          return true;
+        }
+      }
+      if (active.checked && (active.outcome === 'correct' || active.outcome === 'hinted') && (isEnterKey(e) || isSpaceKey(e))) {
+        advanceAfterFeedback();
+        return true;
+      }
+      if (active.checked && active.outcome === 'wrong' && isEnterKey(e)) {
+        const reinforceInput = container.querySelector('[data-testid="reinforce-input"]');
+        const reinforceForm = container.querySelector('[data-testid="reinforce-form"]');
+        if (reinforceInput && reinforceInput.value.trim().length > 0 && reinforceForm) {
+          reinforceForm.requestSubmit?.();
+          return true;
+        }
+        if (reinforceInput) {
+          reinforceInput.focus();
+          return true;
+        }
+      }
+      return false;
+    }
+
+    if (skill === 'form') {
+      const meta = getBuilderStepMeta(entry).find((s) => s.key === active.step);
+      if (active.step === 'done' && (isEnterKey(e) || isSpaceKey(e))) {
+        advanceAfterFeedback();
+        return true;
+      }
+      if (active.stepWrongChoice !== null) {
+        if (active.step === 'gender' && meta && (isEnterKey(e) || isSpaceKey(e))) {
+          advanceFormStep(meta.next, entry);
+          return true;
+        }
+        if ((active.step === 'nom' || active.step === 'gen') && isEnterKey(e)) {
+          const reinforceInput = container.querySelector('[data-testid="reinforce-input"]');
+          const reinforceForm = container.querySelector('[data-testid="reinforce-form"]');
+          if (reinforceInput && reinforceInput.value.trim().length > 0 && reinforceForm) {
+            reinforceForm.requestSubmit?.();
+            return true;
+          }
+          if (reinforceInput) {
+            reinforceInput.focus();
+            return true;
+          }
+        }
+        return false;
+      }
+      if (!meta) return false;
+      const digit = getDigitIndex(e);
+      if (active.step === 'nom' && digit >= 0 && digit < active.nomOptions.length) {
+        handleFormChoice('nom', active.nomOptions[digit], entry.nom, meta.next, entry);
+        return true;
+      }
+      if (active.step === 'gen' && digit >= 0 && digit < active.genOptions.length) {
+        handleFormChoice('gen', active.genOptions[digit], entry.gen, meta.next, entry);
+        return true;
+      }
+      if (active.step === 'gender') {
+        const genderKey = getGenderKey(e);
+        if (digit >= 0 && digit < active.genderOptions.length) {
+          handleFormChoice('gender', active.genderOptions[digit], entry.gender, meta.next, entry);
+          return true;
+        }
+        if (genderKey) {
+          handleFormChoice('gender', genderKey, entry.gender, meta.next, entry);
+          return true;
+        }
+      }
+    }
+
     return false;
   }
 
+  buildQueueForMode();
   const unregisterShortcut = registerDrillShortcut(onKeyDown);
   render();
 

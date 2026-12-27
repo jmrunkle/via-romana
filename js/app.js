@@ -1,24 +1,31 @@
 /* ==========================================================================
-   Via Romana — Application State, Empire Map Dashboard & Profile Manager
-   Persistence Key: localStorage["via_romana_progress_v1"]
+   Via Romana — Application State, Empire Map Dashboard, Daily Drills & Profiles
+   Persistence Key: localStorage["via_romana_progress_v1"] (Schema v2)
    ========================================================================== */
 
 import {
+  DAILY_DRILL_SIZE,
   MASTERY_THRESHOLD,
+  MAX_NEW_PER_DAILY,
+  clearRemediationFlag,
   escapeHtml,
   genderBadgeHtml,
   getWordAccuracy,
-  isCardDue,
+  getWordProgressSteps,
+  getWordRecord,
+  isWordDue,
   isWordMastered,
-  recordWordAttempt,
-  renderBuilderDrill,
-  renderDerivativeDrill,
-  renderFlashcardsDrill,
+  isWordProblem,
+  markWordIntroduced,
+  recordSkillResult,
+  renderPracticeDrill,
+  renderWordLesson,
   speakLatin,
   waxSealSvg,
-} from './engine.js?v=3';
+} from './engine.js?v=4';
 
 const STORAGE_KEY = 'via_romana_progress_v1';
+const SCHEMA_VERSION = 2;
 
 const state = {
   registry: null,
@@ -27,14 +34,14 @@ const state = {
   view: 'dashboard', // 'dashboard' | 'drill'
   selectedCityId: 'roma',
   activeLessonId: null,
-  activeMode: 'flashcards', // 'flashcards' | 'builder' | 'derivatives'
+  activeMode: 'practice', // 'learn' | 'practice' | 'daily' | 'problems'
   vocabExpandedIds: new Set(),
   activeDrillCleanup: null,
   drillLaunchSeq: 0,
 };
 
 /* ==========================================================================
-   Persistence & Profile Management
+   Persistence, Clean v2 Migration & Profile Management
    ========================================================================== */
 
 function createProfile(name) {
@@ -44,8 +51,7 @@ function createProfile(name) {
     id,
     name: cleanName,
     createdAt: Date.now(),
-    cards: {},
-    mastery: {},
+    words: {},
     unlockedThroughLesson: 1,
     unlockAll: false,
     lessons: {},
@@ -61,7 +67,7 @@ function defaultStore() {
   const first = createProfile('Discipulus');
   first.id = 'default';
   return {
-    version: 1,
+    version: SCHEMA_VERSION,
     activeProfileId: first.id,
     profiles: {
       [first.id]: first,
@@ -76,6 +82,8 @@ function normalizeStore(raw) {
   const ids = Object.keys(raw.profiles);
   if (ids.length === 0) return defaultStore();
 
+  const migratingToV2 = raw.version !== SCHEMA_VERSION;
+
   for (const id of ids) {
     const p = raw.profiles[id];
     if (!p || typeof p !== 'object') {
@@ -84,18 +92,30 @@ function normalizeStore(raw) {
     }
     p.id = p.id || id;
     p.name = String(p.name || 'Discipulus').slice(0, 24);
-    p.cards = p.cards && typeof p.cards === 'object' ? p.cards : {};
-    p.mastery = p.mastery && typeof p.mastery === 'object' ? p.mastery : {};
-    p.unlockedThroughLesson = Math.max(1, Number(p.unlockedThroughLesson) || 1);
+    p.createdAt = Number(p.createdAt) || Date.now();
     p.unlockAll = Boolean(p.unlockAll);
-    p.lessons = p.lessons && typeof p.lessons === 'object' ? p.lessons : {};
-    p.stats = p.stats && typeof p.stats === 'object'
-      ? {
-          totalReviews: Number(p.stats.totalReviews) || 0,
-          streakDays: Number(p.stats.streakDays) || 0,
-          lastStudyDate: p.stats.lastStudyDate || null,
-        }
-      : { totalReviews: 0, streakDays: 0, lastStudyDate: null };
+
+    if (migratingToV2) {
+      // Clean reset for provable multi-skill mastery while keeping profile names/settings
+      p.words = {};
+      p.lessons = {};
+      p.unlockedThroughLesson = 1;
+      p.stats = { totalReviews: 0, streakDays: 0, lastStudyDate: null };
+      delete p.cards;
+      delete p.mastery;
+    } else {
+      p.words = p.words && typeof p.words === 'object' ? p.words : {};
+      p.lessons = p.lessons && typeof p.lessons === 'object' ? p.lessons : {};
+      p.unlockedThroughLesson = Math.max(1, Number(p.unlockedThroughLesson) || 1);
+      p.stats =
+        p.stats && typeof p.stats === 'object'
+          ? {
+              totalReviews: Number(p.stats.totalReviews) || 0,
+              streakDays: Number(p.stats.streakDays) || 0,
+              lastStudyDate: p.stats.lastStudyDate || null,
+            }
+          : { totalReviews: 0, streakDays: 0, lastStudyDate: null };
+    }
   }
 
   const remaining = Object.keys(raw.profiles);
@@ -103,7 +123,7 @@ function normalizeStore(raw) {
   if (!raw.activeProfileId || !raw.profiles[raw.activeProfileId]) {
     raw.activeProfileId = remaining[0];
   }
-  raw.version = 1;
+  raw.version = SCHEMA_VERSION;
   return raw;
 }
 
@@ -132,22 +152,11 @@ function getActiveProfile() {
 function getLessonProgress(profile, lessonId) {
   if (!profile.lessons[lessonId]) {
     profile.lessons[lessonId] = {
-      drillsCompleted: {
-        flashcards: false,
-        builder: false,
-        derivatives: false,
-      },
       sealedAt: null,
       lastStudiedAt: null,
-      bestScores: {},
     };
   }
-  const lp = profile.lessons[lessonId];
-  if (!lp.drillsCompleted) {
-    lp.drillsCompleted = { flashcards: false, builder: false, derivatives: false };
-  }
-  if (!lp.bestScores) lp.bestScores = {};
-  return lp;
+  return profile.lessons[lessonId];
 }
 
 function todayKey(now = Date.now()) {
@@ -171,10 +180,10 @@ function touchStreak(profile, now = Date.now()) {
   profile.stats.lastStudyDate = today;
 }
 
-function countDrillsDone(profile, lessonId) {
-  const lp = profile.lessons[lessonId];
-  if (!lp?.drillsCompleted) return 0;
-  return ['flashcards', 'builder', 'derivatives'].filter((m) => lp.drillsCompleted[m]).length;
+function lessonIdFromEntryId(entryId) {
+  const m = String(entryId || '').match(/^l(\d+)_/);
+  if (!m) return null;
+  return `lesson_${String(Number(m[1])).padStart(3, '0')}`;
 }
 
 function isLessonSealed(profile, lessonId) {
@@ -196,20 +205,16 @@ function computeUnlockState(profile, registry) {
   const totalLessons = lessons.length;
   const perLessonMastered = new Map();
 
-  // Tally mastered words per lesson directly from profile.mastery (zero network fetches)
-  for (const [entryId, rec] of Object.entries(profile.mastery || {})) {
+  for (const [entryId, rec] of Object.entries(profile.words || {})) {
     if (!isWordMastered(rec)) continue;
-    const m = entryId.match(/^l(\d+)_/);
-    if (!m) continue;
-    const lessonId = `lesson_${String(Number(m[1])).padStart(3, '0')}`;
+    const lessonId = lessonIdFromEntryId(entryId);
+    if (!lessonId) continue;
     perLessonMastered.set(lessonId, (perLessonMastered.get(lessonId) || 0) + 1);
   }
 
-  // Monotonic high-water mark stored on profile
   let highWater = Math.max(1, Number(profile.unlockedThroughLesson) || 1);
   if (totalLessons > 0) highWater = Math.min(highWater, totalLessons);
 
-  // Advance sequentially whenever BOTH frontier lesson >= 80% AND cumulative bank >= 80%
   while (highWater < totalLessons) {
     const frontier = lessons.find((l) => l.lessonNumber === highWater);
     if (!frontier) break;
@@ -286,6 +291,76 @@ function getCityStatus(profile, city, unlockState) {
   return 'available';
 }
 
+function summarizeProfileWords(profile, unlockState, now = Date.now()) {
+  const perLesson = new Map();
+  const problemIds = [];
+  const dueIds = [];
+  const learningIds = [];
+  let totalMastered = 0;
+
+  for (const [entryId, rec] of Object.entries(profile.words || {})) {
+    const lessonId = lessonIdFromEntryId(entryId);
+    const meta = lessonId ? state.registry.lessons.find((l) => l.id === lessonId) : null;
+    if (meta && !unlockState.isLessonUnlocked(meta.lessonNumber)) continue;
+
+    if (lessonId) {
+      let lr = perLesson.get(lessonId);
+      if (!lr) {
+        lr = { mastered: 0, learning: 0, problems: 0, due: 0 };
+        perLesson.set(lessonId, lr);
+      }
+      if (isWordMastered(rec)) {
+        lr.mastered += 1;
+        totalMastered += 1;
+      } else if (rec.state === 'learning') {
+        lr.learning += 1;
+        learningIds.push(entryId);
+      }
+      if (isWordProblem(rec)) {
+        lr.problems += 1;
+        problemIds.push(entryId);
+      }
+      if (isWordDue(rec, now)) {
+        lr.due += 1;
+        dueIds.push(entryId);
+      }
+    }
+  }
+
+  // Sort problem IDs worst-first
+  problemIds.sort((a, b) => {
+    const ra = getWordRecord(profile, a);
+    const rb = getWordRecord(profile, b);
+    if (rb.consecutiveMisses !== ra.consecutiveMisses) return rb.consecutiveMisses - ra.consecutiveMisses;
+    if (rb.missCount !== ra.missCount) return rb.missCount - ra.missCount;
+    return getWordAccuracy(ra) - getWordAccuracy(rb);
+  });
+
+  // Sort due IDs oldest-due first
+  dueIds.sort((a, b) => {
+    const ra = getWordRecord(profile, a);
+    const rb = getWordRecord(profile, b);
+    return (Number(ra.dueAt) || 0) - (Number(rb.dueAt) || 0);
+  });
+
+  const frontier = unlockState.frontierLesson;
+  const frontierRec = frontier ? perLesson.get(frontier.id) || { mastered: 0, learning: 0 } : null;
+  const frontierNewCount = frontier
+    ? Math.max(0, frontier.entryCount - frontierRec.mastered - frontierRec.learning)
+    : 0;
+
+  return {
+    totalMastered,
+    totalProblemWords: problemIds.length,
+    totalDue: dueIds.length,
+    problemIds,
+    dueIds,
+    learningIds,
+    frontierNewCount,
+    perLesson,
+  };
+}
+
 /* ==========================================================================
    Lesson Data Loader
    ========================================================================== */
@@ -303,6 +378,12 @@ async function loadLesson(lessonId) {
   const res = await fetch(meta.file);
   if (!res.ok) throw new Error(`Failed to load ${meta.file} (${res.status})`);
   const data = await res.json();
+  // Stamp lessonId onto entries for same-lesson distractor weighting
+  if (Array.isArray(data.entries)) {
+    for (const e of data.entries) {
+      if (!e.lessonId) e.lessonId = data.id;
+    }
+  }
   state.lessonCache.set(lessonId, data);
   return data;
 }
@@ -415,8 +496,7 @@ function wireHeaderControls() {
 
   document.getElementById('profile-reset-btn')?.addEventListener('click', () => {
     const profile = getActiveProfile();
-    profile.cards = {};
-    profile.mastery = {};
+    profile.words = {};
     profile.unlockedThroughLesson = 1;
     profile.unlockAll = false;
     profile.lessons = {};
@@ -479,7 +559,6 @@ function buildEmpireMapSvg(profile, unlockState) {
     })
     .join('');
 
-  // Label offsets so no two labels collide on the map
   const labelOffsets = {
     roma: { dx: 18, dy: -16, anchor: 'start' },
     ostia: { dx: -16, dy: 4, anchor: 'end' },
@@ -547,10 +626,8 @@ function buildEmpireMapSvg(profile, unlockState) {
         </linearGradient>
       </defs>
 
-      <!-- Mediterranean Sea -->
       <rect width="880" height="480" fill="url(#seaGrad)"/>
 
-      <!-- Subtle cartographic graticule lines -->
       <g stroke="#2C4A63" stroke-opacity="0.11" stroke-width="1">
         <line x1="0" y1="120" x2="880" y2="120"/>
         <line x1="0" y1="240" x2="880" y2="240"/>
@@ -561,28 +638,19 @@ function buildEmpireMapSvg(profile, unlockState) {
         <line x1="704" y1="0" x2="704" y2="480"/>
       </g>
 
-      <!-- Stylized Roman Empire Landmasses -->
       <g fill="url(#landGrad)" stroke="#9B8969" stroke-width="1.6" stroke-linejoin="round">
-        <!-- Britannia -->
         <path d="M185 32 L226 18 L254 46 L262 84 L245 108 L206 114 L182 94 L196 64 Z"/>
-        <!-- Hibernia edge -->
         <path d="M142 54 L168 48 L174 86 L150 96 L136 78 Z"/>
-        <!-- Continental Europe (Hispania, Gallia, Italia, Illyricum, Achaea, Asia Minor) -->
         <path d="M72 286 L112 228 L172 194 L208 156 L224 126 L282 118 L342 106 L418 118 L484 114 L548 136 L608 158 L674 176 L760 198 L850 184 L880 188 L880 288 L818 292 L768 274 L732 252 L690 250 L668 278 L664 316 L644 338 L616 320 L598 282 L568 242 L536 226 L498 214 L468 228 L496 266 L528 302 L552 332 L534 344 L506 324 L478 292 L442 262 L408 224 L366 206 L332 214 L298 222 L272 248 L244 274 L216 312 L176 328 L128 320 L86 308 Z"/>
-        <!-- Sicilia, Sardinia, Corsica -->
         <path d="M474 344 L518 338 L508 362 L478 358 Z"/>
         <path d="M382 284 L402 282 L404 324 L382 326 Z"/>
         <path d="M386 248 L402 246 L404 272 L386 274 Z"/>
-        <!-- Creta -->
         <path d="M642 366 L706 364 L708 378 L644 380 Z"/>
-        <!-- North Africa & Aegyptus -->
         <path d="M88 480 L94 386 L154 366 L224 374 L298 378 L368 372 L426 376 L458 408 L516 426 L588 422 L658 416 L732 414 L778 412 L826 392 L880 356 L880 480 Z"/>
       </g>
 
-      <!-- Sea Label -->
       <text x="530" y="392" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14" letter-spacing="4" fill="#2C4A63" opacity="0.48">MARE NOSTRUM</text>
 
-      <!-- Decorative Compass Rose -->
       <g transform="translate(86, 412)" opacity="0.82">
         <circle cx="0" cy="0" r="34" fill="#FFFDF8" fill-opacity="0.72" stroke="#9B8969" stroke-width="1.2"/>
         <circle cx="0" cy="0" r="28" fill="none" stroke="#C59B27" stroke-width="0.9"/>
@@ -594,7 +662,6 @@ function buildEmpireMapSvg(profile, unlockState) {
         <text x="0" y="-38" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#2A2420">N</text>
       </g>
 
-      <!-- Province Region Watermarks -->
       <g font-family="Georgia, serif" font-size="11" letter-spacing="2.2" fill="#665B50" opacity="0.62" text-anchor="middle">
         <text x="292" y="148">GALLIA</text>
         <text x="172" y="274">HISPANIA</text>
@@ -605,10 +672,7 @@ function buildEmpireMapSvg(profile, unlockState) {
         <text x="225" y="64" font-size="9.5" letter-spacing="1.2">BRITANNIA</text>
       </g>
 
-      <!-- Roman Roads -->
       ${roadsSvg}
-
-      <!-- City Nodes -->
       ${cityNodesSvg}
     </svg>
   `;
@@ -628,48 +692,6 @@ function columnIconSvg() {
    Dashboard Renderer
    ========================================================================== */
 
-function summarizeProfileCards(profile, now = Date.now()) {
-  const byEntry = new Map();
-  for (const [key, card] of Object.entries(profile.cards || {})) {
-    const sep = key.lastIndexOf('__');
-    if (sep <= 0 || !card) continue;
-    const entryId = key.slice(0, sep);
-    let rec = byEntry.get(entryId);
-    if (!rec) {
-      rec = { studied: false, due: false };
-      byEntry.set(entryId, rec);
-    }
-    if (Number(card.lastReviewed) > 0) rec.studied = true;
-    if (isCardDue(card, now)) rec.due = true;
-  }
-
-  let totalDue = 0;
-  let totalWordsStudied = 0;
-  const perLesson = new Map();
-  let firstDueLessonId = null;
-
-  for (const [entryId, rec] of byEntry.entries()) {
-    const m = entryId.match(/^l(\d+)_/);
-    const lessonId = m ? `lesson_${String(Number(m[1])).padStart(3, '0')}` : null;
-    if (rec.studied) totalWordsStudied += 1;
-    if (rec.due) {
-      totalDue += 1;
-      if (lessonId && !firstDueLessonId) firstDueLessonId = lessonId;
-    }
-    if (lessonId) {
-      let lr = perLesson.get(lessonId);
-      if (!lr) {
-        lr = { studied: 0, due: 0 };
-        perLesson.set(lessonId, lr);
-      }
-      if (rec.studied) lr.studied += 1;
-      if (rec.due) lr.due += 1;
-    }
-  }
-
-  return { totalDue, totalWordsStudied, perLesson, firstDueLessonId };
-}
-
 async function renderDashboard() {
   const app = document.getElementById('app');
   const profile = getActiveProfile();
@@ -677,19 +699,20 @@ async function renderDashboard() {
   const selectedCity = cities.find((c) => c.id === state.selectedCityId) || cities[0];
   state.selectedCityId = selectedCity.id;
 
-  // Compute due/studied stats directly from profile.cards without fetching all 94 lesson shards
   const unlockState = computeUnlockState(profile, state.registry);
   saveStore();
-  const { totalDue, perLesson, firstDueLessonId } = summarizeProfileCards(profile);
-
+  const summary = summarizeProfileWords(profile, unlockState);
   const sealedCitiesCount = cities.filter((c) => getCityStatus(profile, c, unlockState) === 'sealed').length;
   const cityLessons = getCityLessons(selectedCity);
   const cityStatus = getCityStatus(profile, selectedCity, unlockState);
   const citySealedLessons = cityLessons.filter((l) => isLessonSealed(profile, l.id)).length;
   const cityUnlockedLessons = cityLessons.filter((l) => unlockState.isLessonUnlocked(l.lessonNumber)).length;
-  const dueLessonMeta = firstDueLessonId
-    ? state.registry.lessons.find((l) => l.id === firstDueLessonId && unlockState.isLessonUnlocked(l.lessonNumber))
-    : null;
+
+  const dailyParts = [];
+  if (summary.totalProblemWords > 0) dailyParts.push(`${summary.totalProblemWords} problem`);
+  if (summary.totalDue > 0) dailyParts.push(`${summary.totalDue} due`);
+  if (summary.frontierNewCount > 0) dailyParts.push(`${Math.min(summary.frontierNewCount, MAX_NEW_PER_DAILY)} new`);
+  const dailyMetaText = dailyParts.length > 0 ? dailyParts.join(' · ') : `${DAILY_DRILL_SIZE} review words ready`;
 
   const cityLessonsHtml = cityLessons.length
     ? cityLessons
@@ -702,7 +725,7 @@ async function renderDashboard() {
           if (!unlocked) {
             const prevMeta = state.registry.lessons.find((l) => l.lessonNumber === meta.lessonNumber - 1);
             const unlockHint = prevMeta
-              ? `Reach 80% word mastery in Lesson ${prevMeta.lessonNumber} (${prevMeta.title}) and your unlocked word bank to open.`
+              ? `Reach 80% provable mastery in Lesson ${prevMeta.lessonNumber} (${prevMeta.title}) and your unlocked word bank to open.`
               : 'Reach 80% mastery in earlier lessons to unlock.';
             return `
               <article class="lesson-card is-locked" data-lesson-id="${escapeHtml(meta.id)}">
@@ -720,40 +743,37 @@ async function renderDashboard() {
 
           const vocabOpen = state.vocabExpandedIds.has(meta.id);
           const lessonData = vocabOpen ? state.lessonCache.get(meta.id) : null;
-          const lp = profile.lessons[meta.id]?.drillsCompleted || {};
-          const doneCount = countDrillsDone(profile, meta.id);
           const sealed = isLessonSealed(profile, meta.id);
-          const pct = Math.round((doneCount / 3) * 100);
-          const lr = perLesson.get(meta.id) || { studied: 0, due: 0 };
-          const dueInLesson = lr.due;
-          const studiedInLesson = lr.studied;
-          const lessonSubText =
-            dueInLesson > 0
-              ? `${dueInLesson} due for review · ${studiedInLesson} / ${meta.entryCount} studied`
-              : studiedInLesson > 0
-                ? `All caught up · ${studiedInLesson} / ${meta.entryCount} studied`
-                : `New lesson · ${meta.entryCount} words to learn`;
+          const lr = summary.perLesson.get(meta.id) || { mastered: 0, learning: 0, problems: 0, due: 0 };
+          const lessonSubParts = [];
+          if (lr.problems > 0) lessonSubParts.push(`${lr.problems} trouble spot${lr.problems === 1 ? '' : 's'}`);
+          if (lr.due > 0) lessonSubParts.push(`${lr.due} due`);
+          if (lr.learning > 0) lessonSubParts.push(`${lr.learning} in progress`);
+          const lessonSubText = lessonSubParts.length > 0 ? lessonSubParts.join(' · ') : `New lesson · ${meta.entryCount} words to learn`;
 
           const vocabRows = lessonData
             ? lessonData.entries
                 .map((entry) => {
-                  const mrec = profile.mastery?.[entry.id];
-                  const isMast = isWordMastered(mrec);
-                  const hasAtt = Array.isArray(mrec?.recent) && mrec.recent.length > 0;
-                  const accPct = hasAtt ? Math.round(getWordAccuracy(mrec) * 100) : 0;
-                  const mastBadge = isMast
-                    ? `<span class="mastery-pill is-mastered">★ ${accPct}%</span>`
-                    : hasAtt
-                      ? `<span class="mastery-pill is-learning">${accPct}%</span>`
-                      : `<span class="mastery-pill is-new">New</span>`;
+                  const rec = getWordRecord(profile, entry.id);
+                  const steps = getWordProgressSteps(rec);
+                  let badgeHtml;
+                  if (isWordMastered(rec)) {
+                    badgeHtml = `<span class="mastery-pill is-mastered">★ Mastered</span>`;
+                  } else if (isWordProblem(rec)) {
+                    badgeHtml = `<span class="mastery-pill is-problem">⚠ Trouble (${rec.missCount} miss${rec.missCount === 1 ? '' : 'es'})</span>`;
+                  } else if (rec.state === 'learning') {
+                    badgeHtml = `<span class="mastery-pill is-learning">${steps.done}/${steps.total} proven</span>`;
+                  } else {
+                    badgeHtml = `<span class="mastery-pill is-new">New</span>`;
+                  }
                   return `
                   <tr>
                     <td><span class="vocab-lemma">${escapeHtml(entry.nom)}</span></td>
                     <td><span class="vocab-gen">${escapeHtml(entry.gen || '—')}</span></td>
                     <td>${genderBadgeHtml(entry.gender) || '—'}</td>
                     <td>${escapeHtml(entry.english)}</td>
-                    <td>${(entry.derivatives || []).map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`).join(' ')}</td>
-                    <td>${mastBadge}</td>
+                    <td>${(entry.derivatives || []).map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`).join(' ') || '<span class="muted-dash">—</span>'}</td>
+                    <td>${badgeHtml}</td>
                     <td>
                       <button type="button" class="btn-audio btn-sm" data-speak-word="${escapeHtml(entry.gen && entry.gen !== 'indecl.' ? `${entry.nom}, ${entry.gen}` : entry.nom)}" aria-label="Read ${escapeHtml(entry.nom)} aloud">🔊</button>
                     </td>
@@ -770,39 +790,35 @@ async function renderDashboard() {
                   <h3 class="lesson-title">${escapeHtml(meta.title)}</h3>
                   <div class="lesson-sub">${escapeHtml(lessonSubText)}</div>
                   <div class="lesson-mastery-row">
-                    <span class="mastery-label">Mastery: <strong>${masteredCount} / ${meta.entryCount}</strong> (${masteredPct}%)</span>
-                    <span class="mastery-target">${masteredCount >= neededCount ? '✓ Unlock threshold met' : `Need ${neededCount} (80%) to unlock next`}</span>
+                    <span class="mastery-label">Mastered: <strong>${masteredCount} / ${meta.entryCount}</strong> (${masteredPct}%)</span>
+                    <span class="mastery-target">${masteredCount >= neededCount ? '✓ Seal earned (80%+)' : `Need ${neededCount} (80%) to seal & unlock`}</span>
                   </div>
                 </div>
                 <div class="lesson-progress-wrap">
                   <div class="lesson-progress-labels">
-                    <span>${sealed ? 'Imperial Seal Earned' : `${doneCount} / 3 drills`}</span>
-                    <span>${pct}%</span>
+                    <span>${sealed ? 'Imperial Seal Earned' : 'Provable Mastery'}</span>
+                    <span>${masteredPct}%</span>
                   </div>
                   <div class="progress-track">
-                    <div class="progress-fill" style="width:${pct}%"></div>
+                    <div class="progress-fill" style="width:${masteredPct}%"></div>
                   </div>
                 </div>
               </div>
 
               <div class="drill-checklist">
-                <span class="drill-check-pill ${lp.flashcards ? 'is-done' : ''}">${lp.flashcards ? '✓' : '1.'} Flashcards</span>
-                <span class="drill-check-pill ${lp.derivatives ? 'is-done' : ''}">${lp.derivatives ? '✓' : '2.'} Derivative Bridge</span>
-                <span class="drill-check-pill ${lp.builder ? 'is-done' : ''}">${lp.builder ? '✓' : '3.'} Form &amp; Gender</span>
+                <span class="drill-check-pill ${lr.mastered > 0 ? 'is-done' : ''}">★ ${lr.mastered} Mastered</span>
+                <span class="drill-check-pill">${lr.learning} In Progress</span>
+                ${lr.problems > 0 ? `<span class="drill-check-pill is-problem">⚠ ${lr.problems} Trouble Spot${lr.problems === 1 ? '' : 's'}</span>` : ''}
               </div>
 
-              <div class="drill-launch-grid">
-                <button type="button" class="drill-launch-btn drill-launch-btn--primary" data-launch-lesson="${escapeHtml(meta.id)}" data-launch-mode="flashcards">
-                  <span class="drill-launch-title">1. SRS Flashcards</span>
-                  <span class="drill-launch-desc">EN ↔ LA recall, derivatives &amp; audio</span>
+              <div class="drill-launch-grid drill-launch-grid--two">
+                <button type="button" class="drill-launch-btn drill-launch-btn--gold" data-launch-lesson="${escapeHtml(meta.id)}" data-launch-mode="learn">
+                  <span class="drill-launch-title">1. Word Lesson</span>
+                  <span class="drill-launch-desc">Study forms, audio &amp; English derivative memory tricks</span>
                 </button>
-                <button type="button" class="drill-launch-btn drill-launch-btn--gold" data-launch-lesson="${escapeHtml(meta.id)}" data-launch-mode="derivatives">
-                  <span class="drill-launch-title">2. Derivative Bridge</span>
-                  <span class="drill-launch-desc">Match English words to Latin stems</span>
-                </button>
-                <button type="button" class="drill-launch-btn drill-launch-btn--slate" data-launch-lesson="${escapeHtml(meta.id)}" data-launch-mode="builder">
-                  <span class="drill-launch-title">3. Form &amp; Gender Builder</span>
-                  <span class="drill-launch-desc">Build Nominative, Genitive &amp; Gender step by step</span>
+                <button type="button" class="drill-launch-btn drill-launch-btn--primary" data-launch-lesson="${escapeHtml(meta.id)}" data-launch-mode="practice">
+                  <span class="drill-launch-title">2. Practice &amp; Prove Mastery</span>
+                  <span class="drill-launch-desc">Meaning Match, Tap → Type Recall &amp; Form Builder</span>
                 </button>
               </div>
 
@@ -822,8 +838,8 @@ async function renderDashboard() {
                              <th>Genitive</th>
                              <th>Gen.</th>
                              <th>English</th>
-                             <th>Derivatives</th>
-                             <th>Mastery</th>
+                             <th>Memory Bridge</th>
+                             <th>Evidence</th>
                              <th>Audio</th>
                            </tr>
                          </thead>
@@ -860,7 +876,7 @@ async function renderDashboard() {
   const lockedCityBannerHtml =
     cityStatus === 'locked' && unlockState.frontierLesson
       ? `<div class="lesson-locked-banner" data-testid="locked-city-banner">
-           <strong>Locked Province:</strong> Reach <strong>80% mastery</strong> in your unlocked word bank
+           <strong>Locked Province:</strong> Reach <strong>80% provable mastery</strong> in your unlocked word bank
            (currently <strong>${unlockState.bankMastered} / ${unlockState.bankTotal}</strong> mastered, ${Math.round(unlockState.bankPct * 100)}%)
            and frontier <strong>Lesson ${unlockState.frontierLesson.lessonNumber}</strong>
            (${unlockState.frontierMastered} / ${unlockState.frontierTotal} mastered, need ${unlockState.frontierNeeded})
@@ -872,13 +888,20 @@ async function renderDashboard() {
     <section class="dashboard-intro">
       <div>
         <h1>Empire Map &amp; Study Log</h1>
-        <p class="dashboard-lead">Master classical Latin nouns, stems, and English derivatives along the roads of the Roman Empire. Complete all three drills for a lesson to stamp its Imperial wax seal.</p>
+        <p class="dashboard-lead">Prove mastery of classical Latin nouns, meanings, and forms across the Roman Empire. Preview derivatives as memory tricks, then earn each Imperial wax seal through objective drills.</p>
+        <div class="hero-meta-row">
+          <span class="streak-pill">Streak: <strong>${profile.stats.streakDays || 0}d</strong></span>
+          <span class="daily-breakdown">${escapeHtml(dailyMetaText)}</span>
+        </div>
       </div>
-      ${
-        dueLessonMeta && totalDue > 0
-          ? `<button type="button" class="btn btn-primary" id="quick-review-btn">Review Due Cards (${totalDue})</button>`
-          : ''
-      }
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="daily-drill-btn">Start Daily Drill (${DAILY_DRILL_SIZE})</button>
+        ${
+          summary.totalProblemWords > 0
+            ? `<button type="button" class="btn btn-gold" id="problem-drill-btn">Drill Problem Areas (${summary.totalProblemWords})</button>`
+            : ''
+        }
+      </div>
     </section>
 
     <section class="stats-ribbon" aria-label="Progress summary">
@@ -886,17 +909,17 @@ async function renderDashboard() {
         <span class="stat-value" data-testid="mastered-stat">${unlockState.bankMastered} / ${unlockState.bankTotal}</span>
         <span class="stat-label">Words Mastered (${Math.round(unlockState.bankPct * 100)}%)</span>
       </div>
+      <div class="stat-tile stat-tile--problem">
+        <span class="stat-value" data-testid="problem-stat">${summary.totalProblemWords}</span>
+        <span class="stat-label">Problem Areas</span>
+      </div>
       <div class="stat-tile stat-tile--slate">
-        <span class="stat-value">${totalDue}</span>
+        <span class="stat-value" data-testid="due-stat">${summary.totalDue}</span>
         <span class="stat-label">Due Today</span>
       </div>
       <div class="stat-tile stat-tile--gold">
         <span class="stat-value">${sealedCitiesCount} / ${cities.length}</span>
         <span class="stat-label">Sealed Cities</span>
-      </div>
-      <div class="stat-tile stat-tile--olive">
-        <span class="stat-value">${profile.stats.streakDays || 0}d</span>
-        <span class="stat-label">Study Streak</span>
       </div>
     </section>
 
@@ -961,12 +984,9 @@ async function renderDashboard() {
     </section>
   `;
 
-  // Wire Quick Review button
-  document.getElementById('quick-review-btn')?.addEventListener('click', () => {
-    if (dueLessonMeta) startDrill(dueLessonMeta.id, 'flashcards');
-  });
+  document.getElementById('daily-drill-btn')?.addEventListener('click', () => startDailyDrill());
+  document.getElementById('problem-drill-btn')?.addEventListener('click', () => startProblemAreasDrill());
 
-  // Wire SVG map city clicks & keyboard activation
   app.querySelectorAll('[data-city-id]').forEach((node) => {
     const activate = () => {
       state.selectedCityId = node.dataset.cityId;
@@ -982,7 +1002,6 @@ async function renderDashboard() {
     });
   });
 
-  // Wire accessible city strip buttons
   app.querySelectorAll('[data-select-city]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.selectedCityId = btn.dataset.selectCity;
@@ -990,14 +1009,12 @@ async function renderDashboard() {
     });
   });
 
-  // Wire drill launchers
   app.querySelectorAll('[data-launch-lesson]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      startDrill(btn.dataset.launchLesson, btn.dataset.launchMode);
+      startLessonView(btn.dataset.launchLesson, btn.dataset.launchMode);
     });
   });
 
-  // Wire vocab preview toggles (lazy-load lesson JSON on demand)
   app.querySelectorAll('[data-toggle-vocab]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const id = btn.dataset.toggleVocab;
@@ -1018,7 +1035,6 @@ async function renderDashboard() {
     });
   });
 
-  // Wire table audio buttons
   app.querySelectorAll('[data-speak-word]').forEach((btn) => {
     btn.addEventListener('click', () => {
       speakLatin(btn.dataset.speakWord);
@@ -1027,13 +1043,22 @@ async function renderDashboard() {
 }
 
 /* ==========================================================================
-   Drill View & Navigation
+   Shared Evidence Callbacks & Session Navigation
    ========================================================================== */
 
 function cleanupActiveDrill() {
   if (typeof state.activeDrillCleanup === 'function') {
     state.activeDrillCleanup();
     state.activeDrillCleanup = null;
+  }
+}
+
+function blurNonInputFocus() {
+  if (
+    document.activeElement instanceof HTMLElement &&
+    !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)
+  ) {
+    document.activeElement.blur();
   }
 }
 
@@ -1045,34 +1070,124 @@ function navigateToDashboard() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-async function startDrill(lessonId, mode) {
+function createEvidenceTracker(focusLessonId = null) {
+  const unlockedLessons = [];
+  const unlockedCities = [];
+  let sealedLessonNow = false;
+  const focusAlreadySealed = focusLessonId ? isLessonSealed(getActiveProfile(), focusLessonId) : false;
+
+  const checkLessonSeal = (profile, lessonId) => {
+    const meta = state.registry?.lessons.find((l) => l.id === lessonId);
+    if (!meta || meta.entryCount <= 0) return false;
+    const lp = getLessonProgress(profile, lessonId);
+    if (lp.sealedAt) return false;
+    let mastered = 0;
+    for (const [entryId, rec] of Object.entries(profile.words || {})) {
+      if (lessonIdFromEntryId(entryId) === lessonId && isWordMastered(rec)) {
+        mastered += 1;
+      }
+    }
+    if (mastered / meta.entryCount >= MASTERY_THRESHOLD) {
+      lp.sealedAt = Date.now();
+      return true;
+    }
+    return false;
+  };
+
+  return {
+    onIntroduceWord(entryId) {
+      const profile = getActiveProfile();
+      markWordIntroduced(profile, entryId);
+      const lessonId = lessonIdFromEntryId(entryId);
+      if (lessonId) getLessonProgress(profile, lessonId).lastStudiedAt = Date.now();
+      saveStore();
+    },
+    onClearRemediation(entryId) {
+      const profile = getActiveProfile();
+      clearRemediationFlag(profile, entryId);
+      saveStore();
+    },
+    onRecordSkill(entryId, skill, isCorrect) {
+      const profile = getActiveProfile();
+      const before = computeUnlockState(profile, state.registry);
+      const beforeMax = before.highWater;
+      const beforeCities = new Set(
+        state.registry.cities.filter((c) => before.isCityUnlocked(c)).map((c) => c.name)
+      );
+
+      const result = recordSkillResult(profile, entryId, skill, isCorrect);
+      profile.stats.totalReviews = (profile.stats.totalReviews || 0) + 1;
+      touchStreak(profile);
+
+      const lessonId = lessonIdFromEntryId(entryId);
+      if (lessonId) {
+        getLessonProgress(profile, lessonId).lastStudiedAt = Date.now();
+        const sealedNow = checkLessonSeal(profile, lessonId);
+        if (sealedNow && (!focusLessonId || focusLessonId === lessonId)) {
+          sealedLessonNow = true;
+        }
+      }
+
+      const after = computeUnlockState(profile, state.registry);
+      if (after.highWater > beforeMax) {
+        for (const l of state.registry.lessons) {
+          if (l.lessonNumber > beforeMax && l.lessonNumber <= after.highWater) {
+            if (!unlockedLessons.some((u) => u.id === l.id)) {
+              unlockedLessons.push(l);
+            }
+          }
+        }
+        for (const c of state.registry.cities) {
+          if (!beforeCities.has(c.name) && after.isCityUnlocked(c) && !unlockedCities.includes(c.name)) {
+            unlockedCities.push(c.name);
+          }
+        }
+      }
+
+      saveStore();
+      return result;
+    },
+    onComplete() {
+      saveStore();
+      return {
+        sealedNow: sealedLessonNow,
+        alreadySealed: !sealedLessonNow && focusAlreadySealed,
+        unlockedLessons: unlockedLessons.slice(),
+        unlockedCities: unlockedCities.slice(),
+      };
+    },
+  };
+}
+
+async function startLessonView(lessonId, mode = 'practice') {
   const launchSeq = (state.drillLaunchSeq += 1);
   cleanupActiveDrill();
+
   const profileCheck = getActiveProfile();
   const metaCheck = state.registry?.lessons.find((l) => l.id === lessonId);
   const preUnlock = computeUnlockState(profileCheck, state.registry);
   if (metaCheck && !preUnlock.isLessonUnlocked(metaCheck.lessonNumber)) {
-    state.selectedCityId = state.registry.cities.find((c) => c.name.toLowerCase() === metaCheck.city.toLowerCase())?.id || state.selectedCityId;
+    state.selectedCityId =
+      state.registry.cities.find((c) => c.name.toLowerCase() === metaCheck.city.toLowerCase())?.id ||
+      state.selectedCityId;
     navigateToDashboard();
     return;
   }
 
   const lesson = await loadLesson(lessonId);
+  // Ensure distractor pool always has >= 4 entries
+  let distractorPool = lesson.entries.slice();
+  if (distractorPool.length < 4 && lessonId !== 'lesson_001') {
+    const l1 = await loadLesson('lesson_001');
+    distractorPool = [...distractorPool, ...l1.entries];
+  }
   if (launchSeq !== state.drillLaunchSeq) return;
   cleanupActiveDrill();
-  if (
-    document.activeElement instanceof HTMLElement &&
-    !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)
-  ) {
-    document.activeElement.blur();
-  }
+  blurNonInputFocus();
+
   state.view = 'drill';
   state.activeLessonId = lessonId;
   state.activeMode = mode;
-
-  // Track any newly unlocked lessons/cities earned during this drill session
-  const sessionUnlockedLessons = [];
-  const sessionUnlockedCities = [];
 
   const app = document.getElementById('app');
   app.innerHTML = `
@@ -1084,10 +1199,9 @@ async function startDrill(lessonId, mode) {
       </div>
     </div>
 
-    <div class="mode-tabs" role="tablist" aria-label="Drill mode">
-      <button type="button" role="tab" aria-selected="${mode === 'flashcards'}" class="mode-tab ${mode === 'flashcards' ? 'is-active' : ''}" data-switch-mode="flashcards">1. SRS Flashcards</button>
-      <button type="button" role="tab" aria-selected="${mode === 'derivatives'}" class="mode-tab ${mode === 'derivatives' ? 'is-active' : ''}" data-switch-mode="derivatives">2. Derivative Bridge</button>
-      <button type="button" role="tab" aria-selected="${mode === 'builder'}" class="mode-tab ${mode === 'builder' ? 'is-active' : ''}" data-switch-mode="builder">3. Form &amp; Gender Builder</button>
+    <div class="mode-tabs" role="tablist" aria-label="Lesson stage">
+      <button type="button" role="tab" aria-selected="${mode === 'learn'}" class="mode-tab ${mode === 'learn' ? 'is-active' : ''}" data-switch-mode="learn">1. Word Lesson</button>
+      <button type="button" role="tab" aria-selected="${mode === 'practice'}" class="mode-tab ${mode === 'practice' ? 'is-active' : ''}" data-switch-mode="practice">2. Practice &amp; Prove Mastery</button>
     </div>
 
     <div id="drill-mount"></div>
@@ -1095,95 +1209,251 @@ async function startDrill(lessonId, mode) {
 
   document.getElementById('back-to-map-btn')?.addEventListener('click', navigateToDashboard);
   app.querySelectorAll('[data-switch-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => startDrill(lessonId, btn.dataset.switchMode));
+    btn.addEventListener('click', () => startLessonView(lessonId, btn.dataset.switchMode));
   });
 
   const mount = document.getElementById('drill-mount');
-  const ctx = {
-    lesson,
-    getProfile: () => getActiveProfile(),
-    onWordAttempt: (entryId, isCorrect) => {
-      const profile = getActiveProfile();
-      const before = computeUnlockState(profile, state.registry);
-      const beforeMax = before.highWater;
-      const beforeCities = new Set(
-        state.registry.cities.filter((c) => before.isCityUnlocked(c)).map((c) => c.name)
-      );
-      recordWordAttempt(profile, entryId, isCorrect);
-      const after = computeUnlockState(profile, state.registry);
-      if (after.highWater > beforeMax) {
-        for (const l of state.registry.lessons) {
-          if (l.lessonNumber > beforeMax && l.lessonNumber <= after.highWater) {
-            if (!sessionUnlockedLessons.some((u) => u.id === l.id)) {
-              sessionUnlockedLessons.push(l);
-            }
-          }
-        }
-        for (const c of state.registry.cities) {
-          if (!beforeCities.has(c.name) && after.isCityUnlocked(c) && !sessionUnlockedCities.includes(c.name)) {
-            sessionUnlockedCities.push(c.name);
-          }
-        }
-      }
-      saveStore();
-    },
-    onRateCard: (entryId, dir, nextState) => {
-      const profile = getActiveProfile();
-      profile.cards[`${entryId}__${dir}`] = nextState;
-      profile.stats.totalReviews = (profile.stats.totalReviews || 0) + 1;
-      touchStreak(profile);
-      const lp = getLessonProgress(profile, lesson.id);
-      lp.lastStudiedAt = Date.now();
-      saveStore();
-    },
-    onComplete: ({ mode: completedMode, correct, total }) => {
-      const profile = getActiveProfile();
-      const lp = getLessonProgress(profile, lesson.id);
-      const alreadySealed = Boolean(lp.sealedAt);
-      lp.drillsCompleted[completedMode] = true;
-      lp.lastStudiedAt = Date.now();
-      if (typeof correct === 'number' && typeof total === 'number' && total > 0) {
-        const pct = Math.round((correct / total) * 100);
-        lp.bestScores[completedMode] = Math.max(lp.bestScores[completedMode] || 0, pct);
-      }
-      touchStreak(profile);
+  const tracker = createEvidenceTracker(lessonId);
 
-      let sealedNow = false;
-      if (
-        !alreadySealed &&
-        lp.drillsCompleted.flashcards &&
-        lp.drillsCompleted.builder &&
-        lp.drillsCompleted.derivatives
-      ) {
-        lp.sealedAt = Date.now();
-        sealedNow = true;
-      }
-      saveStore();
-      return {
-        sealedNow,
-        alreadySealed,
-        unlockedLessons: sessionUnlockedLessons.slice(),
-        unlockedCities: sessionUnlockedCities.slice(),
-      };
-    },
-    onSwitchMode: (nextMode) => startDrill(lessonId, nextMode),
-    onBackToMap: navigateToDashboard,
-  };
-
-  if (mode === 'flashcards') {
-    state.activeDrillCleanup = renderFlashcardsDrill(mount, ctx);
-  } else if (mode === 'builder') {
-    state.activeDrillCleanup = renderBuilderDrill(mount, ctx);
-  } else if (mode === 'derivatives') {
-    state.activeDrillCleanup = renderDerivativeDrill(mount, ctx);
+  if (mode === 'learn') {
+    state.activeDrillCleanup = renderWordLesson(mount, {
+      lesson,
+      getProfile: () => getActiveProfile(),
+      onIntroduceWord: tracker.onIntroduceWord,
+      onSwitchMode: (nextMode) => startLessonView(lessonId, nextMode),
+      onBackToMap: navigateToDashboard,
+    });
+  } else {
+    state.activeDrillCleanup = renderPracticeDrill(mount, {
+      items: lesson.entries.map((entry) => ({ entry, lessonMeta: metaCheck })),
+      distractorPool,
+      sessionKind: 'lesson',
+      sessionTitle: `Lesson ${lesson.lessonNumber}`,
+      cityName: lesson.city,
+      getProfile: () => getActiveProfile(),
+      onIntroduceWord: tracker.onIntroduceWord,
+      onClearRemediation: tracker.onClearRemediation,
+      onRecordSkill: tracker.onRecordSkill,
+      onComplete: tracker.onComplete,
+      onSwitchMode: (nextMode) => startLessonView(lessonId, nextMode),
+      onBackToMap: navigateToDashboard,
+    });
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+async function resolveItemsByIds(ids, loadedLessonsMap) {
+  const needed = new Set();
+  for (const id of ids) {
+    const lid = lessonIdFromEntryId(id);
+    if (lid) needed.add(lid);
+  }
+  await Promise.all(
+    Array.from(needed).map(async (lid) => {
+      const data = await loadLesson(lid);
+      loadedLessonsMap.set(lid, data);
+    })
+  );
+  const items = [];
+  for (const id of ids) {
+    const lid = lessonIdFromEntryId(id);
+    const data = lid ? loadedLessonsMap.get(lid) : null;
+    const entry = data?.entries.find((e) => e.id === id);
+    const lessonMeta = state.registry.lessons.find((l) => l.id === lid);
+    if (entry && lessonMeta) items.push({ entry, lessonMeta });
+  }
+  return items;
+}
+
+async function startDailyDrill(excludeIds = new Set()) {
+  const launchSeq = (state.drillLaunchSeq += 1);
+  cleanupActiveDrill();
+
+  const profile = getActiveProfile();
+  const unlockState = computeUnlockState(profile, state.registry);
+  const summary = summarizeProfileWords(profile, unlockState);
+
+  const pickedIds = [];
+  const seen = new Set(excludeIds);
+  const addId = (id) => {
+    if (pickedIds.length >= DAILY_DRILL_SIZE || seen.has(id)) return false;
+    seen.add(id);
+    pickedIds.push(id);
+    return true;
+  };
+
+  // 1. Problem areas first
+  for (const id of summary.problemIds) addId(id);
+  // 2. Due SRS reviews
+  for (const id of summary.dueIds) addId(id);
+  // 3. In-progress learning words
+  for (const id of summary.learningIds) addId(id);
+
+  // Load frontier lesson (+ Lesson 1 for distractor safety)
+  const loadedLessons = new Map();
+  const frontier = unlockState.frontierLesson || state.registry.lessons[0];
+  if (frontier) {
+    loadedLessons.set(frontier.id, await loadLesson(frontier.id));
+  }
+  if (!loadedLessons.has('lesson_001')) {
+    loadedLessons.set('lesson_001', await loadLesson('lesson_001'));
+  }
+
+  // 4. Add brand-new words from frontier (capped at MAX_NEW_PER_DAILY first)
+  const frontierData = frontier ? loadedLessons.get(frontier.id) : null;
+  const frontierNewEntries = frontierData
+    ? frontierData.entries.filter((e) => getWordRecord(profile, e.id).state === 'new' && !seen.has(e.id))
+    : [];
+
+  let newAdded = 0;
+  for (const e of frontierNewEntries) {
+    if (newAdded >= MAX_NEW_PER_DAILY || pickedIds.length >= DAILY_DRILL_SIZE) break;
+    if (addId(e.id)) newAdded += 1;
+  }
+
+  // 5. Top up if fewer than 10 items using remaining frontier new words or unmastered/all frontier words
+  if (pickedIds.length < DAILY_DRILL_SIZE && frontierData) {
+    for (const e of frontierNewEntries) {
+      if (pickedIds.length >= DAILY_DRILL_SIZE) break;
+      addId(e.id);
+    }
+  }
+  if (pickedIds.length < DAILY_DRILL_SIZE && frontierData) {
+    for (const e of frontierData.entries) {
+      if (pickedIds.length >= DAILY_DRILL_SIZE) break;
+      addId(e.id);
+    }
+  }
+  // Fallback: top up from lesson_001 if still short (e.g. small frontier lesson)
+  if (pickedIds.length < DAILY_DRILL_SIZE && loadedLessons.has('lesson_001')) {
+    for (const e of loadedLessons.get('lesson_001').entries) {
+      if (pickedIds.length >= DAILY_DRILL_SIZE) break;
+      addId(e.id);
+    }
+  }
+
+  const items = await resolveItemsByIds(pickedIds, loadedLessons);
+  if (launchSeq !== state.drillLaunchSeq) return;
+  cleanupActiveDrill();
+  blurNonInputFocus();
+
+  const distractorPool = [];
+  for (const data of loadedLessons.values()) {
+    distractorPool.push(...data.entries);
+  }
+
+  const nextExclude = new Set(seen);
+  const totalUnlockedCandidates =
+    summary.problemIds.length + summary.dueIds.length + summary.learningIds.length + frontierNewEntries.length;
+  const hasMoreDaily = totalUnlockedCandidates > nextExclude.size || frontierNewEntries.length > newAdded;
+
+  state.view = 'drill';
+  state.activeLessonId = null;
+  state.activeMode = 'daily';
+
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="drill-topbar">
+      <div class="drill-breadcrumb">
+        <button type="button" class="btn btn-sm btn-ghost" id="back-to-map-btn">← Empire Map</button>
+        <span class="drill-lesson-tag">Daily Drill</span>
+        <span class="drill-city-tag">${items.length} Words</span>
+      </div>
+    </div>
+    <div id="drill-mount"></div>
+  `;
+  document.getElementById('back-to-map-btn')?.addEventListener('click', navigateToDashboard);
+
+  const tracker = createEvidenceTracker(null);
+  state.activeDrillCleanup = renderPracticeDrill(document.getElementById('drill-mount'), {
+    items,
+    distractorPool,
+    sessionKind: 'daily',
+    sessionTitle: 'Daily Drill',
+    cityName: frontier?.city || 'Roma',
+    getProfile: () => getActiveProfile(),
+    onIntroduceWord: tracker.onIntroduceWord,
+    onClearRemediation: tracker.onClearRemediation,
+    onRecordSkill: tracker.onRecordSkill,
+    onComplete: tracker.onComplete,
+    hasMoreDaily,
+    onContinueMore: () => startDailyDrill(nextExclude),
+    onBackToMap: navigateToDashboard,
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function startProblemAreasDrill() {
+  const launchSeq = (state.drillLaunchSeq += 1);
+  cleanupActiveDrill();
+
+  const profile = getActiveProfile();
+  const unlockState = computeUnlockState(profile, state.registry);
+  const summary = summarizeProfileWords(profile, unlockState);
+  if (summary.problemIds.length === 0) {
+    navigateToDashboard();
+    return;
+  }
+
+  const pickedIds = summary.problemIds.slice(0, DAILY_DRILL_SIZE);
+  const loadedLessons = new Map();
+  const items = await resolveItemsByIds(pickedIds, loadedLessons);
+  if (!loadedLessons.has('lesson_001')) {
+    loadedLessons.set('lesson_001', await loadLesson('lesson_001'));
+  }
+
+  if (launchSeq !== state.drillLaunchSeq) return;
+  cleanupActiveDrill();
+  blurNonInputFocus();
+
+  const distractorPool = [];
+  for (const data of loadedLessons.values()) {
+    distractorPool.push(...data.entries);
+  }
+
+  state.view = 'drill';
+  state.activeLessonId = null;
+  state.activeMode = 'problems';
+
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="drill-topbar">
+      <div class="drill-breadcrumb">
+        <button type="button" class="btn btn-sm btn-ghost" id="back-to-map-btn">← Empire Map</button>
+        <span class="drill-lesson-tag">Problem Areas Workout</span>
+        <span class="drill-city-tag">${items.length} Trouble ${items.length === 1 ? 'Word' : 'Words'}</span>
+      </div>
+    </div>
+    <div id="drill-mount"></div>
+  `;
+  document.getElementById('back-to-map-btn')?.addEventListener('click', navigateToDashboard);
+
+  const tracker = createEvidenceTracker(null);
+  state.activeDrillCleanup = renderPracticeDrill(document.getElementById('drill-mount'), {
+    items,
+    distractorPool,
+    sessionKind: 'problems',
+    sessionTitle: 'Problem Areas',
+    cityName: 'Roma',
+    getProfile: () => getActiveProfile(),
+    onIntroduceWord: tracker.onIntroduceWord,
+    onClearRemediation: tracker.onClearRemediation,
+    onRecordSkill: tracker.onRecordSkill,
+    onComplete: tracker.onComplete,
+    onBackToMap: navigateToDashboard,
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function renderCurrentView() {
-  if (state.view === 'drill' && state.activeLessonId) {
-    startDrill(state.activeLessonId, state.activeMode);
+  if (state.view === 'drill') {
+    if (state.activeMode === 'daily') startDailyDrill();
+    else if (state.activeMode === 'problems') startProblemAreasDrill();
+    else if (state.activeLessonId) startLessonView(state.activeLessonId, state.activeMode);
+    else renderDashboard();
   } else {
     renderDashboard();
   }

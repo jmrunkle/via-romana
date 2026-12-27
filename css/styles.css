@@ -2291,3 +2291,324 @@ main.container {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   Objective Mastery v2 — Hero Actions, Word Lesson & Multi-Skill Drills
+   ========================================================================== */
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--olive-soft);
+  border: 1px solid rgba(47, 107, 72, 0.35);
+  color: var(--olive-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.daily-breakdown {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-tile--problem {
+  border-top-color: var(--crimson);
+}
+
+.drill-launch-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.drill-check-pill.is-problem {
+  background: var(--crimson-soft);
+  border-color: rgba(140, 35, 35, 0.35);
+  color: var(--crimson-dark);
+}
+
+.mastery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mastery-pill.is-mastered {
+  background: var(--olive-soft);
+  border: 1px solid rgba(47, 107, 72, 0.4);
+  color: var(--olive-dark);
+}
+
+.mastery-pill.is-problem {
+  background: var(--crimson-soft);
+  border: 1px solid rgba(140, 35, 35, 0.4);
+  color: var(--crimson-dark);
+}
+
+.mastery-pill.is-learning {
+  background: var(--slate-soft);
+  border: 1px solid rgba(44, 74, 99, 0.3);
+  color: var(--slate-dark);
+}
+
+.mastery-pill.is-new {
+  background: var(--bg-parchment);
+  border: 1px solid var(--border-stone);
+  color: var(--ink-soft);
+}
+
+.muted-dash {
+  color: var(--ink-soft);
+}
+
+/* Word Lesson & Remediation Card */
+.lesson-study-notice {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.lesson-word-card {
+  text-align: center;
+  padding: 24px 26px;
+}
+
+.lesson-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.practice-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lesson-pill-inline {
+  position: static;
+}
+
+.stage-pill-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.stage-pill-tag--slate {
+  background: var(--slate-soft);
+  border-color: rgba(44, 74, 99, 0.35);
+  color: var(--slate-dark);
+}
+
+.stage-pill-tag--gold {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold-dark);
+}
+
+.stage-pill-tag--problem {
+  background: var(--crimson-soft);
+  border-color: rgba(140, 35, 35, 0.4);
+  color: var(--crimson-dark);
+}
+
+.skill-meta-lesson {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.lesson-word-main {
+  padding: 12px 0 8px;
+}
+
+.lesson-latin {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.6vw, 2.8rem);
+  font-weight: 700;
+  color: var(--crimson);
+  line-height: 1.2;
+}
+
+.lesson-gen-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.lesson-english {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 12px;
+}
+
+.mnemonic-box {
+  margin: 14px auto 0;
+  max-width: 560px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, var(--gold-soft) 0%, #FAF4E4 100%);
+  border: 1px solid rgba(197, 155, 39, 0.55);
+  text-align: center;
+}
+
+.feedback-banner--review .mnemonic-box {
+  background: var(--bg-marble);
+}
+
+.mnemonic-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--gold-dark);
+}
+
+.mnemonic-chips {
+  margin-top: 8px;
+}
+
+.lesson-stem-note {
+  margin: 12px auto 0;
+  max-width: 56ch;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.lesson-skill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-stone);
+}
+
+.lesson-skill-caption {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.skill-dots {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.skill-dot-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-parchment);
+  border: 1px solid var(--border-stone);
+  color: var(--ink-soft);
+}
+
+.skill-dot-pill.is-done {
+  background: var(--olive-soft);
+  border-color: rgba(47, 107, 72, 0.45);
+  color: var(--olive-dark);
+}
+
+.lesson-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Typed Recall Stage 2 */
+.recall-type-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.hint-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.hint-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--bg-parchment);
+  border: 1px solid var(--border-stone);
+  color: var(--ink-muted);
+}
+
+.hint-chip--active {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold-dark);
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 820px) {
+  .drill-launch-grid--two {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 auto;
+  }
+}
