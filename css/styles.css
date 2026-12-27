@@ -2621,53 +2621,55 @@ main.container {
 
 .drill-workspace {
   display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
-  gap: 22px;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 20px;
   align-items: start;
 }
 
 .drill-sidebar {
   position: sticky;
-  top: 82px;
+  top: 70px;
   background: var(--bg-marble);
   border: 1px solid var(--border-stone);
   border-radius: var(--radius-lg);
-  padding: 16px;
+  padding: 12px 13px;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 9px;
 }
 
 .drill-sidebar-head {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
-  padding-bottom: 12px;
+  gap: 5px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--border-stone);
 }
 
 .drill-back-btn {
-  padding-left: 8px;
-  padding-right: 10px;
+  padding-left: 6px;
+  padding-right: 8px;
+  min-height: 30px;
 }
 
 .drill-sidebar-title-wrap {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
 }
 
 .drill-nav-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .drill-nav-label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -2677,23 +2679,23 @@ main.container {
 
 .drill-sidebar-tabs {
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   margin-bottom: 0;
 }
 
 .drill-sidebar-tabs .mode-tab {
   width: 100%;
-  min-height: 40px;
-  padding: 8px 12px;
+  min-height: 34px;
+  padding: 5px 10px;
   border-radius: var(--radius-sm);
   text-align: left;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
 .drill-sidebar-slot {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
 }
 
 .drill-sidebar-slot .segmented {
@@ -2701,29 +2703,32 @@ main.container {
   flex-direction: column;
   width: 100%;
   border-radius: var(--radius-md);
-  padding: 4px;
+  padding: 3px;
   gap: 2px;
 }
 
 .drill-sidebar-slot .segmented button {
   width: 100%;
-  min-height: 36px;
-  padding: 6px 10px;
+  min-height: 30px;
+  padding: 4px 9px;
   border-radius: var(--radius-sm);
   text-align: left;
+  font-size: 0.8rem;
 }
 
 .drill-sidebar-slot .drill-progress-bar {
   margin-bottom: 0;
-  padding-top: 12px;
+  padding-top: 8px;
   border-top: 1px solid var(--border-stone);
 }
 
 .drill-sidebar-slot .drill-progress-meta {
-  flex-direction: column;
-  align-items: flex-start;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 3px;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
 }
 
 .drill-sidebar-slot .lesson-study-notice {
@@ -2811,5 +2816,194 @@ main.container {
     flex-direction: row;
     justify-content: space-between;
     width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Live Mastery Progress Trackers (Sidebar, Per-Word Strip & Summary Panel)
+   ========================================================================== */
+
+.mastery-tracker-box {
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-travertine);
+  border: 1px solid var(--border-stone);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.summary-mastery-panel {
+  width: 100%;
+  max-width: 480px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-travertine);
+  border: 1px solid var(--border-stone);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.mastery-tracker-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mastery-tracker-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+}
+
+.mastery-tracker-count {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.mastery-tracker-count small {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.mastery-tracker-sub {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  line-height: 1.3;
+}
+
+.mastery-evidence-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mastery-evidence-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+}
+
+.mastery-evidence-track {
+  position: relative;
+  height: 9px;
+}
+
+.mastery-evidence-fill {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--olive) 100%);
+}
+
+.mastery-goal-tick {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: var(--ink);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.mastery-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.mastery-skill-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--bg-marble);
+  border: 1px solid var(--border-stone);
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+}
+
+.mastery-skill-chip strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.mastery-skill-chip.is-done {
+  background: var(--olive-soft);
+  border-color: rgba(47, 107, 72, 0.38);
+  color: var(--olive-dark);
+}
+
+.mastery-skill-chip.is-done strong {
+  color: var(--olive-dark);
+}
+
+.mastery-skill-chip.is-problem {
+  background: var(--crimson-soft);
+  border-color: rgba(140, 35, 35, 0.35);
+  color: var(--crimson-dark);
+}
+
+.mastery-skill-chip.is-problem strong {
+  color: var(--crimson-dark);
+}
+
+/* Per-Word Progress Strip inside active quiz cards */
+.word-progress-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: -4px 0 12px;
+}
+
+.word-progress-label {
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.skill-dot-pill.is-current {
+  border-color: var(--slate);
+  background: var(--slate-soft);
+  color: var(--slate-dark);
+  box-shadow: 0 0 0 1.5px var(--slate);
+}
+
+.skill-dot-pill.is-current.is-done {
+  border-color: var(--olive);
+  background: var(--olive-soft);
+  color: var(--olive-dark);
+  box-shadow: 0 0 0 1.5px var(--olive);
+}
+
+.skill-dot-pill.is-mastered-star {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold-dark);
+}
+
+@media (max-width: 899px) {
+  .mastery-skill-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mastery-skill-chip {
+    flex-direction: column;
+    gap: 1px;
+    padding: 3px 4px;
+    font-size: 0.68rem;
   }
 }

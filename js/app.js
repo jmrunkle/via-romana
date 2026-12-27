@@ -22,7 +22,7 @@ import {
   renderWordLesson,
   speakLatin,
   waxSealSvg,
-} from './engine.js?v=5';
+} from './engine.js?v=6';
 
 const STORAGE_KEY = 'via_romana_progress_v1';
 const SCHEMA_VERSION = 2;
@@ -1237,6 +1237,7 @@ async function startLessonView(lessonId, mode = 'practice') {
   } else {
     state.activeDrillCleanup = renderPracticeDrill(mount, {
       items: lesson.entries.map((entry) => ({ entry, lessonMeta: metaCheck })),
+      lessonEntries: lesson.entries,
       distractorPool,
       sidebarSlot,
       sessionKind: 'lesson',
@@ -1382,10 +1383,27 @@ async function startDailyDrill(excludeIds = new Set()) {
   `;
   document.getElementById('back-to-map-btn')?.addEventListener('click', navigateToDashboard);
 
+  const getBankProgress = () => {
+    const p = getActiveProfile();
+    const u = computeUnlockState(p, state.registry);
+    const s = summarizeProfileWords(p, u);
+    return {
+      bankMastered: u.bankMastered,
+      bankTotal: u.bankTotal,
+      frontierLesson: u.frontierLesson,
+      frontierMastered: u.frontierMastered,
+      frontierTotal: u.frontierTotal,
+      frontierNeeded: u.frontierNeeded,
+      problemCount: s.totalProblemWords,
+      dueCount: s.totalDue,
+    };
+  };
+
   const tracker = createEvidenceTracker(null);
   state.activeDrillCleanup = renderPracticeDrill(document.getElementById('drill-mount'), {
     items,
     distractorPool,
+    getBankProgress,
     sidebarSlot: document.getElementById('drill-sidebar-slot'),
     sessionKind: 'daily',
     sessionTitle: 'Daily Drill',
@@ -1453,10 +1471,27 @@ async function startProblemAreasDrill() {
   `;
   document.getElementById('back-to-map-btn')?.addEventListener('click', navigateToDashboard);
 
+  const getBankProgress = () => {
+    const p = getActiveProfile();
+    const u = computeUnlockState(p, state.registry);
+    const s = summarizeProfileWords(p, u);
+    return {
+      bankMastered: u.bankMastered,
+      bankTotal: u.bankTotal,
+      frontierLesson: u.frontierLesson,
+      frontierMastered: u.frontierMastered,
+      frontierTotal: u.frontierTotal,
+      frontierNeeded: u.frontierNeeded,
+      problemCount: s.totalProblemWords,
+      dueCount: s.totalDue,
+    };
+  };
+
   const tracker = createEvidenceTracker(null);
   state.activeDrillCleanup = renderPracticeDrill(document.getElementById('drill-mount'), {
     items,
     distractorPool,
+    getBankProgress,
     sidebarSlot: document.getElementById('drill-sidebar-slot'),
     sessionKind: 'problems',
     sessionTitle: 'Problem Areas',

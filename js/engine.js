@@ -488,24 +488,154 @@ function mnemonicHtml(entry, heading = 'Memory Bridge (English Derivatives)') {
   `;
 }
 
-function skillDotsHtml(rec) {
-  const steps = getWordProgressSteps(rec);
+export function computeLessonMasteryBreakdown(entries, profile) {
+  const list = Array.isArray(entries) ? entries : [];
+  const totalWords = list.length;
+  const neededWords = Math.ceil(MASTERY_THRESHOLD * totalWords);
+  const perWordTarget = MEANING_TARGET + RECALL_TAP_TARGET + FORM_TARGET + RECALL_TYPE_TARGET;
+  const evidenceTotal = totalWords * perWordTarget;
+
+  let masteredWords = 0;
+  let evidenceDone = 0;
+  const skills = { meaning: 0, recallTap: 0, form: 0, recallType: 0 };
+
+  for (const entry of list) {
+    const rec = getWordRecord(profile, entry.id);
+    if (isWordMastered(rec)) masteredWords += 1;
+    const m = Math.min(Number(rec.meaningStreak) || 0, MEANING_TARGET);
+    const rt = Math.min(Number(rec.recallTapStreak) || 0, RECALL_TAP_TARGET);
+    const f = Math.min(Number(rec.formStreak) || 0, FORM_TARGET);
+    const ry = Math.min(Number(rec.recallTypeStreak) || 0, RECALL_TYPE_TARGET);
+    evidenceDone += m + rt + f + ry;
+    if (m >= MEANING_TARGET) skills.meaning += 1;
+    if (rt >= RECALL_TAP_TARGET) skills.recallTap += 1;
+    if (f >= FORM_TARGET) skills.form += 1;
+    if (ry >= RECALL_TYPE_TARGET) skills.recallType += 1;
+  }
+
+  return {
+    totalWords,
+    masteredWords,
+    neededWords,
+    masteredPct: totalWords > 0 ? Math.round((masteredWords / totalWords) * 100) : 0,
+    evidenceDone,
+    evidenceTotal,
+    evidencePct: evidenceTotal > 0 ? Math.round((evidenceDone / evidenceTotal) * 100) : 0,
+    skills,
+  };
+}
+
+function skillDotsHtml(rec, activeSkill = null) {
+  const r = rec || defaultWordRecord();
+  const steps = getWordProgressSteps(r);
+  const meaningCur = Math.min(Number(r.meaningStreak) || 0, MEANING_TARGET);
   const items = [
-    { key: 'meaning', label: 'Meaning', done: steps.skills.meaning, title: `Meaning Match (${Math.min(rec.meaningStreak || 0, MEANING_TARGET)}/${MEANING_TARGET})` },
-    { key: 'recallTap', label: 'Tap', done: steps.skills.recallTap, title: `Recall Stage 1: Tap (${Math.min(rec.recallTapStreak || 0, RECALL_TAP_TARGET)}/${RECALL_TAP_TARGET})` },
-    { key: 'form', label: 'Form', done: steps.skills.form, title: `Form & Gender (${Math.min(rec.formStreak || 0, FORM_TARGET)}/${FORM_TARGET})` },
-    { key: 'recallType', label: 'Type', done: steps.skills.recallType, title: `Recall Stage 2: Type (${Math.min(rec.recallTypeStreak || 0, RECALL_TYPE_TARGET)}/${RECALL_TYPE_TARGET})` },
+    {
+      key: 'meaning',
+      label: steps.skills.meaning ? 'Meaning' : `Meaning ${meaningCur}/${MEANING_TARGET}`,
+      done: steps.skills.meaning,
+      current: activeSkill === 'meaning',
+      title: `Meaning Match (${meaningCur}/${MEANING_TARGET})`,
+    },
+    {
+      key: 'recallTap',
+      label: 'Tap',
+      done: steps.skills.recallTap,
+      current: activeSkill === 'recall_tap',
+      title: `Recall Stage 1: Tap (${Math.min(Number(r.recallTapStreak) || 0, RECALL_TAP_TARGET)}/${RECALL_TAP_TARGET})`,
+    },
+    {
+      key: 'form',
+      label: 'Form',
+      done: steps.skills.form,
+      current: activeSkill === 'form',
+      title: `Form & Gender (${Math.min(Number(r.formStreak) || 0, FORM_TARGET)}/${FORM_TARGET})`,
+    },
+    {
+      key: 'recallType',
+      label: 'Type',
+      done: steps.skills.recallType,
+      current: activeSkill === 'recall_type',
+      title: `Recall Stage 2: Type (${Math.min(Number(r.recallTypeStreak) || 0, RECALL_TYPE_TARGET)}/${RECALL_TYPE_TARGET})`,
+    },
   ];
+  const starBadge = isWordMastered(r)
+    ? `<span class="skill-dot-pill is-mastered-star">★ Mastered</span>`
+    : '';
   return `
     <div class="skill-dots" aria-label="Word mastery steps ${steps.done} of ${steps.total}">
+      ${starBadge}
       ${items
         .map(
           (item) =>
-            `<span class="skill-dot-pill ${item.done ? 'is-done' : ''}" title="${escapeHtml(item.title)}">${item.done ? '✓ ' : ''}${escapeHtml(item.label)}</span>`
+            `<span class="skill-dot-pill ${item.done ? 'is-done' : ''}${item.current ? ' is-current' : ''}" title="${escapeHtml(item.title)}">${item.done ? '✓ ' : ''}${escapeHtml(item.label)}</span>`
         )
         .join('')}
     </div>
   `;
+}
+
+function renderMasteryBreakdownHtml(breakdown, { heading = 'Lesson Mastery', summaryMode = false } = {}) {
+  const sealed = breakdown.masteredWords >= breakdown.neededWords && breakdown.totalWords > 0;
+  const subText = sealed
+    ? '✓ 80% reached — Imperial Seal earned!'
+    : `Need ${breakdown.neededWords} (80%) for Wax Seal`;
+  return `
+    <div class="${summaryMode ? 'summary-mastery-panel' : 'mastery-tracker-box'}" data-testid="${summaryMode ? 'summary-mastery-panel' : 'mastery-tracker'}">
+      <div class="mastery-tracker-head">
+        <span class="mastery-tracker-title">${escapeHtml(heading)}</span>
+        <span class="mastery-tracker-count">${breakdown.masteredWords} / ${breakdown.totalWords} <small>(${breakdown.masteredPct}%)</small></span>
+      </div>
+      <div class="mastery-tracker-sub">${escapeHtml(subText)}</div>
+      <div class="mastery-evidence-wrap">
+        <div class="mastery-evidence-meta">
+          <span>Proof checks</span>
+          <strong>${breakdown.evidenceDone} / ${breakdown.evidenceTotal} (${breakdown.evidencePct}%)</strong>
+        </div>
+        <div class="progress-track mastery-evidence-track">
+          <div class="progress-fill mastery-evidence-fill" style="width:${breakdown.evidencePct}%"></div>
+          <span class="mastery-goal-tick" style="left:80%" title="80% goal" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="mastery-skill-grid">
+        <span class="mastery-skill-chip ${breakdown.skills.meaning >= breakdown.totalWords && breakdown.totalWords > 0 ? 'is-done' : ''}">Meaning <strong>${breakdown.skills.meaning}/${breakdown.totalWords}</strong></span>
+        <span class="mastery-skill-chip ${breakdown.skills.recallTap >= breakdown.totalWords && breakdown.totalWords > 0 ? 'is-done' : ''}">Tap <strong>${breakdown.skills.recallTap}/${breakdown.totalWords}</strong></span>
+        <span class="mastery-skill-chip ${breakdown.skills.form >= breakdown.totalWords && breakdown.totalWords > 0 ? 'is-done' : ''}">Form <strong>${breakdown.skills.form}/${breakdown.totalWords}</strong></span>
+        <span class="mastery-skill-chip ${breakdown.skills.recallType >= breakdown.totalWords && breakdown.totalWords > 0 ? 'is-done' : ''}">Type <strong>${breakdown.skills.recallType}/${breakdown.totalWords}</strong></span>
+      </div>
+    </div>
+  `;
+}
+
+function renderBankProgressHtml(bank, { summaryMode = false } = {}) {
+  if (!bank) return '';
+  const bankPct = bank.bankTotal > 0 ? Math.round((bank.bankMastered / bank.bankTotal) * 100) : 0;
+  const frontierText = bank.frontierLesson
+    ? `Lesson ${bank.frontierLesson.lessonNumber}: ${bank.frontierMastered}/${bank.frontierTotal} (need ${bank.frontierNeeded})`
+    : '';
+  return `
+    <div class="${summaryMode ? 'summary-mastery-panel' : 'mastery-tracker-box'}" data-testid="${summaryMode ? 'summary-mastery-panel' : 'mastery-tracker'}">
+      <div class="mastery-tracker-head">
+        <span class="mastery-tracker-title">Unlocked Bank</span>
+        <span class="mastery-tracker-count">${bank.bankMastered} / ${bank.bankTotal} <small>(${bankPct}%)</small></span>
+      </div>
+      ${frontierText ? `<div class="mastery-tracker-sub">${escapeHtml(frontierText)}</div>` : ''}
+      <div class="mastery-evidence-wrap">
+        <div class="progress-track mastery-evidence-track">
+          <div class="progress-fill mastery-evidence-fill" style="width:${bankPct}%"></div>
+          <span class="mastery-goal-tick" style="left:80%" title="80% unlock goal" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="mastery-skill-grid">
+        <span class="mastery-skill-chip ${bank.problemCount > 0 ? 'is-problem' : 'is-done'}">Trouble <strong>${bank.problemCount}</strong></span>
+        <span class="mastery-skill-chip">Due <strong>${bank.dueCount}</strong></span>
+      </div>
+    </div>
+  `;
+}
+
+function masteredBadgeHtml(becameMastered) {
+  return becameMastered ? `<span class="skill-dot-pill is-mastered-star" data-testid="word-mastered-pill">★ Word Mastered!</span>` : '';
 }
 
 function buildFirstLetterHint(text) {
@@ -741,6 +871,7 @@ function renderSummaryCard({
   lessonAlreadySealed,
   unlockedLessons = [],
   unlockedCities = [],
+  masteryPanelHtml = '',
   cityName,
   primaryLabel,
   onPrimary,
@@ -764,6 +895,7 @@ function renderSummaryCard({
       <h2>${escapeHtml(title)}</h2>
       <div class="summary-score">${escapeHtml(scoreText)}</div>
       <p class="card-note">${escapeHtml(subtitle)}</p>
+      ${masteryPanelHtml}
       ${unlockHtml}
       ${
         lessonSealedNow
@@ -827,7 +959,9 @@ export function renderWordLesson(container, ctx) {
   function render() {
     if (destroyed) return;
     const unmasteredNow = lesson.entries.filter((e) => !isWordMastered(getWordRecord(getProfile(), e.id))).length;
-    const filterAndProgressHtml = (pct, metaLeft, metaRight) => `
+    const filterAndProgressHtml = (pct, metaLeft, metaRight) => {
+      const breakdown = computeLessonMasteryBreakdown(lesson.entries, getProfile());
+      return `
       <div class="drill-nav-group">
         <div class="drill-nav-label">Filter</div>
         <div class="segmented" role="group" aria-label="Word lesson filter">
@@ -844,8 +978,10 @@ export function renderWordLesson(container, ctx) {
           <div class="progress-fill" style="width:${pct}%"></div>
         </div>
       </div>
+      ${renderMasteryBreakdownHtml(breakdown, { heading: 'Lesson Mastery' })}
       <p class="lesson-study-notice">Study aid · does not count toward mastery</p>
     `;
+    };
 
     const wireFilterButtons = (scope) => {
       scope.querySelectorAll('[data-lesson-filter]').forEach((btn) => {
@@ -861,11 +997,13 @@ export function renderWordLesson(container, ctx) {
         sidebarSlot.innerHTML = filterAndProgressHtml(100, `${list.length} of ${list.length}`, 'Complete');
         wireFilterButtons(sidebarSlot);
       }
+      const summaryBreakdown = computeLessonMasteryBreakdown(lesson.entries, getProfile());
       renderSummaryCard({
         container,
         title: 'Lesson Preview Complete',
         scoreText: `${list.length} ${list.length === 1 ? 'word' : 'words'} studied`,
         subtitle: 'Previewing introduces each word and its memory bridges. Prove mastery next with Meaning Match, Tap → Type Recall, and Form drills.',
+        masteryPanelHtml: renderMasteryBreakdownHtml(summaryBreakdown, { heading: 'Lesson Mastery', summaryMode: true }),
         cityName: lesson.city,
         primaryLabel: 'Start Practice & Prove Mastery →',
         onPrimary: () => onSwitchMode('practice'),
@@ -1009,6 +1147,8 @@ export function renderPracticeDrill(container, ctx) {
   const {
     items,
     distractorPool,
+    lessonEntries = null,
+    getBankProgress = null,
     sidebarSlot = null,
     sessionKind = 'lesson', // 'lesson' | 'daily' | 'problems'
     sessionTitle = 'Practice',
@@ -1268,9 +1408,23 @@ export function renderPracticeDrill(container, ctx) {
     `;
   }
 
+  function renderMasteryWidget(summaryMode = false) {
+    if (sessionKind === 'lesson') {
+      const sourceEntries = Array.isArray(lessonEntries) && lessonEntries.length > 0
+        ? lessonEntries
+        : items.map((it) => it.entry);
+      const breakdown = computeLessonMasteryBreakdown(sourceEntries, getProfile());
+      return renderMasteryBreakdownHtml(breakdown, { heading: 'Lesson Mastery', summaryMode });
+    }
+    if (typeof getBankProgress === 'function') {
+      return renderBankProgressHtml(getBankProgress(), { summaryMode });
+    }
+    return '';
+  }
+
   function renderSummary() {
     if (sidebarSlot) {
-      sidebarSlot.innerHTML = `${renderModeTabs()}${renderProgressBlock(100, initialTotal, true)}`;
+      sidebarSlot.innerHTML = `${renderModeTabs()}${renderProgressBlock(100, initialTotal, true)}${renderMasteryWidget(false)}`;
       wireFocusModeButtons(sidebarSlot);
     }
     const totalChecks = cleanCount + missTotal;
@@ -1315,6 +1469,7 @@ export function renderPracticeDrill(container, ctx) {
       title: summaryTitle,
       scoreText: `${cleanCount} clean · ${missTotal} missed (${pct}%)`,
       subtitle,
+      masteryPanelHtml: renderMasteryWidget(true),
       lessonSealedNow: result?.sealedNow,
       lessonAlreadySealed: result?.alreadySealed,
       unlockedLessons: result?.unlockedLessons,
@@ -1403,6 +1558,11 @@ export function renderPracticeDrill(container, ctx) {
             }
           </div>
 
+          <div class="word-progress-strip" data-testid="word-progress-strip">
+            <span class="word-progress-label">This word:</span>
+            ${skillDotsHtml(rec, skill)}
+          </div>
+
           <div class="choice-grid">
             ${active.options
               .map(
@@ -1416,7 +1576,7 @@ export function renderPracticeDrill(container, ctx) {
             active.checked
               ? `<div class="feedback-banner ${active.lastCorrect ? 'feedback-banner--correct' : 'feedback-banner--wrong'}" data-testid="practice-feedback">
                    <div class="feedback-title">
-                     <span>${active.lastCorrect ? '✓ Correct Meaning!' : `✕ Not Quite — "${escapeHtml(entry.english)}"`}</span>
+                     <span>${active.lastCorrect ? '✓ Correct Meaning!' : `✕ Not Quite — "${escapeHtml(entry.english)}"`} ${masteredBadgeHtml(active.becameMastered)}</span>
                      <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
                    </div>
                    <div class="feedback-body">
@@ -1448,6 +1608,11 @@ export function renderPracticeDrill(container, ctx) {
             <div class="builder-english">${escapeHtml(entry.english)}</div>
           </div>
 
+          <div class="word-progress-strip" data-testid="word-progress-strip">
+            <span class="word-progress-label">This word:</span>
+            ${skillDotsHtml(rec, skill)}
+          </div>
+
           <div class="choice-grid">
             ${active.options
               .map(
@@ -1461,7 +1626,7 @@ export function renderPracticeDrill(container, ctx) {
             active.checked && active.lastCorrect
               ? `<div class="feedback-banner feedback-banner--correct" data-testid="practice-feedback">
                    <div class="feedback-title">
-                     <span>✓ Stage 1 Cleared — Typed Recall Unlocked!</span>
+                     <span>✓ Stage 1 Cleared — Typed Recall Unlocked! ${masteredBadgeHtml(active.becameMastered)}</span>
                      <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
                    </div>
                    <div class="feedback-body">
@@ -1513,6 +1678,11 @@ export function renderPracticeDrill(container, ctx) {
             <div class="hint-row">${multiHint}${hintLine}</div>
           </div>
 
+          <div class="word-progress-strip" data-testid="word-progress-strip">
+            <span class="word-progress-label">This word:</span>
+            ${skillDotsHtml(rec, skill)}
+          </div>
+
           ${
             !active.checked
               ? `<form class="recall-type-form" data-testid="recall-type-form" novalidate>
@@ -1536,7 +1706,7 @@ export function renderPracticeDrill(container, ctx) {
               : active.outcome === 'correct'
                 ? `<div class="feedback-banner feedback-banner--correct" data-testid="practice-feedback">
                      <div class="feedback-title">
-                       <span>✓ Exact Recall!</span>
+                       <span>✓ Exact Recall! ${masteredBadgeHtml(active.becameMastered)}</span>
                        <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
                      </div>
                      <div class="feedback-body">
@@ -1733,7 +1903,7 @@ export function renderPracticeDrill(container, ctx) {
         stepBody = `
           <div class="feedback-banner ${active.stepMistakes ? 'feedback-banner--review' : 'feedback-banner--correct'}" data-testid="builder-feedback">
             <div class="feedback-title">
-              <span>${active.stepMistakes ? '✓ Word Completed — Review the Form' : '✓ Exact Form!'}</span>
+              <span>${active.stepMistakes ? '✓ Word Completed — Review the Form' : '✓ Exact Form!'} ${masteredBadgeHtml(active.becameMastered)}</span>
               <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
             </div>
             <div class="feedback-body">
@@ -1757,13 +1927,17 @@ export function renderPracticeDrill(container, ctx) {
             <div class="builder-english">${escapeHtml(entry.english)}</div>
             <div class="builder-preview" aria-live="polite">${previewSlots.join(', ')}</div>
           </div>
+          <div class="word-progress-strip" data-testid="word-progress-strip">
+            <span class="word-progress-label">This word:</span>
+            ${skillDotsHtml(rec, skill)}
+          </div>
           ${stepBody}
         </div>
       `;
     }
 
     if (sidebarSlot) {
-      sidebarSlot.innerHTML = `${renderModeTabs()}${renderProgressBlock(progressPct, currentDisplay, false)}`;
+      sidebarSlot.innerHTML = `${renderModeTabs()}${renderProgressBlock(progressPct, currentDisplay, false)}${renderMasteryWidget(false)}`;
       wireFocusModeButtons(sidebarSlot);
     }
 
@@ -1833,7 +2007,8 @@ export function renderPracticeDrill(container, ctx) {
         } else {
           active.checked = true;
           active.outcome = 'correct';
-          recordOutcome(entry.id, 'recall_type', true);
+          const res = recordOutcome(entry.id, 'recall_type', true);
+          active.becameMastered = Boolean(res?.becameMastered);
         }
       } else {
         active.checked = true;
@@ -1940,7 +2115,8 @@ export function renderPracticeDrill(container, ctx) {
     active.selectedId = chosenId;
     active.checked = true;
     active.lastCorrect = chosenId === entry.id;
-    recordOutcome(entry.id, 'meaning', active.lastCorrect);
+    const res = recordOutcome(entry.id, 'meaning', active.lastCorrect);
+    active.becameMastered = Boolean(res?.becameMastered);
     if (!active.lastCorrect) {
       requeueItem(active.item, 2);
     }
@@ -1953,7 +2129,8 @@ export function renderPracticeDrill(container, ctx) {
     active.selectedId = chosenId;
     active.checked = true;
     active.lastCorrect = chosenId === entry.id;
-    recordOutcome(entry.id, 'recall_tap', active.lastCorrect);
+    const res = recordOutcome(entry.id, 'recall_tap', active.lastCorrect);
+    active.becameMastered = Boolean(res?.becameMastered);
     if (!active.lastCorrect) {
       active.needsReinforce = true;
       requeueItem(active.item, 2);
@@ -1967,7 +2144,8 @@ export function renderPracticeDrill(container, ctx) {
     active.spellInput = '';
     active.spellError = null;
     if (nextStep === 'done') {
-      recordOutcome(entry.id, 'form', !active.stepMistakes);
+      const res = recordOutcome(entry.id, 'form', !active.stepMistakes);
+      active.becameMastered = Boolean(res?.becameMastered);
       if (active.stepMistakes) {
         requeueItem(active.item, 2);
       }
