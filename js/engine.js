@@ -795,7 +795,7 @@ function renderSummaryCard({
    ========================================================================== */
 
 export function renderWordLesson(container, ctx) {
-  const { lesson, getProfile, onIntroduceWord, onSwitchMode, onBackToMap } = ctx;
+  const { lesson, sidebarSlot = null, getProfile, onIntroduceWord, onSwitchMode, onBackToMap } = ctx;
   const unmasteredEntries = lesson.entries.filter((e) => !isWordMastered(getWordRecord(getProfile(), e.id)));
   let filterMode = unmasteredEntries.length > 0 ? 'unmastered' : 'all';
   let list = filterMode === 'unmastered' ? unmasteredEntries.slice() : lesson.entries.slice();
@@ -826,7 +826,41 @@ export function renderWordLesson(container, ctx) {
 
   function render() {
     if (destroyed) return;
+    const unmasteredNow = lesson.entries.filter((e) => !isWordMastered(getWordRecord(getProfile(), e.id))).length;
+    const filterAndProgressHtml = (pct, metaLeft, metaRight) => `
+      <div class="drill-nav-group">
+        <div class="drill-nav-label">Filter</div>
+        <div class="segmented" role="group" aria-label="Word lesson filter">
+          <button type="button" data-lesson-filter="unmastered" class="${filterMode === 'unmastered' ? 'is-active' : ''}" ${unmasteredNow === 0 ? 'disabled' : ''}>Unmastered (${unmasteredNow})</button>
+          <button type="button" data-lesson-filter="all" class="${filterMode === 'all' ? 'is-active' : ''}">All (${lesson.entries.length})</button>
+        </div>
+      </div>
+      <div class="drill-progress-bar">
+        <div class="drill-progress-meta">
+          <span>${escapeHtml(metaLeft)}</span>
+          <span>${escapeHtml(metaRight)}</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+      <p class="lesson-study-notice">Study aid · does not count toward mastery</p>
+    `;
+
+    const wireFilterButtons = (scope) => {
+      scope.querySelectorAll('[data-lesson-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.blur();
+          applyFilter(btn.dataset.lessonFilter);
+        });
+      });
+    };
+
     if (index >= list.length) {
+      if (sidebarSlot) {
+        sidebarSlot.innerHTML = filterAndProgressHtml(100, `${list.length} of ${list.length}`, 'Complete');
+        wireFilterButtons(sidebarSlot);
+      }
       renderSummaryCard({
         container,
         title: 'Lesson Preview Complete',
@@ -851,7 +885,6 @@ export function renderWordLesson(container, ctx) {
     const speakPhrase = hasGen ? `${entry.nom}, ${entry.gen}` : entry.nom;
     const badge = genderBadgeHtml(entry.gender);
     const progressPct = Math.round(((index + 1) / list.length) * 100);
-    const unmasteredNow = lesson.entries.filter((e) => !isWordMastered(getWordRecord(getProfile(), e.id))).length;
     const statusText =
       rec.state === 'mastered'
         ? 'Mastered'
@@ -861,7 +894,14 @@ export function renderWordLesson(container, ctx) {
             ? 'Learning'
             : 'New Word';
 
-    container.innerHTML = `
+    if (sidebarSlot) {
+      sidebarSlot.innerHTML = filterAndProgressHtml(progressPct, `Word ${index + 1} of ${list.length}`, statusText);
+      wireFilterButtons(sidebarSlot);
+    }
+
+    const inlineHeader = sidebarSlot
+      ? ''
+      : `
       <div class="drill-controls-row">
         <div class="segmented" role="group" aria-label="Word lesson filter">
           <button type="button" data-lesson-filter="unmastered" class="${filterMode === 'unmastered' ? 'is-active' : ''}" ${unmasteredNow === 0 ? 'disabled' : ''}>Unmastered (${unmasteredNow})</button>
@@ -878,7 +918,10 @@ export function renderWordLesson(container, ctx) {
         <div class="progress-track">
           <div class="progress-fill" style="width:${progressPct}%"></div>
         </div>
-      </div>
+      </div>`;
+
+    container.innerHTML = `
+      ${inlineHeader}
 
       <div class="marble-card marble-card--gold lesson-word-card" data-testid="word-lesson-card">
         <div class="lesson-card-head">
@@ -916,12 +959,7 @@ export function renderWordLesson(container, ctx) {
       </div>
     `;
 
-    container.querySelectorAll('[data-lesson-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        btn.blur();
-        applyFilter(btn.dataset.lessonFilter);
-      });
-    });
+    if (!sidebarSlot) wireFilterButtons(container);
 
     container.querySelector('[data-action="speak"]')?.addEventListener('click', (e) => {
       e.currentTarget.blur();
@@ -971,6 +1009,7 @@ export function renderPracticeDrill(container, ctx) {
   const {
     items,
     distractorPool,
+    sidebarSlot = null,
     sessionKind = 'lesson', // 'lesson' | 'daily' | 'problems'
     sessionTitle = 'Practice',
     cityName = 'Roma',
@@ -1159,7 +1198,8 @@ export function renderPracticeDrill(container, ctx) {
       { id: 'form', label: 'Form & Gender' },
     ];
     return `
-      <div class="drill-controls-row">
+      <div class="drill-nav-group">
+        ${sidebarSlot ? '<div class="drill-nav-label">Drill Focus</div>' : ''}
         <div class="segmented" role="group" aria-label="Practice skill filter">
           ${modes
             .map(
@@ -1170,6 +1210,36 @@ export function renderPracticeDrill(container, ctx) {
         </div>
       </div>
     `;
+  }
+
+  function renderProgressBlock(progressPct, currentDisplay, isComplete = false) {
+    const labelLeft = isComplete
+      ? `${sessionTitle} · Complete`
+      : `${sessionTitle} · Item ${currentDisplay} of ${initialTotal}`;
+    return `
+      <div class="drill-progress-bar">
+        <div class="drill-progress-meta">
+          <span>${escapeHtml(labelLeft)}</span>
+          <span>Clean: ${cleanCount} · Missed: ${missTotal}${masteredInSession > 0 ? ` · ★ ${masteredInSession}` : ''}</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${progressPct}%"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function wireFocusModeButtons(scope) {
+    scope.querySelectorAll('[data-focus-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.blur();
+        const nextMode = btn.dataset.focusMode;
+        if (nextMode === focusMode) return;
+        focusMode = nextMode;
+        buildQueueForMode();
+        render();
+      });
+    });
   }
 
   function renderMetaRow(item, skill, rec) {
@@ -1199,6 +1269,10 @@ export function renderPracticeDrill(container, ctx) {
   }
 
   function renderSummary() {
+    if (sidebarSlot) {
+      sidebarSlot.innerHTML = `${renderModeTabs()}${renderProgressBlock(100, initialTotal, true)}`;
+      wireFocusModeButtons(sidebarSlot);
+    }
     const totalChecks = cleanCount + missTotal;
     const pct = totalChecks > 0 ? Math.round((cleanCount / totalChecks) * 100) : 100;
     const result = onComplete?.({
@@ -1688,31 +1762,20 @@ export function renderPracticeDrill(container, ctx) {
       `;
     }
 
-    container.innerHTML = `
-      ${renderModeTabs()}
-      <div class="drill-progress-bar">
-        <div class="drill-progress-meta">
-          <span>${escapeHtml(sessionTitle)} · Item ${currentDisplay} of ${initialTotal}</span>
-          <span>Clean: ${cleanCount} · Missed: ${missTotal}${masteredInSession > 0 ? ` · ★ ${masteredInSession} Mastered` : ''}</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" style="width:${progressPct}%"></div>
-        </div>
-      </div>
+    if (sidebarSlot) {
+      sidebarSlot.innerHTML = `${renderModeTabs()}${renderProgressBlock(progressPct, currentDisplay, false)}`;
+      wireFocusModeButtons(sidebarSlot);
+    }
+
+    container.innerHTML = sidebarSlot
+      ? bodyHtml
+      : `
+      <div class="drill-controls-row">${renderModeTabs()}</div>
+      ${renderProgressBlock(progressPct, currentDisplay, false)}
       ${bodyHtml}
     `;
 
-    // Wire mode filter pills (lesson practice only)
-    container.querySelectorAll('[data-focus-mode]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        btn.blur();
-        const nextMode = btn.dataset.focusMode;
-        if (nextMode === focusMode) return;
-        focusMode = nextMode;
-        buildQueueForMode();
-        render();
-      });
-    });
+    if (!sidebarSlot) wireFocusModeButtons(container);
 
     container.querySelectorAll('[data-action="speak"]').forEach((btn) => {
       btn.addEventListener('click', (e) => {

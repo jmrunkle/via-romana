@@ -22,7 +22,7 @@ import {
   renderWordLesson,
   speakLatin,
   waxSealSvg,
-} from './engine.js?v=4';
+} from './engine.js?v=5';
 
 const STORAGE_KEY = 'via_romana_progress_v1';
 const SCHEMA_VERSION = 2;
@@ -1191,20 +1191,29 @@ async function startLessonView(lessonId, mode = 'practice') {
 
   const app = document.getElementById('app');
   app.innerHTML = `
-    <div class="drill-topbar">
-      <div class="drill-breadcrumb">
-        <button type="button" class="btn btn-sm btn-ghost" id="back-to-map-btn">← Empire Map</button>
-        <span class="drill-lesson-tag">Lesson ${lesson.lessonNumber}: ${escapeHtml(lesson.title)}</span>
-        <span class="drill-city-tag">${escapeHtml(lesson.city)}</span>
-      </div>
-    </div>
+    <div class="drill-workspace">
+      <aside class="drill-sidebar" aria-label="Lesson navigation and controls">
+        <div class="drill-sidebar-head">
+          <button type="button" class="btn btn-sm btn-ghost drill-back-btn" id="back-to-map-btn">← Empire Map</button>
+          <div class="drill-sidebar-title-wrap">
+            <span class="drill-city-tag">${escapeHtml(lesson.city)}</span>
+            <span class="drill-lesson-tag">Lesson ${lesson.lessonNumber}: ${escapeHtml(lesson.title)}</span>
+          </div>
+        </div>
 
-    <div class="mode-tabs" role="tablist" aria-label="Lesson stage">
-      <button type="button" role="tab" aria-selected="${mode === 'learn'}" class="mode-tab ${mode === 'learn' ? 'is-active' : ''}" data-switch-mode="learn">1. Word Lesson</button>
-      <button type="button" role="tab" aria-selected="${mode === 'practice'}" class="mode-tab ${mode === 'practice' ? 'is-active' : ''}" data-switch-mode="practice">2. Practice &amp; Prove Mastery</button>
-    </div>
+        <div class="drill-nav-group">
+          <div class="drill-nav-label">Stage</div>
+          <div class="mode-tabs drill-sidebar-tabs" role="tablist" aria-label="Lesson stage">
+            <button type="button" role="tab" aria-selected="${mode === 'learn'}" class="mode-tab ${mode === 'learn' ? 'is-active' : ''}" data-switch-mode="learn">1. Word Lesson</button>
+            <button type="button" role="tab" aria-selected="${mode === 'practice'}" class="mode-tab ${mode === 'practice' ? 'is-active' : ''}" data-switch-mode="practice">2. Practice &amp; Prove Mastery</button>
+          </div>
+        </div>
 
-    <div id="drill-mount"></div>
+        <div id="drill-sidebar-slot" class="drill-sidebar-slot"></div>
+      </aside>
+
+      <section id="drill-mount" class="drill-stage"></section>
+    </div>
   `;
 
   document.getElementById('back-to-map-btn')?.addEventListener('click', navigateToDashboard);
@@ -1213,11 +1222,13 @@ async function startLessonView(lessonId, mode = 'practice') {
   });
 
   const mount = document.getElementById('drill-mount');
+  const sidebarSlot = document.getElementById('drill-sidebar-slot');
   const tracker = createEvidenceTracker(lessonId);
 
   if (mode === 'learn') {
     state.activeDrillCleanup = renderWordLesson(mount, {
       lesson,
+      sidebarSlot,
       getProfile: () => getActiveProfile(),
       onIntroduceWord: tracker.onIntroduceWord,
       onSwitchMode: (nextMode) => startLessonView(lessonId, nextMode),
@@ -1227,6 +1238,7 @@ async function startLessonView(lessonId, mode = 'practice') {
     state.activeDrillCleanup = renderPracticeDrill(mount, {
       items: lesson.entries.map((entry) => ({ entry, lessonMeta: metaCheck })),
       distractorPool,
+      sidebarSlot,
       sessionKind: 'lesson',
       sessionTitle: `Lesson ${lesson.lessonNumber}`,
       cityName: lesson.city,
@@ -1354,14 +1366,19 @@ async function startDailyDrill(excludeIds = new Set()) {
 
   const app = document.getElementById('app');
   app.innerHTML = `
-    <div class="drill-topbar">
-      <div class="drill-breadcrumb">
-        <button type="button" class="btn btn-sm btn-ghost" id="back-to-map-btn">← Empire Map</button>
-        <span class="drill-lesson-tag">Daily Drill</span>
-        <span class="drill-city-tag">${items.length} Words</span>
-      </div>
+    <div class="drill-workspace">
+      <aside class="drill-sidebar" aria-label="Daily Drill navigation and progress">
+        <div class="drill-sidebar-head">
+          <button type="button" class="btn btn-sm btn-ghost drill-back-btn" id="back-to-map-btn">← Empire Map</button>
+          <div class="drill-sidebar-title-wrap">
+            <span class="drill-city-tag">${items.length} Words</span>
+            <span class="drill-lesson-tag">Daily Drill</span>
+          </div>
+        </div>
+        <div id="drill-sidebar-slot" class="drill-sidebar-slot"></div>
+      </aside>
+      <section id="drill-mount" class="drill-stage"></section>
     </div>
-    <div id="drill-mount"></div>
   `;
   document.getElementById('back-to-map-btn')?.addEventListener('click', navigateToDashboard);
 
@@ -1369,6 +1386,7 @@ async function startDailyDrill(excludeIds = new Set()) {
   state.activeDrillCleanup = renderPracticeDrill(document.getElementById('drill-mount'), {
     items,
     distractorPool,
+    sidebarSlot: document.getElementById('drill-sidebar-slot'),
     sessionKind: 'daily',
     sessionTitle: 'Daily Drill',
     cityName: frontier?.city || 'Roma',
@@ -1419,14 +1437,19 @@ async function startProblemAreasDrill() {
 
   const app = document.getElementById('app');
   app.innerHTML = `
-    <div class="drill-topbar">
-      <div class="drill-breadcrumb">
-        <button type="button" class="btn btn-sm btn-ghost" id="back-to-map-btn">← Empire Map</button>
-        <span class="drill-lesson-tag">Problem Areas Workout</span>
-        <span class="drill-city-tag">${items.length} Trouble ${items.length === 1 ? 'Word' : 'Words'}</span>
-      </div>
+    <div class="drill-workspace">
+      <aside class="drill-sidebar" aria-label="Problem Areas navigation and progress">
+        <div class="drill-sidebar-head">
+          <button type="button" class="btn btn-sm btn-ghost drill-back-btn" id="back-to-map-btn">← Empire Map</button>
+          <div class="drill-sidebar-title-wrap">
+            <span class="drill-city-tag">${items.length} Trouble ${items.length === 1 ? 'Word' : 'Words'}</span>
+            <span class="drill-lesson-tag">Problem Areas Workout</span>
+          </div>
+        </div>
+        <div id="drill-sidebar-slot" class="drill-sidebar-slot"></div>
+      </aside>
+      <section id="drill-mount" class="drill-stage"></section>
     </div>
-    <div id="drill-mount"></div>
   `;
   document.getElementById('back-to-map-btn')?.addEventListener('click', navigateToDashboard);
 
@@ -1434,6 +1457,7 @@ async function startProblemAreasDrill() {
   state.activeDrillCleanup = renderPracticeDrill(document.getElementById('drill-mount'), {
     items,
     distractorPool,
+    sidebarSlot: document.getElementById('drill-sidebar-slot'),
     sessionKind: 'problems',
     sessionTitle: 'Problem Areas',
     cityName: 'Roma',

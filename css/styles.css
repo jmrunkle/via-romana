@@ -2612,3 +2612,204 @@ main.container {
     flex: 1 1 auto;
   }
 }
+
+/* ==========================================================================
+   Adaptive Two-Column Drill Workspace
+   Desktop: sticky left sidebar nav + main right quiz stage (above the fold)
+   Mobile / narrow: compact stacked strip above the quiz
+   ========================================================================== */
+
+.drill-workspace {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.drill-sidebar {
+  position: sticky;
+  top: 82px;
+  background: var(--bg-marble);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drill-sidebar-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-stone);
+}
+
+.drill-back-btn {
+  padding-left: 8px;
+  padding-right: 10px;
+}
+
+.drill-sidebar-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.drill-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drill-nav-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  padding-left: 2px;
+}
+
+.drill-sidebar-tabs {
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 0;
+}
+
+.drill-sidebar-tabs .mode-tab {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.drill-sidebar-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drill-sidebar-slot .segmented {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 2px;
+}
+
+.drill-sidebar-slot .segmented button {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+
+.drill-sidebar-slot .drill-progress-bar {
+  margin-bottom: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-stone);
+}
+
+.drill-sidebar-slot .drill-progress-meta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  font-size: 0.8rem;
+}
+
+.drill-sidebar-slot .lesson-study-notice {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.drill-stage {
+  min-width: 0;
+}
+
+.drill-stage > .marble-card {
+  margin-top: 0;
+}
+
+@media (max-width: 899px) {
+  .drill-workspace {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .drill-sidebar {
+    position: static;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .drill-sidebar-head {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+  }
+
+  .drill-sidebar-title-wrap {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .drill-nav-label {
+    display: none;
+  }
+
+  .drill-sidebar-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .drill-sidebar-tabs .mode-tab {
+    width: auto;
+    border-radius: 999px;
+    min-height: 38px;
+  }
+
+  .drill-sidebar-slot {
+    gap: 10px;
+  }
+
+  .drill-sidebar-slot .segmented {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    border-radius: var(--radius-md);
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .drill-sidebar-slot .segmented button {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    min-height: 36px;
+    padding: 5px 8px;
+    text-align: center;
+  }
+
+  .drill-sidebar-slot .drill-progress-bar {
+    padding-top: 8px;
+  }
+
+  .drill-sidebar-slot .drill-progress-meta {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
