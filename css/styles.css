@@ -2997,13 +2997,448 @@ main.container {
 
 @media (max-width: 899px) {
   .mastery-skill-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .mastery-skill-chip {
     flex-direction: column;
     gap: 1px;
-    padding: 3px 4px;
-    font-size: 0.68rem;
+    padding: 3px 3px;
+    font-size: 0.66rem;
+  }
+}
+
+/* ==========================================================================
+   v3 Kid-Friendly Atomic Ladder — Illustrations, Endings, Batches & Trace Typing
+   ========================================================================== */
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.audio-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-marble);
+  color: var(--slate-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+
+.audio-toggle-btn:hover {
+  background: var(--slate-soft);
+}
+
+.audio-toggle-btn.is-muted {
+  opacity: 0.68;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    gap: 6px;
+  }
+
+  .brand {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .brand-emblem {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 1.02rem;
+  }
+
+  .header-actions {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .audio-toggle-label {
+    display: none;
+  }
+
+  .audio-toggle-btn {
+    min-height: 36px;
+    min-width: 36px;
+    padding: 4px 8px;
+  }
+
+  .profile-btn {
+    padding: 4px 8px;
+    gap: 5px;
+  }
+
+  .profile-name-label {
+    max-width: 66px;
+    font-size: 0.82rem;
+  }
+}
+
+/* 7-Word Group Pills in Sidebar */
+.batch-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.batch-pill {
+  flex: 1 1 auto;
+  min-width: 48px;
+  min-height: 30px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-travertine);
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.batch-pill:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.batch-pill.is-done:not(.is-active) {
+  background: var(--olive-soft);
+  border-color: rgba(47, 107, 72, 0.45);
+  color: var(--olive-dark);
+}
+
+.batch-pill.is-active {
+  background: var(--crimson);
+  border-color: var(--crimson-dark);
+  color: #FFFDF8;
+}
+
+.batch-pill:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.drill-sidebar-slot .segmented button.is-bonus-tab:not(.is-active) {
+  color: var(--gold-dark);
+}
+
+/* Inline SVG Miniature Illustrations */
+.word-illus-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.word-illus-svg {
+  display: block;
+  filter: drop-shadow(0 2px 5px rgba(42, 36, 32, 0.1));
+}
+
+.word-illus-svg--hero {
+  width: 92px;
+  height: 92px;
+}
+
+.word-illus-svg--md {
+  width: 68px;
+  height: 68px;
+}
+
+.word-illus-svg--sm {
+  width: 52px;
+  height: 52px;
+}
+
+.lesson-hero-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 6px 0 4px;
+}
+
+.prompt-with-illus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  text-align: left;
+}
+
+.feedback-with-illus {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .prompt-with-illus {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}
+
+/* Color-Coded Stem + Ending Splits */
+.lemma-stem {
+  color: inherit;
+}
+
+.lemma-ending {
+  display: inline-block;
+  padding: 0 2px;
+  border-radius: 5px;
+  font-weight: 800;
+}
+
+.lemma-ending--a {
+  background: rgba(140, 35, 35, 0.13);
+  color: #8C2323;
+}
+
+.lemma-ending--u {
+  background: rgba(44, 74, 99, 0.14);
+  color: #1E3548;
+}
+
+.lemma-ending--n {
+  background: rgba(197, 155, 39, 0.22);
+  color: #7A5A09;
+}
+
+.lemma-ending--c {
+  background: rgba(47, 107, 72, 0.14);
+  color: #214E34;
+}
+
+.stem-cue-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--bg-marble);
+  border: 1px solid var(--border-strong);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.stem-cue-blank {
+  color: var(--crimson);
+  border-bottom: 2px dashed var(--crimson);
+  padding: 0 3px;
+  font-family: var(--font-sans);
+  letter-spacing: 0.08em;
+}
+
+.stem-cue-arrow {
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+}
+
+/* Plain-English Kid Clarifier & Mnemonic */
+.kid-gloss {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.68em;
+  font-weight: 600;
+  color: var(--slate);
+  vertical-align: middle;
+}
+
+.kid-gloss--compact {
+  display: block;
+  margin-left: 0;
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.mnemonic-text {
+  margin: 6px auto 0;
+  font-size: 0.96rem;
+  line-height: 1.42;
+  color: var(--ink);
+  font-weight: 500;
+  max-width: 50ch;
+}
+
+.table-kid-gloss {
+  color: var(--slate);
+  font-size: 0.8em;
+}
+
+.table-mnemonic {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.skill-dot-pill.is-gender-bonus {
+  background: var(--slate-soft);
+  border-color: rgba(44, 74, 99, 0.45);
+  color: var(--slate-dark);
+}
+
+/* Ghost-Outline Trace-Typing Overlay (Pixel-aligned monospace layer) */
+.trace-form {
+  width: 100%;
+}
+
+.trace-input-wrap {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-strong);
+  background: #FFFFFF;
+  overflow: hidden;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.trace-input-wrap:focus-within {
+  border-color: var(--gold-dark);
+  box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.26);
+}
+
+.trace-input-wrap.is-matched {
+  border-color: var(--olive);
+  background: var(--olive-soft);
+}
+
+.trace-ghost-layer,
+.trace-real-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-align: left;
+  box-sizing: border-box;
+  border: none;
+  margin: 0;
+}
+
+.trace-ghost-layer {
+  position: relative;
+  pointer-events: none;
+  white-space: pre;
+  overflow: hidden;
+  user-select: none;
+}
+
+.trace-real-input {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--crimson);
+  outline: none;
+}
+
+.trace-ch--ghost {
+  color: rgba(102, 91, 80, 0.36);
+  border-bottom: 2px dotted rgba(102, 91, 80, 0.45);
+}
+
+.trace-ch--match {
+  color: var(--olive-dark);
+  border-bottom: 2px solid var(--olive);
+}
+
+.trace-ch--wrong {
+  color: var(--crimson);
+  background: rgba(140, 35, 35, 0.12);
+  border-bottom: 2px solid var(--crimson);
+}
+
+.trace-status {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.trace-status.is-matched {
+  color: var(--olive-dark);
+}
+
+.trace-status.is-wrong {
+  color: var(--crimson-dark);
+}
+
+@media (min-width: 900px) {
+  .drill-sidebar {
+    top: 64px;
+    gap: 6px;
+    padding: 10px 11px;
+  }
+
+  .drill-sidebar-head {
+    gap: 4px;
+    padding-bottom: 6px;
+  }
+
+  .drill-sidebar-tabs .mode-tab {
+    min-height: 31px;
+    padding: 4px 9px;
+    font-size: 0.79rem;
+  }
+
+  .drill-sidebar-slot {
+    gap: 6px;
+  }
+
+  .drill-sidebar-slot .segmented {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px;
+  }
+
+  .drill-sidebar-slot .segmented button {
+    min-height: 28px;
+    padding: 3px 6px;
+    font-size: 0.73rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .drill-sidebar-slot .mastery-skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .drill-sidebar-slot .mastery-skill-chip {
+    padding: 2px 6px;
+    font-size: 0.69rem;
+  }
+
+  .drill-sidebar-slot .lesson-study-notice {
+    display: none;
   }
 }

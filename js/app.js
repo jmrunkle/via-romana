@@ -4,7 +4,9 @@
    ========================================================================== */
 
 import {
+  BATCH_SIZE,
   DAILY_DRILL_SIZE,
+  GENDER_TARGET,
   MASTERY_THRESHOLD,
   MAX_NEW_PER_DAILY,
   clearRemediationFlag,
@@ -21,11 +23,12 @@ import {
   renderPracticeDrill,
   renderWordLesson,
   speakLatin,
+  splitLessonIntoBatches,
   waxSealSvg,
-} from './engine.js?v=6';
+} from './engine.js?v=7';
 
 const STORAGE_KEY = 'via_romana_progress_v1';
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
 
 const state = {
   registry: null,
@@ -34,6 +37,7 @@ const state = {
   view: 'dashboard', // 'dashboard' | 'drill'
   selectedCityId: 'roma',
   activeLessonId: null,
+  activeBatchIndex: null,
   activeMode: 'practice', // 'learn' | 'practice' | 'daily' | 'problems'
   vocabExpandedIds: new Set(),
   activeDrillCleanup: null,
@@ -51,6 +55,7 @@ function createProfile(name) {
     id,
     name: cleanName,
     createdAt: Date.now(),
+    autoAudio: true,
     words: {},
     unlockedThroughLesson: 1,
     unlockAll: false,
@@ -82,7 +87,8 @@ function normalizeStore(raw) {
   const ids = Object.keys(raw.profiles);
   if (ids.length === 0) return defaultStore();
 
-  const migratingToV2 = raw.version !== SCHEMA_VERSION;
+  const fromLegacyV1 = Number(raw.version) < 2;
+  const fromV2 = Number(raw.version) === 2;
 
   for (const id of ids) {
     const p = raw.profiles[id];
@@ -94,9 +100,9 @@ function normalizeStore(raw) {
     p.name = String(p.name || 'Discipulus').slice(0, 24);
     p.createdAt = Number(p.createdAt) || Date.now();
     p.unlockAll = Boolean(p.unlockAll);
+    p.autoAudio = p.autoAudio === undefined ? true : Boolean(p.autoAudio);
 
-    if (migratingToV2) {
-      // Clean reset for provable multi-skill mastery while keeping profile names/settings
+    if (fromLegacyV1) {
       p.words = {};
       p.lessons = {};
       p.unlockedThroughLesson = 1;
@@ -105,6 +111,16 @@ function normalizeStore(raw) {
       delete p.mastery;
     } else {
       p.words = p.words && typeof p.words === 'object' ? p.words : {};
+      if (fromV2) {
+        // Carry forward v2 objective records into the v3 atomic form fields
+        for (const w of Object.values(p.words)) {
+          if (!w || typeof w !== 'object') continue;
+          const legacyForm = Number(w.formStreak) || 0;
+          if (w.nomStreak === undefined) w.nomStreak = legacyForm;
+          if (w.genStreak === undefined) w.genStreak = legacyForm;
+          if (w.genderStreak === undefined) w.genderStreak = 0;
+        }
+      }
       p.lessons = p.lessons && typeof p.lessons === 'object' ? p.lessons : {};
       p.unlockedThroughLesson = Math.max(1, Number(p.unlockedThroughLesson) || 1);
       p.stats =
@@ -392,8 +408,19 @@ async function loadLesson(lessonId) {
    Profile UI
    ========================================================================== */
 
+function renderAutoAudioButton() {
+  const btn = document.getElementById('auto-audio-btn');
+  const icon = document.getElementById('auto-audio-icon');
+  if (!btn || !icon) return;
+  const on = Boolean(getActiveProfile().autoAudio);
+  btn.setAttribute('aria-pressed', String(on));
+  btn.classList.toggle('is-muted', !on);
+  icon.textContent = on ? '🔊' : '🔇';
+}
+
 function renderProfileHeader() {
   const profile = getActiveProfile();
+  renderAutoAudioButton();
   const avatar = document.getElementById('profile-avatar');
   const label = document.getElementById('profile-name-label');
   const list = document.getElementById('profile-list');
@@ -468,6 +495,14 @@ function toggleProfileMenu(force) {
 function wireHeaderControls() {
   document.getElementById('brand-home-btn')?.addEventListener('click', () => {
     navigateToDashboard();
+  });
+
+  document.getElementById('auto-audio-btn')?.addEventListener('click', (e) => {
+    e.currentTarget.blur();
+    const profile = getActiveProfile();
+    profile.autoAudio = !profile.autoAudio;
+    saveStore();
+    renderAutoAudioButton();
   });
 
   document.getElementById('profile-toggle-btn')?.addEventListener('click', (e) => {
@@ -721,6 +756,8 @@ async function renderDashboard() {
           const masteredCount = unlockState.perLessonMastered.get(meta.id) || 0;
           const masteredPct = meta.entryCount > 0 ? Math.round((masteredCount / meta.entryCount) * 100) : 0;
           const neededCount = Math.ceil(MASTERY_THRESHOLD * meta.entryCount);
+          const numGroups = Math.max(1, Math.ceil(meta.entryCount / BATCH_SIZE));
+          const groupsNote = numGroups > 1 ? ` · ${numGroups} small groups` : '';
 
           if (!unlocked) {
             const prevMeta = state.registry.lessons.find((l) => l.lessonNumber === meta.lessonNumber - 1);
@@ -731,7 +768,7 @@ async function renderDashboard() {
               <article class="lesson-card is-locked" data-lesson-id="${escapeHtml(meta.id)}">
                 <div class="lesson-card-top">
                   <div>
-                    <div class="lesson-meta">Lesson ${meta.lessonNumber} · ${meta.entryCount} words</div>
+                    <div class="lesson-meta">Lesson ${meta.lessonNumber} · ${meta.entryCount} words${groupsNote}</div>
                     <h3 class="lesson-title">${escapeHtml(meta.title)}</h3>
                     <div class="lesson-sub">${escapeHtml(unlockHint)}</div>
                   </div>
@@ -755,10 +792,12 @@ async function renderDashboard() {
             ? lessonData.entries
                 .map((entry) => {
                   const rec = getWordRecord(profile, entry.id);
-                  const steps = getWordProgressSteps(rec);
+                  const steps = getWordProgressSteps(rec, entry);
                   let badgeHtml;
                   if (isWordMastered(rec)) {
-                    badgeHtml = `<span class="mastery-pill is-mastered">★ Mastered</span>`;
+                    badgeHtml = steps.genderBonus
+                      ? `<span class="mastery-pill is-mastered">✦ Mastered + Gender</span>`
+                      : `<span class="mastery-pill is-mastered">★ Mastered</span>`;
                   } else if (isWordProblem(rec)) {
                     badgeHtml = `<span class="mastery-pill is-problem">⚠ Trouble (${rec.missCount} miss${rec.missCount === 1 ? '' : 'es'})</span>`;
                   } else if (rec.state === 'learning') {
@@ -771,8 +810,8 @@ async function renderDashboard() {
                     <td><span class="vocab-lemma">${escapeHtml(entry.nom)}</span></td>
                     <td><span class="vocab-gen">${escapeHtml(entry.gen || '—')}</span></td>
                     <td>${genderBadgeHtml(entry.gender) || '—'}</td>
-                    <td>${escapeHtml(entry.english)}</td>
-                    <td>${(entry.derivatives || []).map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`).join(' ') || '<span class="muted-dash">—</span>'}</td>
+                    <td>${escapeHtml(entry.english)}${entry.kidGloss ? ` <small class="table-kid-gloss">(${escapeHtml(entry.kidGloss)})</small>` : ''}</td>
+                    <td>${(entry.derivatives || []).map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`).join(' ') || (entry.mnemonic ? `<span class="table-mnemonic">${escapeHtml(entry.mnemonic)}</span>` : '<span class="muted-dash">—</span>')}</td>
                     <td>${badgeHtml}</td>
                     <td>
                       <button type="button" class="btn-audio btn-sm" data-speak-word="${escapeHtml(entry.gen && entry.gen !== 'indecl.' ? `${entry.nom}, ${entry.gen}` : entry.nom)}" aria-label="Read ${escapeHtml(entry.nom)} aloud">🔊</button>
@@ -786,7 +825,7 @@ async function renderDashboard() {
             <article class="lesson-card ${sealed ? 'is-sealed' : ''}" data-lesson-id="${escapeHtml(meta.id)}">
               <div class="lesson-card-top">
                 <div>
-                  <div class="lesson-meta">Lesson ${meta.lessonNumber} · ${meta.entryCount} words</div>
+                  <div class="lesson-meta">Lesson ${meta.lessonNumber} · ${meta.entryCount} words${groupsNote}</div>
                   <h3 class="lesson-title">${escapeHtml(meta.title)}</h3>
                   <div class="lesson-sub">${escapeHtml(lessonSubText)}</div>
                   <div class="lesson-mastery-row">
@@ -1107,7 +1146,7 @@ function createEvidenceTracker(focusLessonId = null) {
       clearRemediationFlag(profile, entryId);
       saveStore();
     },
-    onRecordSkill(entryId, skill, isCorrect) {
+    onRecordSkill(entryId, skill, isCorrect, entry = null) {
       const profile = getActiveProfile();
       const before = computeUnlockState(profile, state.registry);
       const beforeMax = before.highWater;
@@ -1115,8 +1154,10 @@ function createEvidenceTracker(focusLessonId = null) {
         state.registry.cities.filter((c) => before.isCityUnlocked(c)).map((c) => c.name)
       );
 
-      const result = recordSkillResult(profile, entryId, skill, isCorrect);
-      profile.stats.totalReviews = (profile.stats.totalReviews || 0) + 1;
+      const result = recordSkillResult(profile, entryId, skill, isCorrect, Date.now(), entry);
+      if (skill !== 'gender') {
+        profile.stats.totalReviews = (profile.stats.totalReviews || 0) + 1;
+      }
       touchStreak(profile);
 
       const lessonId = lessonIdFromEntryId(entryId);
@@ -1159,7 +1200,7 @@ function createEvidenceTracker(focusLessonId = null) {
   };
 }
 
-async function startLessonView(lessonId, mode = 'practice') {
+async function startLessonView(lessonId, mode = 'practice', batchIndex = null) {
   const launchSeq = (state.drillLaunchSeq += 1);
   cleanupActiveDrill();
 
@@ -1175,7 +1216,6 @@ async function startLessonView(lessonId, mode = 'practice') {
   }
 
   const lesson = await loadLesson(lessonId);
-  // Ensure distractor pool always has >= 4 entries
   let distractorPool = lesson.entries.slice();
   if (distractorPool.length < 4 && lessonId !== 'lesson_001') {
     const l1 = await loadLesson('lesson_001');
@@ -1185,9 +1225,56 @@ async function startLessonView(lessonId, mode = 'practice') {
   cleanupActiveDrill();
   blurNonInputFocus();
 
+  // Compute balanced 7-word groups and progressive group unlocking
+  const profileNow = getActiveProfile();
+  const batches = splitLessonIntoBatches(lesson.entries, BATCH_SIZE);
+  const batchStatuses = batches.map((b, i) => {
+    const mastered = b.entries.filter((e) => isWordMastered(getWordRecord(profileNow, e.id))).length;
+    const needed = Math.ceil(MASTERY_THRESHOLD * b.entries.length);
+    const done = mastered >= needed && b.entries.length > 0;
+    return { mastered, needed, done, index: i };
+  });
+  const isBatchUnlocked = (idx) => {
+    if (profileNow.unlockAll || idx === 0) return true;
+    return Boolean(batchStatuses[idx - 1]?.done);
+  };
+
+  let chosenBatch = batchIndex;
+  if (chosenBatch === null || chosenBatch < 0 || chosenBatch >= batches.length) {
+    const firstOpen = batchStatuses.find((st, i) => isBatchUnlocked(i) && !st.done);
+    chosenBatch = firstOpen ? firstOpen.index : 0;
+  }
+  if (mode === 'practice' && !isBatchUnlocked(chosenBatch)) {
+    const lastUnlocked = batches.reduce((acc, _b, i) => (isBatchUnlocked(i) ? i : acc), 0);
+    chosenBatch = lastUnlocked;
+  }
+
+  const activeBatch = batches[chosenBatch] || { index: 0, label: 'All', shortLabel: 'All', entries: lesson.entries };
+  const nextBatchIdx = chosenBatch + 1;
+  const hasNextBatch = nextBatchIdx < batches.length;
+
   state.view = 'drill';
   state.activeLessonId = lessonId;
+  state.activeBatchIndex = chosenBatch;
   state.activeMode = mode;
+
+  const batchPillsHtml =
+    batches.length > 1
+      ? `<div class="drill-nav-group">
+           <div class="drill-nav-label">Word Groups (${BATCH_SIZE} max)</div>
+           <div class="batch-pills-row" role="group" aria-label="Word groups">
+             ${batches
+               .map((b, i) => {
+                 const st = batchStatuses[i];
+                 const unlocked = mode === 'learn' || isBatchUnlocked(i);
+                 const selected = i === chosenBatch;
+                 const prefix = st.done ? '★ ' : !unlocked ? '🔒 ' : '';
+                 return `<button type="button" class="batch-pill ${selected ? 'is-active' : ''}${st.done ? ' is-done' : ''}" data-select-batch="${i}" ${!unlocked ? 'disabled title="Master 80% of the previous group to unlock"' : ''} title="${escapeHtml(b.label)}">${prefix}G${i + 1}</button>`;
+               })
+               .join('')}
+           </div>
+         </div>`
+      : '';
 
   const app = document.getElementById('app');
   app.innerHTML = `
@@ -1209,6 +1296,8 @@ async function startLessonView(lessonId, mode = 'practice') {
           </div>
         </div>
 
+        ${batchPillsHtml}
+
         <div id="drill-sidebar-slot" class="drill-sidebar-slot"></div>
       </aside>
 
@@ -1218,37 +1307,48 @@ async function startLessonView(lessonId, mode = 'practice') {
 
   document.getElementById('back-to-map-btn')?.addEventListener('click', navigateToDashboard);
   app.querySelectorAll('[data-switch-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => startLessonView(lessonId, btn.dataset.switchMode));
+    btn.addEventListener('click', () => startLessonView(lessonId, btn.dataset.switchMode, chosenBatch));
+  });
+  app.querySelectorAll('[data-select-batch]').forEach((btn) => {
+    btn.addEventListener('click', () => startLessonView(lessonId, mode, Number(btn.dataset.selectBatch)));
   });
 
   const mount = document.getElementById('drill-mount');
   const sidebarSlot = document.getElementById('drill-sidebar-slot');
   const tracker = createEvidenceTracker(lessonId);
+  const autoAudioFn = () => Boolean(getActiveProfile().autoAudio);
 
   if (mode === 'learn') {
     state.activeDrillCleanup = renderWordLesson(mount, {
       lesson,
+      batchEntries: activeBatch.entries,
+      batchLabel: batches.length > 1 ? activeBatch.shortLabel : null,
       sidebarSlot,
+      isAutoAudio: autoAudioFn,
       getProfile: () => getActiveProfile(),
       onIntroduceWord: tracker.onIntroduceWord,
-      onSwitchMode: (nextMode) => startLessonView(lessonId, nextMode),
+      onSwitchMode: (nextMode) => startLessonView(lessonId, nextMode, chosenBatch),
       onBackToMap: navigateToDashboard,
     });
   } else {
     state.activeDrillCleanup = renderPracticeDrill(mount, {
-      items: lesson.entries.map((entry) => ({ entry, lessonMeta: metaCheck })),
-      lessonEntries: lesson.entries,
+      items: activeBatch.entries.map((entry) => ({ entry, lessonMeta: metaCheck })),
+      lessonEntries: activeBatch.entries,
+      batchLabel: batches.length > 1 ? activeBatch.shortLabel : null,
       distractorPool,
       sidebarSlot,
+      isAutoAudio: autoAudioFn,
       sessionKind: 'lesson',
-      sessionTitle: `Lesson ${lesson.lessonNumber}`,
+      sessionTitle: batches.length > 1 ? `L${lesson.lessonNumber} · ${activeBatch.shortLabel}` : `Lesson ${lesson.lessonNumber}`,
       cityName: lesson.city,
       getProfile: () => getActiveProfile(),
       onIntroduceWord: tracker.onIntroduceWord,
       onClearRemediation: tracker.onClearRemediation,
       onRecordSkill: tracker.onRecordSkill,
       onComplete: tracker.onComplete,
-      onSwitchMode: (nextMode) => startLessonView(lessonId, nextMode),
+      nextBatchLabel: hasNextBatch ? batches[nextBatchIdx].label : null,
+      onNextBatch: hasNextBatch ? () => startLessonView(lessonId, 'learn', nextBatchIdx) : null,
+      onSwitchMode: (nextMode) => startLessonView(lessonId, nextMode, chosenBatch),
       onBackToMap: navigateToDashboard,
     });
   }
@@ -1405,6 +1505,7 @@ async function startDailyDrill(excludeIds = new Set()) {
     distractorPool,
     getBankProgress,
     sidebarSlot: document.getElementById('drill-sidebar-slot'),
+    isAutoAudio: () => Boolean(getActiveProfile().autoAudio),
     sessionKind: 'daily',
     sessionTitle: 'Daily Drill',
     cityName: frontier?.city || 'Roma',
@@ -1493,6 +1594,7 @@ async function startProblemAreasDrill() {
     distractorPool,
     getBankProgress,
     sidebarSlot: document.getElementById('drill-sidebar-slot'),
+    isAutoAudio: () => Boolean(getActiveProfile().autoAudio),
     sessionKind: 'problems',
     sessionTitle: 'Problem Areas',
     cityName: 'Roma',
@@ -1511,7 +1613,7 @@ function renderCurrentView() {
   if (state.view === 'drill') {
     if (state.activeMode === 'daily') startDailyDrill();
     else if (state.activeMode === 'problems') startProblemAreasDrill();
-    else if (state.activeLessonId) startLessonView(state.activeLessonId, state.activeMode);
+    else if (state.activeLessonId) startLessonView(state.activeLessonId, state.activeMode, state.activeBatchIndex);
     else renderDashboard();
   } else {
     renderDashboard();

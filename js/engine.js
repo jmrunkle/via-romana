@@ -1,23 +1,71 @@
 /* ==========================================================================
-   Via Romana — Objective Mastery Engine, Word Lessons & Daily Drills
-   Replaces self-reported flashcards with provable multi-skill evidence:
-     - Word Lesson (Introduction & English Derivative Mnemonics)
-     - Meaning Match (LA → EN Recognition)
-     - Latin Recall Stage 1 (EN → LA Tap Recognition)
-     - Form & Gender Builder (Incremental Nominative → Genitive → Gender)
-     - Latin Recall Stage 2 (EN → LA Typed Production)
+   Via Romana — Atomic Mastery Engine, 7-Word Batches & Trace-Typing
+   Kid-friendly single-fact ladder (applied globally):
+     1. Word Lesson (inline SVG illustration, kid mnemonic, color-coded endings)
+     2. Meaning Match (LA → EN, clean Nominative only, ×2)
+     3. Latin Recall · Stage 1 (EN → LA Tap, ×1)
+     4. Nominative Ending (stem + ending split, ×1)
+     5. Genitive Ending (separate atomic fact, ×1 — skipped for indeclinables)
+     6. Latin Recall · Stage 2 (EN → LA Typed Capstone, ×1)
+     ★ Post-Mastery Bonus: Gender (separate standalone 1-tap skill)
+   Wrong answers reveal a faded dotted-outline trace-typing guide.
    ========================================================================== */
+
+import { getIllustrationSvg } from './illustrations.js?v=7';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const MASTERY_THRESHOLD = 0.8;
 export const MASTERY_WINDOW = 10;
+export const BATCH_SIZE = 7;
 export const MEANING_TARGET = 2;
 export const RECALL_TAP_TARGET = 1;
+export const NOM_TARGET = 1;
+export const GEN_TARGET = 1;
 export const RECALL_TYPE_TARGET = 1;
-export const FORM_TARGET = 1;
+export const GENDER_TARGET = 1;
 export const DAILY_DRILL_SIZE = 10;
 export const MAX_NEW_PER_DAILY = 4;
+
+/* ==========================================================================
+   Entry Classification & 7-Word Balanced Batching
+   ========================================================================== */
+
+export function entryHasGenitive(entry) {
+  const gen = String(entry?.gen ?? '').trim().toLowerCase();
+  if (!gen || gen === 'indecl.' || gen === 'indecl') return false;
+  return ['m', 'f', 'n', 'c'].includes(entry?.gender);
+}
+
+export function entryHasGender(entry) {
+  return ['m', 'f', 'n'].includes(entry?.gender);
+}
+
+export function splitLessonIntoBatches(entries, maxSize = BATCH_SIZE) {
+  const list = Array.isArray(entries) ? entries : [];
+  if (list.length === 0) return [];
+  const numBatches = Math.max(1, Math.ceil(list.length / maxSize));
+  const base = Math.floor(list.length / numBatches);
+  const rem = list.length % numBatches;
+  const batches = [];
+  let cursor = 0;
+  for (let i = 0; i < numBatches; i++) {
+    const size = base + (i < rem ? 1 : 0);
+    const slice = list.slice(cursor, cursor + size);
+    const startNum = cursor + 1;
+    const endNum = cursor + slice.length;
+    batches.push({
+      index: i,
+      startNum,
+      endNum,
+      label: numBatches === 1 ? `All (${slice.length})` : `Group ${i + 1} · ${startNum}–${endNum}`,
+      shortLabel: numBatches === 1 ? 'All' : `Group ${i + 1}`,
+      entries: slice,
+    });
+    cursor += size;
+  }
+  return batches;
+}
 
 /* ==========================================================================
    Word Evidence Records & SRS Scheduler
@@ -29,8 +77,10 @@ export function defaultWordRecord() {
     introducedAt: 0,
     meaningStreak: 0,
     recallTapStreak: 0,
+    nomStreak: 0,
+    genStreak: 0,
     recallTypeStreak: 0,
-    formStreak: 0,
+    genderStreak: 0, // Separate post-mastery bonus skill
     attempts: 0,
     correct: 0,
     recent: [],
@@ -49,9 +99,13 @@ export function getWordRecord(profile, entryId) {
   const stored = profile?.words?.[entryId];
   if (!stored || typeof stored !== 'object') return defaultWordRecord();
   const base = defaultWordRecord();
+  const legacyForm = Number(stored.formStreak) || 0;
   return {
     ...base,
     ...stored,
+    nomStreak: stored.nomStreak !== undefined ? Number(stored.nomStreak) || 0 : legacyForm,
+    genStreak: stored.genStreak !== undefined ? Number(stored.genStreak) || 0 : legacyForm,
+    genderStreak: Number(stored.genderStreak) || 0,
     recent: Array.isArray(stored.recent) ? stored.recent.slice(-MASTERY_WINDOW) : [],
     weakSkills: {
       meaning: Number(stored.weakSkills?.meaning) || 0,
@@ -96,17 +150,23 @@ export function isWordDue(rec, now = Date.now()) {
   );
 }
 
-export function getWordProgressSteps(rec) {
+export function getWordProgressSteps(rec, entry = null) {
   const r = rec || defaultWordRecord();
+  const hasGen = entry ? entryHasGenitive(entry) : true;
   const meaning = (Number(r.meaningStreak) || 0) >= MEANING_TARGET;
   const recallTap = (Number(r.recallTapStreak) || 0) >= RECALL_TAP_TARGET;
-  const form = (Number(r.formStreak) || 0) >= FORM_TARGET;
+  const nom = (Number(r.nomStreak) || 0) >= NOM_TARGET;
+  const gen = !hasGen || (Number(r.genStreak) || 0) >= GEN_TARGET;
   const recallType = (Number(r.recallTypeStreak) || 0) >= RECALL_TYPE_TARGET;
-  const done = [meaning, recallTap, form, recallType].filter(Boolean).length;
+  const genderBonus = (Number(r.genderStreak) || 0) >= GENDER_TARGET;
+  const coreList = hasGen ? [meaning, recallTap, nom, gen, recallType] : [meaning, recallTap, nom, recallType];
+  const done = coreList.filter(Boolean).length;
   return {
     done,
-    total: 4,
-    skills: { meaning, recallTap, form, recallType },
+    total: coreList.length,
+    hasGen,
+    genderBonus,
+    skills: { meaning, recallTap, nom, gen, recallType },
   };
 }
 
@@ -131,14 +191,32 @@ export function clearRemediationFlag(profile, entryId) {
 
 function skillGroupFor(skill) {
   if (skill === 'meaning') return 'meaning';
-  if (skill === 'form') return 'form';
+  if (skill === 'nom' || skill === 'gen' || skill === 'form' || skill === 'gender') return 'form';
   return 'recall';
 }
 
-export function recordSkillResult(profile, entryId, skill, isCorrect, now = Date.now()) {
-  if (!profile || !entryId) return { rec: null, becameMastered: false };
+export function recordSkillResult(profile, entryId, skill, isCorrect, now = Date.now(), entry = null) {
+  if (!profile || !entryId) return { rec: null, becameMastered: false, earnedGenderBonus: false };
   const rec = ensureProfileWord(profile, entryId);
   const wasMastered = rec.state === 'mastered';
+  const hadGender = (Number(rec.genderStreak) || 0) >= GENDER_TARGET;
+
+  if (skill === 'gender') {
+    // Gender is an optional post-mastery bonus skill; it never blocks or demotes core mastery
+    rec.lastReviewedAt = now;
+    if (isCorrect) {
+      rec.genderStreak = (Number(rec.genderStreak) || 0) + 1;
+    } else {
+      rec.genderStreak = 0;
+    }
+    return {
+      rec,
+      becameMastered: false,
+      lostMastery: false,
+      earnedGenderBonus: !hadGender && rec.genderStreak >= GENDER_TARGET,
+    };
+  }
+
   if (rec.state === 'new') {
     rec.state = 'learning';
     rec.introducedAt = rec.introducedAt || now;
@@ -155,8 +233,9 @@ export function recordSkillResult(profile, entryId, skill, isCorrect, now = Date
 
     if (skill === 'meaning') rec.meaningStreak = (Number(rec.meaningStreak) || 0) + 1;
     else if (skill === 'recall_tap') rec.recallTapStreak = (Number(rec.recallTapStreak) || 0) + 1;
+    else if (skill === 'nom') rec.nomStreak = (Number(rec.nomStreak) || 0) + 1;
+    else if (skill === 'gen') rec.genStreak = (Number(rec.genStreak) || 0) + 1;
     else if (skill === 'recall_type') rec.recallTypeStreak = (Number(rec.recallTypeStreak) || 0) + 1;
-    else if (skill === 'form') rec.formStreak = (Number(rec.formStreak) || 0) + 1;
 
     const reps = Number(rec.reps) || 0;
     let nextInterval;
@@ -171,13 +250,14 @@ export function recordSkillResult(profile, entryId, skill, isCorrect, now = Date
     rec.ease = Math.min(2.8, +((Number(rec.ease) || 2.5) + 0.05).toFixed(2));
     rec.dueAt = now + nextInterval * DAY_MS;
 
-    const steps = getWordProgressSteps(rec);
+    const steps = getWordProgressSteps(rec, entry);
     rec.state = steps.done === steps.total ? 'mastered' : 'learning';
   } else {
     if (skill === 'meaning') rec.meaningStreak = 0;
     else if (skill === 'recall_tap') rec.recallTapStreak = 0;
-    else if (skill === 'recall_type') rec.recallTypeStreak = 0; // Keeps Stage 2 unlocked
-    else if (skill === 'form') rec.formStreak = 0;
+    else if (skill === 'nom') rec.nomStreak = 0;
+    else if (skill === 'gen') rec.genStreak = 0;
+    else if (skill === 'recall_type') rec.recallTypeStreak = 0;
 
     const group = skillGroupFor(skill);
     rec.missCount = (Number(rec.missCount) || 0) + 1;
@@ -194,16 +274,21 @@ export function recordSkillResult(profile, entryId, skill, isCorrect, now = Date
     rec,
     becameMastered: !wasMastered && rec.state === 'mastered',
     lostMastery: wasMastered && rec.state !== 'mastered',
+    earnedGenderBonus: false,
   };
 }
 
-export function pickSkillForWord(rec, focusMode = 'auto') {
+export function pickSkillForWord(rec, focusMode = 'auto', entry = null) {
   const r = rec || defaultWordRecord();
+  const hasGen = entry ? entryHasGenitive(entry) : true;
+
   if (focusMode === 'meaning') return 'meaning';
   if (focusMode === 'recall') {
     return (Number(r.recallTapStreak) || 0) < RECALL_TAP_TARGET ? 'recall_tap' : 'recall_type';
   }
-  if (focusMode === 'form') return 'form';
+  if (focusMode === 'nom') return 'nom';
+  if (focusMode === 'gen') return hasGen ? 'gen' : 'nom';
+  if (focusMode === 'gender') return 'gender';
 
   if (r.state === 'new') return 'learn';
   if ((Number(r.consecutiveMisses) || 0) >= 2) return 'remediate';
@@ -211,16 +296,18 @@ export function pickSkillForWord(rec, focusMode = 'auto') {
   if (r.state !== 'mastered') {
     if ((Number(r.meaningStreak) || 0) < MEANING_TARGET) return 'meaning';
     if ((Number(r.recallTapStreak) || 0) < RECALL_TAP_TARGET) return 'recall_tap';
-    if ((Number(r.formStreak) || 0) < FORM_TARGET) return 'form';
+    if ((Number(r.nomStreak) || 0) < NOM_TARGET) return 'nom';
+    if (hasGen && (Number(r.genStreak) || 0) < GEN_TARGET) return 'gen';
     if ((Number(r.recallTypeStreak) || 0) < RECALL_TYPE_TARGET) return 'recall_type';
   }
 
-  // Mastered SRS review: rotate across the 3 strong skills, biased by weakSkills
+  // Mastered SRS review: rotate core atomic skills, biased by weakSkills (never ambushes with Gender)
   const candidates = [
     { skill: 'recall_type', weight: Number(r.weakSkills?.recall) || 0 },
     { skill: 'meaning', weight: Number(r.weakSkills?.meaning) || 0 },
-    { skill: 'form', weight: Number(r.weakSkills?.form) || 0 },
+    { skill: 'nom', weight: Number(r.weakSkills?.form) || 0 },
   ];
+  if (hasGen) candidates.push({ skill: 'gen', weight: Number(r.weakSkills?.form) || 0 });
   const maxWeak = Math.max(...candidates.map((c) => c.weight));
   if (maxWeak > 0) {
     const top = candidates.filter((c) => c.weight === maxWeak);
@@ -233,9 +320,11 @@ export function skillLabel(skill) {
   if (skill === 'learn') return 'Word Lesson';
   if (skill === 'remediate') return 'Quick Refresher';
   if (skill === 'meaning') return 'Meaning Match (LA → EN)';
-  if (skill === 'recall_tap') return 'Latin Recall · Stage 1 (Tap)';
-  if (skill === 'recall_type') return 'Latin Recall · Stage 2 (Type)';
-  if (skill === 'form') return 'Form & Gender Builder';
+  if (skill === 'recall_tap') return 'Latin Recall · Tap';
+  if (skill === 'nom') return 'Nominative Ending';
+  if (skill === 'gen') return 'Genitive Ending';
+  if (skill === 'recall_type') return 'Latin Recall · Type';
+  if (skill === 'gender') return 'Gender Bonus';
   return 'Practice';
 }
 
@@ -467,7 +556,7 @@ export function speakLatin(text) {
     } else {
       utterance.lang = 'la';
     }
-    utterance.rate = 0.88;
+    utterance.rate = 0.85;
     window.speechSynthesis.speak(utterance);
     return true;
   } catch {
@@ -475,93 +564,304 @@ export function speakLatin(text) {
   }
 }
 
-function mnemonicHtml(entry, heading = 'Memory Bridge (English Derivatives)') {
-  if (!Array.isArray(entry?.derivatives) || entry.derivatives.length === 0) return '';
-  const chips = entry.derivatives
-    .map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`)
-    .join('');
+/* ==========================================================================
+   Stem + Ending Color-Coding & Kid-Friendly Visual Helpers
+   ========================================================================== */
+
+const NOM_ENDINGS_STRIP = ['ium', 'ius', 'ens', 'io', 'er', 'es', 'is', 'us', 'um', 'a', 'o', 's'];
+const GEN_ENDINGS_STRIP = ['eris', 'onis', 'tis', 'ii', 'ei', 'ae', 'is', 'us', 'i'];
+const NOM_SWAP_POOL = ['us', 'a', 'um', 'is', 'ius', 'ium', 'ēs', 'ēr', 'io', 'ens'];
+const GEN_SWAP_POOL = ['ae', 'ī', 'is', 'iī', 'ūs', 'ēī', 'tis', 'ĕris', 'ōnis'];
+
+function plainLower(text) {
+  return stripDiacritics(String(text ?? '').normalize('NFC')).toLowerCase();
+}
+
+export function extractEndingFromWord(word, stripList) {
+  const nfc = String(word ?? '').trim().normalize('NFC');
+  const chars = Array.from(nfc);
+  const plain = stripDiacritics(nfc).toLowerCase();
+  for (const suffix of stripList) {
+    if (plain.endsWith(suffix) && chars.length - suffix.length >= 2) {
+      const cut = chars.length - suffix.length;
+      return {
+        stem: chars.slice(0, cut).join(''),
+        ending: chars.slice(cut).join(''),
+      };
+    }
+  }
+  return { stem: nfc, ending: '' };
+}
+
+function endingFamilyClass(ending) {
+  const e = plainLower(ending);
+  if (e === 'a' || e === 'ae') return 'a';
+  if (e === 'us' || e === 'ius' || e === 'i' || e === 'ii') return 'u';
+  if (e === 'um' || e === 'ium') return 'n';
+  return 'c';
+}
+
+export function splitLemmaHtml(phrase, field = 'nom') {
+  const stripList = field === 'gen' ? GEN_ENDINGS_STRIP : NOM_ENDINGS_STRIP;
+  const words = String(phrase ?? '').trim().split(/\s+/).filter(Boolean);
+  return words
+    .map((w) => {
+      const { stem, ending } = extractEndingFromWord(w, stripList);
+      if (!ending) return `<span class="lemma-stem">${escapeHtml(w)}</span>`;
+      const fam = endingFamilyClass(ending);
+      return `<span class="lemma-stem">${escapeHtml(stem)}</span><span class="lemma-ending lemma-ending--${fam}">${escapeHtml(ending)}</span>`;
+    })
+    .join(' ');
+}
+
+function stemBlankCueHtml(entry, field = 'nom') {
+  const stripList = field === 'gen' ? GEN_ENDINGS_STRIP : NOM_ENDINGS_STRIP;
+  const target = field === 'gen' ? entry.gen : entry.nom;
+  const words = String(target ?? '').trim().split(/\s+/).filter(Boolean);
+  return words
+    .map((w) => {
+      const { stem, ending } = extractEndingFromWord(w, stripList);
+      if (!ending) return `<span class="stem-cue-blank">___</span>`;
+      const blank = '_'.repeat(Math.max(2, Array.from(ending).length));
+      return `<span class="lemma-stem">${escapeHtml(stem)}</span><span class="stem-cue-blank">${blank}</span>`;
+    })
+    .join(' ');
+}
+
+function englishDisplayHtml(entry, { compact = false } = {}) {
+  const main = escapeHtml(entry.english);
+  if (!entry.kidGloss) return main;
+  return `${main}<span class="kid-gloss${compact ? ' kid-gloss--compact' : ''}">(${escapeHtml(entry.kidGloss)})</span>`;
+}
+
+function illustrationHtml(entry, sizeClass = '') {
+  const svg = getIllustrationSvg(entry?.icon, `word-illus-svg${sizeClass ? ` ${sizeClass}` : ''}`);
+  if (!svg) return '';
+  return `<div class="word-illus-wrap">${svg}</div>`;
+}
+
+function mnemonicHtml(entry, heading = 'Memory Trick') {
+  const hasMnemonic = Boolean(entry?.mnemonic);
+  const hasDerivs = Array.isArray(entry?.derivatives) && entry.derivatives.length > 0;
+  if (!hasMnemonic && !hasDerivs) return '';
+  const chips = hasDerivs
+    ? `<div class="derivatives-row mnemonic-chips">${entry.derivatives.map((d) => `<span class="derivative-chip">${escapeHtml(d)}</span>`).join('')}</div>`
+    : '';
   return `
     <div class="mnemonic-box">
       <div class="mnemonic-label">${escapeHtml(heading)}</div>
-      <div class="derivatives-row mnemonic-chips">${chips}</div>
+      ${hasMnemonic ? `<p class="mnemonic-text">${escapeHtml(entry.mnemonic)}</p>` : ''}
+      ${chips}
     </div>
   `;
 }
+
+/* ==========================================================================
+   Ghost-Outline Trace-Typing Guide
+   Renders the exact target word in faded dotted-outline characters right
+   under the student's typing cursor; letters light up green or red live!
+   ========================================================================== */
+
+function buildTraceGhostInner(expectedPlain, typedRaw) {
+  const exp = String(expectedPlain || '');
+  const typed = stripDiacritics(String(typedRaw || ''));
+  let html = '';
+  for (let i = 0; i < exp.length; i++) {
+    const ch = exp[i];
+    const shown = ch === ' ' ? '&nbsp;' : escapeHtml(ch);
+    if (i < typed.length) {
+      const ok = typed[i].toLowerCase() === ch.toLowerCase();
+      html += `<span class="trace-ch ${ok ? 'trace-ch--match' : 'trace-ch--wrong'}">${shown}</span>`;
+    } else {
+      html += `<span class="trace-ch trace-ch--ghost">${shown}</span>`;
+    }
+  }
+  return html;
+}
+
+function buildTraceFormHtml(expectedAccented, currentVal, inputId = 'trace-reinforce-input', promptLabel = null) {
+  const expectedPlain = stripDiacritics(expectedAccented).trim().replace(/\s+/g, ' ');
+  const isDone = normalizeSpell(currentVal) === normalizeSpell(expectedAccented);
+  const label = promptLabel || `Trace the letters right over the outline to lock it in:`;
+  return `
+    <form class="reinforce-form trace-form" data-testid="reinforce-form" novalidate>
+      <p class="spell-prompt">${escapeHtml(label)}</p>
+      <div class="trace-input-wrap ${isDone ? 'is-matched' : ''}" data-testid="trace-input-wrap">
+        <div class="trace-ghost-layer" data-trace-ghost aria-hidden="true">${buildTraceGhostInner(expectedPlain, currentVal)}</div>
+        <label for="${escapeHtml(inputId)}" class="sr-only">Type ${escapeHtml(expectedPlain)} over the outline</label>
+        <input id="${escapeHtml(inputId)}"
+               class="trace-real-input"
+               data-testid="reinforce-input"
+               type="text"
+               value="${escapeHtml(currentVal)}"
+               maxlength="${Math.max(expectedPlain.length + 4, 24)}"
+               autocomplete="off"
+               autocorrect="off"
+               autocapitalize="none"
+               spellcheck="false">
+      </div>
+      <div class="trace-status" data-trace-status aria-live="polite">${isDone ? '✓ Perfect match — press Enter!' : `${expectedPlain.length} letters · no accents needed`}</div>
+      <div class="spell-actions">
+        <button type="submit" class="btn btn-primary" style="min-width:190px;">Confirm Spelling ${kbdHtml('Enter')}</button>
+        <button type="button" class="btn btn-ghost" data-action="skip-reinforce">Skip</button>
+      </div>
+    </form>
+  `;
+}
+
+function wireTraceForm(container, expectedAccented, active, destroyedCheck, onMatch) {
+  const form = container.querySelector('[data-testid="reinforce-form"]');
+  const input = container.querySelector('[data-testid="reinforce-input"]');
+  const ghost = container.querySelector('[data-trace-ghost]');
+  const wrap = container.querySelector('[data-testid="trace-input-wrap"]');
+  const status = container.querySelector('[data-trace-status]');
+  if (!form || !input) return;
+
+  const expectedPlain = stripDiacritics(expectedAccented).trim().replace(/\s+/g, ' ');
+
+  const refresh = () => {
+    const val = input.value;
+    active.spellInput = val;
+    if (ghost) ghost.innerHTML = buildTraceGhostInner(expectedPlain, val);
+    const matched = normalizeSpell(val) === normalizeSpell(expectedAccented);
+    wrap?.classList.toggle('is-matched', matched);
+    if (status) {
+      if (matched) {
+        status.textContent = '✓ Perfect match — press Enter!';
+        status.className = 'trace-status is-matched';
+      } else {
+        const hasWrong = Array.from(stripDiacritics(val)).some(
+          (ch, idx) => idx < expectedPlain.length && ch.toLowerCase() !== expectedPlain[idx].toLowerCase()
+        );
+        status.textContent = hasWrong
+          ? 'Check the red letter and keep tracing!'
+          : `${expectedPlain.length} letters · no accents needed`;
+        status.className = hasWrong ? 'trace-status is-wrong' : 'trace-status';
+      }
+    }
+  };
+
+  input.addEventListener('input', refresh);
+  refresh();
+  focusLater(input, destroyedCheck);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = input.value;
+    active.spellInput = val;
+    if (normalizeSpell(val) === normalizeSpell(expectedAccented)) {
+      onMatch();
+    } else {
+      if (status) {
+        status.textContent = `Almost! Trace "${expectedPlain}" right over the outline.`;
+        status.className = 'trace-status is-wrong';
+      }
+      input.focus();
+    }
+  });
+}
+
+/* ==========================================================================
+   Mastery Breakdown & Progress Strip Helpers
+   ========================================================================== */
 
 export function computeLessonMasteryBreakdown(entries, profile) {
   const list = Array.isArray(entries) ? entries : [];
   const totalWords = list.length;
   const neededWords = Math.ceil(MASTERY_THRESHOLD * totalWords);
-  const perWordTarget = MEANING_TARGET + RECALL_TAP_TARGET + FORM_TARGET + RECALL_TYPE_TARGET;
-  const evidenceTotal = totalWords * perWordTarget;
 
   let masteredWords = 0;
   let evidenceDone = 0;
-  const skills = { meaning: 0, recallTap: 0, form: 0, recallType: 0 };
+  let evidenceTotal = 0;
+  let genderBonusCount = 0;
+  const skills = { meaning: 0, recallTap: 0, nom: 0, gen: 0, recallType: 0 };
+  let genTotal = 0;
 
   for (const entry of list) {
     const rec = getWordRecord(profile, entry.id);
+    const hasGen = entryHasGenitive(entry);
     if (isWordMastered(rec)) masteredWords += 1;
+    if ((Number(rec.genderStreak) || 0) >= GENDER_TARGET) genderBonusCount += 1;
+
     const m = Math.min(Number(rec.meaningStreak) || 0, MEANING_TARGET);
     const rt = Math.min(Number(rec.recallTapStreak) || 0, RECALL_TAP_TARGET);
-    const f = Math.min(Number(rec.formStreak) || 0, FORM_TARGET);
+    const nm = Math.min(Number(rec.nomStreak) || 0, NOM_TARGET);
+    const gn = hasGen ? Math.min(Number(rec.genStreak) || 0, GEN_TARGET) : 0;
     const ry = Math.min(Number(rec.recallTypeStreak) || 0, RECALL_TYPE_TARGET);
-    evidenceDone += m + rt + f + ry;
+
+    evidenceDone += m + rt + nm + gn + ry;
+    evidenceTotal += MEANING_TARGET + RECALL_TAP_TARGET + NOM_TARGET + (hasGen ? GEN_TARGET : 0) + RECALL_TYPE_TARGET;
+
     if (m >= MEANING_TARGET) skills.meaning += 1;
     if (rt >= RECALL_TAP_TARGET) skills.recallTap += 1;
-    if (f >= FORM_TARGET) skills.form += 1;
+    if (nm >= NOM_TARGET) skills.nom += 1;
+    if (hasGen) {
+      genTotal += 1;
+      if (gn >= GEN_TARGET) skills.gen += 1;
+    }
     if (ry >= RECALL_TYPE_TARGET) skills.recallType += 1;
   }
 
   return {
     totalWords,
+    genTotal,
     masteredWords,
     neededWords,
     masteredPct: totalWords > 0 ? Math.round((masteredWords / totalWords) * 100) : 0,
     evidenceDone,
     evidenceTotal,
     evidencePct: evidenceTotal > 0 ? Math.round((evidenceDone / evidenceTotal) * 100) : 0,
+    genderBonusCount,
     skills,
   };
 }
 
-function skillDotsHtml(rec, activeSkill = null) {
+function skillDotsHtml(rec, entry = null, activeSkill = null) {
   const r = rec || defaultWordRecord();
-  const steps = getWordProgressSteps(r);
+  const steps = getWordProgressSteps(r, entry);
   const meaningCur = Math.min(Number(r.meaningStreak) || 0, MEANING_TARGET);
   const items = [
     {
-      key: 'meaning',
-      label: steps.skills.meaning ? 'Meaning' : `Meaning ${meaningCur}/${MEANING_TARGET}`,
+      label: steps.skills.meaning ? 'Meaning' : `Mean ${meaningCur}/${MEANING_TARGET}`,
       done: steps.skills.meaning,
       current: activeSkill === 'meaning',
       title: `Meaning Match (${meaningCur}/${MEANING_TARGET})`,
     },
     {
-      key: 'recallTap',
       label: 'Tap',
       done: steps.skills.recallTap,
       current: activeSkill === 'recall_tap',
-      title: `Recall Stage 1: Tap (${Math.min(Number(r.recallTapStreak) || 0, RECALL_TAP_TARGET)}/${RECALL_TAP_TARGET})`,
+      title: `Latin Recall · Tap (${steps.skills.recallTap ? 1 : 0}/1)`,
     },
     {
-      key: 'form',
-      label: 'Form',
-      done: steps.skills.form,
-      current: activeSkill === 'form',
-      title: `Form & Gender (${Math.min(Number(r.formStreak) || 0, FORM_TARGET)}/${FORM_TARGET})`,
-    },
-    {
-      key: 'recallType',
-      label: 'Type',
-      done: steps.skills.recallType,
-      current: activeSkill === 'recall_type',
-      title: `Recall Stage 2: Type (${Math.min(Number(r.recallTypeStreak) || 0, RECALL_TYPE_TARGET)}/${RECALL_TYPE_TARGET})`,
+      label: 'Nom',
+      done: steps.skills.nom,
+      current: activeSkill === 'nom',
+      title: `Nominative Ending (${steps.skills.nom ? 1 : 0}/1)`,
     },
   ];
+  if (steps.hasGen) {
+    items.push({
+      label: 'Gen',
+      done: steps.skills.gen,
+      current: activeSkill === 'gen',
+      title: `Genitive Ending (${steps.skills.gen ? 1 : 0}/1)`,
+    });
+  }
+  items.push({
+    label: 'Type',
+    done: steps.skills.recallType,
+    current: activeSkill === 'recall_type',
+    title: `Latin Recall · Type (${steps.skills.recallType ? 1 : 0}/1)`,
+  });
+
   const starBadge = isWordMastered(r)
     ? `<span class="skill-dot-pill is-mastered-star">★ Mastered</span>`
     : '';
+  const genderBadge = steps.genderBonus
+    ? `<span class="skill-dot-pill is-gender-bonus" title="Gender Bonus earned">✦ ${escapeHtml(genderLabel(entry?.gender || ''))}</span>`
+    : '';
+
   return `
     <div class="skill-dots" aria-label="Word mastery steps ${steps.done} of ${steps.total}">
       ${starBadge}
@@ -571,15 +871,16 @@ function skillDotsHtml(rec, activeSkill = null) {
             `<span class="skill-dot-pill ${item.done ? 'is-done' : ''}${item.current ? ' is-current' : ''}" title="${escapeHtml(item.title)}">${item.done ? '✓ ' : ''}${escapeHtml(item.label)}</span>`
         )
         .join('')}
+      ${genderBadge}
     </div>
   `;
 }
 
-function renderMasteryBreakdownHtml(breakdown, { heading = 'Lesson Mastery', summaryMode = false } = {}) {
+function renderMasteryBreakdownHtml(breakdown, { heading = 'Group Mastery', summaryMode = false } = {}) {
   const sealed = breakdown.masteredWords >= breakdown.neededWords && breakdown.totalWords > 0;
   const subText = sealed
-    ? '✓ 80% reached — Imperial Seal earned!'
-    : `Need ${breakdown.neededWords} (80%) for Wax Seal`;
+    ? '✓ 80% reached — milestone unlocked!'
+    : `Need ${breakdown.neededWords} of ${breakdown.totalWords} (80%)`;
   return `
     <div class="${summaryMode ? 'summary-mastery-panel' : 'mastery-tracker-box'}" data-testid="${summaryMode ? 'summary-mastery-panel' : 'mastery-tracker'}">
       <div class="mastery-tracker-head">
@@ -598,9 +899,10 @@ function renderMasteryBreakdownHtml(breakdown, { heading = 'Lesson Mastery', sum
         </div>
       </div>
       <div class="mastery-skill-grid">
-        <span class="mastery-skill-chip ${breakdown.skills.meaning >= breakdown.totalWords && breakdown.totalWords > 0 ? 'is-done' : ''}">Meaning <strong>${breakdown.skills.meaning}/${breakdown.totalWords}</strong></span>
+        <span class="mastery-skill-chip ${breakdown.skills.meaning >= breakdown.totalWords && breakdown.totalWords > 0 ? 'is-done' : ''}">Mean <strong>${breakdown.skills.meaning}/${breakdown.totalWords}</strong></span>
         <span class="mastery-skill-chip ${breakdown.skills.recallTap >= breakdown.totalWords && breakdown.totalWords > 0 ? 'is-done' : ''}">Tap <strong>${breakdown.skills.recallTap}/${breakdown.totalWords}</strong></span>
-        <span class="mastery-skill-chip ${breakdown.skills.form >= breakdown.totalWords && breakdown.totalWords > 0 ? 'is-done' : ''}">Form <strong>${breakdown.skills.form}/${breakdown.totalWords}</strong></span>
+        <span class="mastery-skill-chip ${breakdown.skills.nom >= breakdown.totalWords && breakdown.totalWords > 0 ? 'is-done' : ''}">Nom <strong>${breakdown.skills.nom}/${breakdown.totalWords}</strong></span>
+        ${breakdown.genTotal > 0 ? `<span class="mastery-skill-chip ${breakdown.skills.gen >= breakdown.genTotal ? 'is-done' : ''}">Gen <strong>${breakdown.skills.gen}/${breakdown.genTotal}</strong></span>` : ''}
         <span class="mastery-skill-chip ${breakdown.skills.recallType >= breakdown.totalWords && breakdown.totalWords > 0 ? 'is-done' : ''}">Type <strong>${breakdown.skills.recallType}/${breakdown.totalWords}</strong></span>
       </div>
     </div>
@@ -641,10 +943,7 @@ function masteredBadgeHtml(becameMastered) {
 function buildFirstLetterHint(text) {
   const words = stripDiacritics(text).trim().split(/\s+/).filter(Boolean);
   return words
-    .map((w) => {
-      if (w.length <= 1) return w;
-      return `${w[0]}${'_'.repeat(Math.min(w.length - 1, 8))}`;
-    })
+    .map((w) => (w.length <= 1 ? w : `${w[0]}${'_'.repeat(Math.min(w.length - 1, 8))}`))
     .join('  ');
 }
 
@@ -663,7 +962,7 @@ function focusLater(el, destroyedCheck) {
 }
 
 /* ==========================================================================
-   Distractor Generation (Weighted toward Same Lesson & Problem Words)
+   Distractor Generators
    ========================================================================== */
 
 export function selectWordDistractors(target, pool, profile, count = 3) {
@@ -714,35 +1013,6 @@ export function selectWordDistractors(target, pool, profile, count = 3) {
   }
 
   return picked;
-}
-
-/* ==========================================================================
-   Form & Gender Distractor Generator (Same-Stem Swapped Latin Endings)
-   ========================================================================== */
-
-const NOM_ENDINGS_STRIP = ['ium', 'ius', 'ens', 'io', 'er', 'es', 'is', 'us', 'um', 'a', 'o', 's'];
-const GEN_ENDINGS_STRIP = ['eris', 'onis', 'tis', 'ii', 'ei', 'ae', 'is', 'us', 'i'];
-const NOM_SWAP_POOL = ['us', 'a', 'um', 'is', 'ius', 'ium', 'ēs', 'ēr', 'io', 'ens'];
-const GEN_SWAP_POOL = ['ae', 'ī', 'is', 'iī', 'ūs', 'ēī', 'tis', 'ĕris', 'ōnis'];
-
-function plainLower(text) {
-  return stripDiacritics(String(text ?? '').normalize('NFC')).toLowerCase();
-}
-
-export function extractEndingFromWord(word, stripList) {
-  const nfc = String(word ?? '').trim().normalize('NFC');
-  const chars = Array.from(nfc);
-  const plain = stripDiacritics(nfc).toLowerCase();
-  for (const suffix of stripList) {
-    if (plain.endsWith(suffix) && chars.length - suffix.length >= 2) {
-      const cut = chars.length - suffix.length;
-      return {
-        stem: chars.slice(0, cut).join(''),
-        ending: chars.slice(cut).join(''),
-      };
-    }
-  }
-  return { stem: nfc, ending: '' };
 }
 
 export function combineStemAndEnding(stem, ending) {
@@ -847,17 +1117,6 @@ export function generateFormDistractors(entry, entries, field) {
   return distractors.slice(0, 3);
 }
 
-export function getBuilderStepsForEntry(entry) {
-  const steps = ['nom'];
-  if (entry.gen && entry.gen !== 'indecl.' && ['m', 'f', 'n', 'c'].includes(entry.gender)) {
-    steps.push('gen');
-  }
-  if (['m', 'f', 'n'].includes(entry.gender)) {
-    steps.push('gender');
-  }
-  return steps;
-}
-
 /* ==========================================================================
    Shared Summary Card
    ========================================================================== */
@@ -869,6 +1128,7 @@ function renderSummaryCard({
   subtitle,
   lessonSealedNow,
   lessonAlreadySealed,
+  batchUnlockedNow,
   unlockedLessons = [],
   unlockedCities = [],
   masteryPanelHtml = '',
@@ -887,7 +1147,11 @@ function renderSummaryCard({
     ? `<div class="summary-unlock-notice" data-testid="unlock-notice">
          <strong>80% Mastery Reached!</strong> Unlocked ${unlockItems.map((u) => escapeHtml(u)).join(' · ')}
        </div>`
-    : '';
+    : batchUnlockedNow
+      ? `<div class="summary-unlock-notice" data-testid="unlock-notice">
+           <strong>Group Milestone Earned!</strong> The next word group is now open!
+         </div>`
+      : '';
 
   container.innerHTML = `
     <div class="marble-card marble-card--crimson summary-card" data-testid="drill-summary">
@@ -922,23 +1186,36 @@ function renderSummaryCard({
 }
 
 /* ==========================================================================
-   Stage 1: Word Lesson (Introduction & English Derivatives as Mnemonics)
-   Does NOT credit mastery — marks words as Introduced ('new' -> 'learning').
+   Stage 1: Word Lesson (Illustrations, Color-Coded Endings & Kid Mnemonics)
    ========================================================================== */
 
 export function renderWordLesson(container, ctx) {
-  const { lesson, sidebarSlot = null, getProfile, onIntroduceWord, onSwitchMode, onBackToMap } = ctx;
-  const unmasteredEntries = lesson.entries.filter((e) => !isWordMastered(getWordRecord(getProfile(), e.id)));
+  const {
+    lesson,
+    batchEntries = null,
+    batchLabel = null,
+    sidebarSlot = null,
+    isAutoAudio = () => false,
+    getProfile,
+    onIntroduceWord,
+    onSwitchMode,
+    onBackToMap,
+  } = ctx;
+
+  const scopeEntries = Array.isArray(batchEntries) && batchEntries.length > 0 ? batchEntries : lesson.entries;
+  const unmasteredEntries = scopeEntries.filter((e) => !isWordMastered(getWordRecord(getProfile(), e.id)));
   let filterMode = unmasteredEntries.length > 0 ? 'unmastered' : 'all';
-  let list = filterMode === 'unmastered' ? unmasteredEntries.slice() : lesson.entries.slice();
+  let list = filterMode === 'unmastered' ? unmasteredEntries.slice() : scopeEntries.slice();
   let index = 0;
+  let lastSpokenId = null;
   let destroyed = false;
 
   function applyFilter(nextFilter) {
     filterMode = nextFilter;
-    const latestUnmastered = lesson.entries.filter((e) => !isWordMastered(getWordRecord(getProfile(), e.id)));
-    list = nextFilter === 'unmastered' && latestUnmastered.length > 0 ? latestUnmastered : lesson.entries.slice();
+    const latestUnmastered = scopeEntries.filter((e) => !isWordMastered(getWordRecord(getProfile(), e.id)));
+    list = nextFilter === 'unmastered' && latestUnmastered.length > 0 ? latestUnmastered : scopeEntries.slice();
     index = 0;
+    lastSpokenId = null;
     render();
   }
 
@@ -952,21 +1229,23 @@ export function renderWordLesson(container, ctx) {
   function goPrev() {
     if (index > 0) {
       index -= 1;
+      lastSpokenId = null;
       render();
     }
   }
 
   function render() {
     if (destroyed) return;
-    const unmasteredNow = lesson.entries.filter((e) => !isWordMastered(getWordRecord(getProfile(), e.id))).length;
+    const unmasteredNow = scopeEntries.filter((e) => !isWordMastered(getWordRecord(getProfile(), e.id))).length;
+    const heading = batchLabel ? `${batchLabel} Mastery` : 'Lesson Mastery';
     const filterAndProgressHtml = (pct, metaLeft, metaRight) => {
-      const breakdown = computeLessonMasteryBreakdown(lesson.entries, getProfile());
+      const breakdown = computeLessonMasteryBreakdown(scopeEntries, getProfile());
       return `
       <div class="drill-nav-group">
         <div class="drill-nav-label">Filter</div>
         <div class="segmented" role="group" aria-label="Word lesson filter">
           <button type="button" data-lesson-filter="unmastered" class="${filterMode === 'unmastered' ? 'is-active' : ''}" ${unmasteredNow === 0 ? 'disabled' : ''}>Unmastered (${unmasteredNow})</button>
-          <button type="button" data-lesson-filter="all" class="${filterMode === 'all' ? 'is-active' : ''}">All (${lesson.entries.length})</button>
+          <button type="button" data-lesson-filter="all" class="${filterMode === 'all' ? 'is-active' : ''}">All (${scopeEntries.length})</button>
         </div>
       </div>
       <div class="drill-progress-bar">
@@ -978,7 +1257,7 @@ export function renderWordLesson(container, ctx) {
           <div class="progress-fill" style="width:${pct}%"></div>
         </div>
       </div>
-      ${renderMasteryBreakdownHtml(breakdown, { heading: 'Lesson Mastery' })}
+      ${renderMasteryBreakdownHtml(breakdown, { heading })}
       <p class="lesson-study-notice">Study aid · does not count toward mastery</p>
     `;
     };
@@ -997,19 +1276,20 @@ export function renderWordLesson(container, ctx) {
         sidebarSlot.innerHTML = filterAndProgressHtml(100, `${list.length} of ${list.length}`, 'Complete');
         wireFilterButtons(sidebarSlot);
       }
-      const summaryBreakdown = computeLessonMasteryBreakdown(lesson.entries, getProfile());
+      const summaryBreakdown = computeLessonMasteryBreakdown(scopeEntries, getProfile());
       renderSummaryCard({
         container,
         title: 'Lesson Preview Complete',
         scoreText: `${list.length} ${list.length === 1 ? 'word' : 'words'} studied`,
-        subtitle: 'Previewing introduces each word and its memory bridges. Prove mastery next with Meaning Match, Tap → Type Recall, and Form drills.',
-        masteryPanelHtml: renderMasteryBreakdownHtml(summaryBreakdown, { heading: 'Lesson Mastery', summaryMode: true }),
+        subtitle: 'Previewing introduces each word, picture, and memory trick. Next, prove one small fact at a time!',
+        masteryPanelHtml: renderMasteryBreakdownHtml(summaryBreakdown, { heading, summaryMode: true }),
         cityName: lesson.city,
         primaryLabel: 'Start Practice & Prove Mastery →',
         onPrimary: () => onSwitchMode('practice'),
-        secondaryLabel: 'Review Lesson Again',
+        secondaryLabel: 'Review Group Again',
         onSecondary: () => {
           index = 0;
+          lastSpokenId = null;
           render();
         },
         onMap: onBackToMap,
@@ -1019,9 +1299,8 @@ export function renderWordLesson(container, ctx) {
 
     const entry = list[index];
     const rec = getWordRecord(getProfile(), entry.id);
-    const hasGen = Boolean(entry.gen && entry.gen !== 'indecl.');
+    const hasGen = entryHasGenitive(entry);
     const speakPhrase = hasGen ? `${entry.nom}, ${entry.gen}` : entry.nom;
-    const badge = genderBadgeHtml(entry.gender);
     const progressPct = Math.round(((index + 1) / list.length) * 100);
     const statusText =
       rec.state === 'mastered'
@@ -1043,56 +1322,44 @@ export function renderWordLesson(container, ctx) {
       <div class="drill-controls-row">
         <div class="segmented" role="group" aria-label="Word lesson filter">
           <button type="button" data-lesson-filter="unmastered" class="${filterMode === 'unmastered' ? 'is-active' : ''}" ${unmasteredNow === 0 ? 'disabled' : ''}>Unmastered (${unmasteredNow})</button>
-          <button type="button" data-lesson-filter="all" class="${filterMode === 'all' ? 'is-active' : ''}">All (${lesson.entries.length})</button>
+          <button type="button" data-lesson-filter="all" class="${filterMode === 'all' ? 'is-active' : ''}">All (${scopeEntries.length})</button>
         </div>
         <span class="lesson-study-notice">Study aid · does not count toward mastery</span>
-      </div>
-
-      <div class="drill-progress-bar">
-        <div class="drill-progress-meta">
-          <span>Word ${index + 1} of ${list.length}</span>
-          <span>${escapeHtml(statusText)}</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" style="width:${progressPct}%"></div>
-        </div>
       </div>`;
 
     container.innerHTML = `
       ${inlineHeader}
-
       <div class="marble-card marble-card--gold lesson-word-card" data-testid="word-lesson-card">
         <div class="lesson-card-head">
-          <span class="card-direction-pill lesson-pill-inline">Word Lesson · ${escapeHtml(statusText)}</span>
+          <span class="card-direction-pill lesson-pill-inline">${escapeHtml(batchLabel ? `${batchLabel} · ` : '')}${escapeHtml(statusText)}</span>
           <button type="button" class="btn-audio" data-action="speak" aria-label="Read Latin aloud">🔊 Read Aloud</button>
         </div>
 
-        <div class="lesson-word-main">
-          <div class="lesson-latin latin-text">${escapeHtml(entry.nom)}</div>
-          ${
-            entry.gen || badge
-              ? `<div class="lesson-gen-row latin-text">
-                   ${entry.gen ? `<span>${escapeHtml(entry.gen)}</span>` : ''}
-                   ${badge}
-                   ${genderFullName(entry.gender) ? `<span class="gender-choice-sub">${escapeHtml(genderFullName(entry.gender))}</span>` : ''}
-                 </div>`
-              : ''
-          }
-          <div class="lesson-english">${escapeHtml(entry.english)}</div>
+        <div class="lesson-hero-flex">
+          ${illustrationHtml(entry, 'word-illus-svg--hero')}
+          <div class="lesson-word-main">
+            <div class="lesson-latin latin-text">${splitLemmaHtml(entry.nom, 'nom')}</div>
+            ${
+              entry.gen && hasGen
+                ? `<div class="lesson-gen-row latin-text"><span>${splitLemmaHtml(entry.gen, 'gen')}</span></div>`
+                : entry.gen
+                  ? `<div class="lesson-gen-row latin-text"><span>${escapeHtml(entry.gen)}</span></div>`
+                  : ''
+            }
+            <div class="lesson-english">${englishDisplayHtml(entry)}</div>
+          </div>
         </div>
 
         ${mnemonicHtml(entry)}
 
-        ${entry.note ? `<p class="lesson-stem-note">${escapeHtml(entry.note)}</p>` : ''}
-
         <div class="lesson-skill-row">
-          <span class="lesson-skill-caption">Mastery evidence:</span>
-          ${skillDotsHtml(rec)}
+          <span class="lesson-skill-caption">Mastery steps:</span>
+          ${skillDotsHtml(rec, entry)}
         </div>
 
         <div class="lesson-card-actions">
           ${index > 0 ? `<button type="button" class="btn btn-ghost" data-action="prev">← Previous</button>` : ''}
-          <button type="button" class="btn btn-primary" data-action="next" style="min-width:230px;">${index + 1 >= list.length ? 'Finish Lesson & Practice' : 'Mark Studied & Next →'} ${kbdHtml('Enter')}</button>
+          <button type="button" class="btn btn-primary" data-action="next" style="min-width:230px;">${index + 1 >= list.length ? 'Finish Group & Practice' : 'Mark Studied & Next →'} ${kbdHtml('Enter')}</button>
         </div>
       </div>
     `;
@@ -1103,9 +1370,13 @@ export function renderWordLesson(container, ctx) {
       e.currentTarget.blur();
       speakLatin(speakPhrase);
     });
-
     container.querySelector('[data-action="prev"]')?.addEventListener('click', goPrev);
     container.querySelector('[data-action="next"]')?.addEventListener('click', advance);
+
+    if (isAutoAudio() && lastSpokenId !== entry.id) {
+      lastSpokenId = entry.id;
+      speakLatin(speakPhrase);
+    }
   }
 
   function onKeyDown(e) {
@@ -1138,9 +1409,9 @@ export function renderWordLesson(container, ctx) {
 }
 
 /* ==========================================================================
-   Stage 2: Objective Practice & Mastery Engine
-   Powers Lesson Practice (Auto / Meaning / Recall / Form), Daily Drill (10),
-   and Problem Areas Workout.
+   Stage 2: Atomic Objective Practice Engine
+   Single-fact screens: Meaning | Recall Tap | Nom Ending | Gen Ending |
+   Typed Recall | Post-Mastery Gender Bonus.
    ========================================================================== */
 
 export function renderPracticeDrill(container, ctx) {
@@ -1148,8 +1419,10 @@ export function renderPracticeDrill(container, ctx) {
     items,
     distractorPool,
     lessonEntries = null,
+    batchLabel = null,
     getBankProgress = null,
     sidebarSlot = null,
+    isAutoAudio = () => false,
     sessionKind = 'lesson', // 'lesson' | 'daily' | 'problems'
     sessionTitle = 'Practice',
     cityName = 'Roma',
@@ -1161,6 +1434,8 @@ export function renderPracticeDrill(container, ctx) {
     onComplete,
     onContinueMore,
     hasMoreDaily = false,
+    onNextBatch = null,
+    nextBatchLabel = null,
     onSwitchMode,
     onBackToMap,
   } = ctx;
@@ -1172,32 +1447,34 @@ export function renderPracticeDrill(container, ctx) {
   let cleanCount = 0;
   let missTotal = 0;
   let masteredInSession = 0;
-  let active = null; // { item, skill, phase, ... }
+  let active = null;
+  let lastAutoSpokenKey = null;
   let destroyed = false;
-
-  const STEP_LABELS = {
-    nom: 'Nominative',
-    gen: 'Genitive',
-    gender: 'Gender',
-  };
 
   function buildQueueForMode() {
     if (sessionKind !== 'lesson') {
       queue = items.slice();
     } else {
       const profile = getProfile();
-      const unmastered = [];
-      const mastered = [];
-      for (const item of items) {
-        const rec = getWordRecord(profile, item.entry.id);
-        if (isWordMastered(rec)) mastered.push(item);
-        else unmastered.push(item);
+      if (focusMode === 'gender') {
+        const eligible = items.filter((it) => entryHasGender(it.entry));
+        const unbonused = eligible.filter((it) => (getWordRecord(profile, it.entry.id).genderStreak || 0) < GENDER_TARGET);
+        queue = unbonused.length > 0 ? shuffle(unbonused) : shuffle(eligible);
+      } else if (focusMode === 'gen') {
+        const eligible = items.filter((it) => entryHasGenitive(it.entry));
+        queue = shuffle(eligible.length > 0 ? eligible : items);
+      } else {
+        const unmastered = [];
+        const mastered = [];
+        for (const item of items) {
+          const rec = getWordRecord(profile, item.entry.id);
+          if (isWordMastered(rec)) mastered.push(item);
+          else unmastered.push(item);
+        }
+        queue = focusMode === 'auto'
+          ? (unmastered.length > 0 ? shuffle(unmastered) : shuffle(mastered))
+          : shuffle(items);
       }
-      // Prioritize unmastered words first when practicing a lesson
-      const base = focusMode === 'auto'
-        ? [...shuffle(unmastered), ...shuffle(mastered)].slice(0, unmastered.length > 0 ? unmastered.length : items.length)
-        : shuffle(items);
-      queue = base;
     }
     initialTotal = queue.length;
     completedCount = 0;
@@ -1205,16 +1482,17 @@ export function renderPracticeDrill(container, ctx) {
     missTotal = 0;
     masteredInSession = 0;
     active = null;
+    lastAutoSpokenKey = null;
     loadNextActive();
   }
 
   function prepareActiveForItem(item) {
     const profile = getProfile();
     const rec = getWordRecord(profile, item.entry.id);
-    const skill = pickSkillForWord(rec, focusMode);
     const { entry } = item;
+    const skill = pickSkillForWord(rec, focusMode, entry);
 
-    if (skill === 'meaning') {
+    if (skill === 'meaning' || skill === 'recall_tap') {
       const distractors = selectWordDistractors(entry, distractorPool, profile, 3);
       return {
         item,
@@ -1223,21 +1501,36 @@ export function renderPracticeDrill(container, ctx) {
         selectedId: null,
         checked: false,
         lastCorrect: false,
+        becameMastered: false,
+        spellInput: '',
       };
     }
 
-    if (skill === 'recall_tap') {
-      const distractors = selectWordDistractors(entry, distractorPool, profile, 3);
+    if (skill === 'nom' || skill === 'gen') {
+      const target = skill === 'gen' ? entry.gen : entry.nom;
+      const distractors = generateFormDistractors(entry, distractorPool, skill);
       return {
         item,
         skill,
-        options: shuffle([entry, ...distractors]),
-        selectedId: null,
+        target,
+        options: shuffle([target, ...distractors]),
+        selectedVal: null,
         checked: false,
         lastCorrect: false,
-        needsReinforce: false,
+        becameMastered: false,
         spellInput: '',
-        spellError: null,
+      };
+    }
+
+    if (skill === 'gender') {
+      return {
+        item,
+        skill,
+        options: ['m', 'f', 'n'],
+        selectedVal: null,
+        checked: false,
+        lastCorrect: false,
+        earnedGenderBonus: false,
       };
     }
 
@@ -1250,34 +1543,12 @@ export function renderPracticeDrill(container, ctx) {
         revealed: false,
         checked: false,
         outcome: null, // 'correct' | 'hinted' | 'wrong'
-        needsReinforce: false,
+        becameMastered: false,
         spellInput: '',
-        spellError: null,
       };
     }
 
-    if (skill === 'form') {
-      const nomDistractors = generateFormDistractors(entry, distractorPool, 'nom');
-      const genDistractors = generateFormDistractors(entry, distractorPool, 'gen');
-      return {
-        item,
-        skill,
-        nomOptions: shuffle([entry.nom, ...nomDistractors]),
-        genOptions: shuffle([entry.gen, ...genDistractors]),
-        genderOptions: ['m', 'f', 'n'],
-        step: 'nom',
-        stepWrongChoice: null,
-        stepMistakes: false,
-        spellInput: '',
-        spellError: null,
-      };
-    }
-
-    // 'learn' or 'remediate'
-    return {
-      item,
-      skill,
-    };
+    return { item, skill }; // 'learn' | 'remediate'
   }
 
   function loadNextActive() {
@@ -1285,17 +1556,14 @@ export function renderPracticeDrill(container, ctx) {
       active = null;
       return;
     }
-    const nextItem = queue.shift();
-    active = prepareActiveForItem(nextItem);
+    active = prepareActiveForItem(queue.shift());
   }
 
   function requeueItem(item, offset = 2) {
-    const insertAt = Math.min(offset, queue.length);
-    queue.splice(insertAt, 0, item);
+    queue.splice(Math.min(offset, queue.length), 0, item);
   }
 
-  function finishCurrentItem({ advanceCount = true, isClean = true, becameMastered = false } = {}) {
-    if (becameMastered) masteredInSession += 1;
+  function finishCurrentItem({ advanceCount = true, isClean = true } = {}) {
     if (advanceCount) {
       completedCount += 1;
       if (isClean) cleanCount += 1;
@@ -1304,26 +1572,11 @@ export function renderPracticeDrill(container, ctx) {
     render();
   }
 
-  function getBuilderStepMeta(entry) {
-    const keys = getBuilderStepsForEntry(entry);
-    return keys.map((key, idx) => {
-      const nextKey = keys[idx + 1] || 'done';
-      const nextLabel = nextKey === 'done' ? 'Continue →' : `Continue to ${STEP_LABELS[nextKey]} →`;
-      return {
-        key,
-        num: idx + 1,
-        label: `${idx + 1}. ${STEP_LABELS[key]}`,
-        next: nextKey,
-        nextLabel,
-      };
-    });
-  }
-
-  function recordOutcome(entryId, skill, isCorrect) {
-    const result = onRecordSkill?.(entryId, skill, isCorrect) || { becameMastered: false };
+  function recordOutcome(entry, skill, isCorrect) {
+    const result = onRecordSkill?.(entry.id, skill, isCorrect, entry) || { becameMastered: false, earnedGenderBonus: false };
     if (isCorrect) {
       if (result.becameMastered) masteredInSession += 1;
-    } else {
+    } else if (skill !== 'gender') {
       missTotal += 1;
     }
     return result;
@@ -1331,11 +1584,16 @@ export function renderPracticeDrill(container, ctx) {
 
   function renderModeTabs() {
     if (sessionKind !== 'lesson') return '';
+    const profile = getProfile();
+    const sourceEntries = Array.isArray(lessonEntries) && lessonEntries.length > 0 ? lessonEntries : items.map((i) => i.entry);
+    const hasAnyMastered = sourceEntries.some((e) => isWordMastered(getWordRecord(profile, e.id)));
     const modes = [
       { id: 'auto', label: 'Auto-Rotate' },
-      { id: 'meaning', label: 'Meaning (LA→EN)' },
-      { id: 'recall', label: 'Recall (EN→LA)' },
-      { id: 'form', label: 'Form & Gender' },
+      { id: 'meaning', label: 'Meaning' },
+      { id: 'recall', label: 'Recall' },
+      { id: 'nom', label: 'Nom. Ending' },
+      { id: 'gen', label: 'Gen. Ending' },
+      { id: 'gender', label: hasAnyMastered ? '✦ Gender' : 'Gender Bonus' },
     ];
     return `
       <div class="drill-nav-group">
@@ -1344,7 +1602,7 @@ export function renderPracticeDrill(container, ctx) {
           ${modes
             .map(
               (m) =>
-                `<button type="button" data-focus-mode="${m.id}" class="${focusMode === m.id ? 'is-active' : ''}">${escapeHtml(m.label)}</button>`
+                `<button type="button" data-focus-mode="${m.id}" class="${focusMode === m.id ? 'is-active' : ''}${m.id === 'gender' ? ' is-bonus-tab' : ''}">${escapeHtml(m.label)}</button>`
             )
             .join('')}
         </div>
@@ -1355,18 +1613,31 @@ export function renderPracticeDrill(container, ctx) {
   function renderProgressBlock(progressPct, currentDisplay, isComplete = false) {
     const labelLeft = isComplete
       ? `${sessionTitle} · Complete`
-      : `${sessionTitle} · Item ${currentDisplay} of ${initialTotal}`;
+      : `${sessionTitle} · ${currentDisplay}/${initialTotal}`;
     return `
       <div class="drill-progress-bar">
         <div class="drill-progress-meta">
           <span>${escapeHtml(labelLeft)}</span>
-          <span>Clean: ${cleanCount} · Missed: ${missTotal}${masteredInSession > 0 ? ` · ★ ${masteredInSession}` : ''}</span>
+          <span>Clean: ${cleanCount} · Miss: ${missTotal}${masteredInSession > 0 ? ` · ★${masteredInSession}` : ''}</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" style="width:${progressPct}%"></div>
         </div>
       </div>
     `;
+  }
+
+  function renderMasteryWidget(summaryMode = false) {
+    if (sessionKind === 'lesson') {
+      const sourceEntries = Array.isArray(lessonEntries) && lessonEntries.length > 0 ? lessonEntries : items.map((it) => it.entry);
+      const breakdown = computeLessonMasteryBreakdown(sourceEntries, getProfile());
+      const heading = batchLabel ? `${batchLabel} Mastery` : 'Lesson Mastery';
+      return renderMasteryBreakdownHtml(breakdown, { heading, summaryMode });
+    }
+    if (typeof getBankProgress === 'function') {
+      return renderBankProgressHtml(getBankProgress(), { summaryMode });
+    }
+    return '';
   }
 
   function wireFocusModeButtons(scope) {
@@ -1387,17 +1658,19 @@ export function renderPracticeDrill(container, ctx) {
       sessionKind !== 'lesson' && item.lessonMeta
         ? `<span class="skill-meta-lesson">L${item.lessonMeta.lessonNumber} · ${escapeHtml(item.lessonMeta.title)}</span>`
         : '';
-    const troubleBadge = isWordProblem(rec)
+    const troubleBadge = skill !== 'gender' && isWordProblem(rec)
       ? `<span class="stage-pill-tag stage-pill-tag--problem">Problem Area</span>`
       : '';
     const stageBadge =
       skill === 'recall_tap'
-        ? `<span class="stage-pill-tag stage-pill-tag--slate">Stage 1 of 2 · Tap</span>`
+        ? `<span class="stage-pill-tag stage-pill-tag--slate">Step 1 of 2 · Tap</span>`
         : skill === 'recall_type'
-          ? `<span class="stage-pill-tag stage-pill-tag--gold">Stage 2 of 2 · Type to Master</span>`
-          : skill === 'remediate'
-            ? `<span class="stage-pill-tag stage-pill-tag--problem">Refresher After 2 Misses</span>`
-            : '';
+          ? `<span class="stage-pill-tag stage-pill-tag--gold">Step 2 of 2 · Type</span>`
+          : skill === 'gender'
+            ? `<span class="stage-pill-tag stage-pill-tag--gold">✦ Optional Bonus</span>`
+            : skill === 'remediate'
+              ? `<span class="stage-pill-tag stage-pill-tag--problem">Refresher</span>`
+              : '';
     return `
       <div class="practice-card-meta">
         <span class="card-direction-pill lesson-pill-inline">${escapeHtml(skillLabel(skill))}</span>
@@ -1406,20 +1679,6 @@ export function renderPracticeDrill(container, ctx) {
         ${lessonTag}
       </div>
     `;
-  }
-
-  function renderMasteryWidget(summaryMode = false) {
-    if (sessionKind === 'lesson') {
-      const sourceEntries = Array.isArray(lessonEntries) && lessonEntries.length > 0
-        ? lessonEntries
-        : items.map((it) => it.entry);
-      const breakdown = computeLessonMasteryBreakdown(sourceEntries, getProfile());
-      return renderMasteryBreakdownHtml(breakdown, { heading: 'Lesson Mastery', summaryMode });
-    }
-    if (typeof getBankProgress === 'function') {
-      return renderBankProgressHtml(getBankProgress(), { summaryMode });
-    }
-    return '';
   }
 
   function renderSummary() {
@@ -1441,28 +1700,40 @@ export function renderPracticeDrill(container, ctx) {
       sessionKind === 'daily'
         ? 'Daily Drill Complete!'
         : sessionKind === 'problems'
-          ? 'Problem Areas Workout Complete!'
-          : 'Practice Round Complete!';
+          ? 'Problem Areas Complete!'
+          : focusMode === 'gender'
+            ? 'Gender Bonus Round Complete!'
+            : 'Practice Round Complete!';
     const subtitle =
       masteredInSession > 0
-        ? `You proved ${masteredInSession} newly mastered ${masteredInSession === 1 ? 'word' : 'words'} with objective answers.`
-        : 'Every clean answer advances your mastery streaks and spaced-review intervals.';
+        ? `Awesome work! You proved ${masteredInSession} newly mastered ${masteredInSession === 1 ? 'word' : 'words'}.`
+        : 'Every clean step moves you closer to mastery and unlocks the next word group!';
 
+    const canAdvanceBatch = sessionKind === 'lesson' && typeof onNextBatch === 'function' && nextBatchLabel;
     const primaryLabel =
       sessionKind === 'daily' && hasMoreDaily
         ? 'Continue Another 10 →'
-        : sessionKind === 'lesson'
-          ? 'Practice Another Round'
-          : 'Run Another Session';
+        : canAdvanceBatch
+          ? `Next: ${nextBatchLabel} →`
+          : sessionKind === 'lesson'
+            ? 'Practice Again'
+            : 'Run Another Session';
     const onPrimary =
       sessionKind === 'daily' && hasMoreDaily && typeof onContinueMore === 'function'
         ? onContinueMore
-        : () => {
-            buildQueueForMode();
-            render();
-          };
-    const secondaryLabel = sessionKind === 'lesson' ? 'Open Word Lesson' : null;
-    const onSecondary = sessionKind === 'lesson' ? () => onSwitchMode?.('learn') : null;
+        : canAdvanceBatch
+          ? onNextBatch
+          : () => {
+              buildQueueForMode();
+              render();
+            };
+    const secondaryLabel = sessionKind === 'lesson' ? (canAdvanceBatch ? 'Practice Again' : 'Open Word Lesson') : null;
+    const onSecondary =
+      sessionKind === 'lesson'
+        ? canAdvanceBatch
+          ? () => { buildQueueForMode(); render(); }
+          : () => onSwitchMode?.('learn')
+        : null;
 
     renderSummaryCard({
       container,
@@ -1472,6 +1743,7 @@ export function renderPracticeDrill(container, ctx) {
       masteryPanelHtml: renderMasteryWidget(true),
       lessonSealedNow: result?.sealedNow,
       lessonAlreadySealed: result?.alreadySealed,
+      batchUnlockedNow: Boolean(canAdvanceBatch),
       unlockedLessons: result?.unlockedLessons,
       unlockedCities: result?.unlockedCities,
       cityName,
@@ -1494,10 +1766,9 @@ export function renderPracticeDrill(container, ctx) {
     const { entry } = item;
     const profile = getProfile();
     const rec = getWordRecord(profile, entry.id);
-    const hasGen = Boolean(entry.gen && entry.gen !== 'indecl.');
-    const speakPhrase = hasGen ? `${entry.nom}, ${entry.gen}` : entry.nom;
-    const badge = genderBadgeHtml(entry.gender);
-    const fullEntryText = [entry.nom, entry.gen, genderLabel(entry.gender)].filter(Boolean).join(', ');
+    const hasGen = entryHasGenitive(entry);
+    const speakPhrase = skill === 'meaning' || skill === 'recall_tap' || !hasGen ? entry.nom : `${entry.nom}, ${entry.gen}`;
+    const fullEntryText = [entry.nom, hasGen ? entry.gen : ''].filter(Boolean).join(', ');
     const progressPct = initialTotal > 0 ? Math.min(100, Math.round((completedCount / initialTotal) * 100)) : 0;
     const currentDisplay = Math.min(completedCount + 1, Math.max(initialTotal, completedCount + 1));
 
@@ -1511,21 +1782,15 @@ export function renderPracticeDrill(container, ctx) {
             ${renderMetaRow(item, skill, rec)}
             <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
           </div>
-          <div class="lesson-word-main">
-            <div class="lesson-latin latin-text">${escapeHtml(entry.nom)}</div>
-            ${
-              entry.gen || badge
-                ? `<div class="lesson-gen-row latin-text">
-                     ${entry.gen ? `<span>${escapeHtml(entry.gen)}</span>` : ''}
-                     ${badge}
-                     ${genderFullName(entry.gender) ? `<span class="gender-choice-sub">${escapeHtml(genderFullName(entry.gender))}</span>` : ''}
-                   </div>`
-                : ''
-            }
-            <div class="lesson-english">${escapeHtml(entry.english)}</div>
+          <div class="lesson-hero-flex">
+            ${illustrationHtml(entry, 'word-illus-svg--hero')}
+            <div class="lesson-word-main">
+              <div class="lesson-latin latin-text">${splitLemmaHtml(entry.nom, 'nom')}</div>
+              ${hasGen ? `<div class="lesson-gen-row latin-text"><span>${splitLemmaHtml(entry.gen, 'gen')}</span></div>` : ''}
+              <div class="lesson-english">${englishDisplayHtml(entry)}</div>
+            </div>
           </div>
-          ${mnemonicHtml(entry, isRem ? 'Memory Hook — Lock It In' : 'Memory Bridge (English Derivatives)')}
-          ${entry.note ? `<p class="lesson-stem-note">${escapeHtml(entry.note)}</p>` : ''}
+          ${mnemonicHtml(entry, isRem ? 'Memory Hook — Lock It In' : 'Memory Trick')}
           <div class="lesson-card-actions">
             <button type="button" class="btn btn-primary" data-action="ready-practice" style="min-width:230px;">${isRem ? 'Got It — Try Again →' : 'Ready to Practice →'} ${kbdHtml('Enter')}</button>
           </div>
@@ -1546,47 +1811,38 @@ export function renderPracticeDrill(container, ctx) {
             <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
           </div>
           <div class="builder-prompt-card">
-            <div class="builder-kicker">Choose the Correct English Meaning</div>
+            <div class="builder-kicker">What does this Latin word mean?</div>
             <div class="lesson-latin latin-text">${escapeHtml(entry.nom)}</div>
-            ${
-              entry.gen || badge
-                ? `<div class="lesson-gen-row latin-text" style="margin-top:4px;">
-                     ${entry.gen ? `<span>${escapeHtml(entry.gen)}</span>` : ''}
-                     ${badge}
-                   </div>`
-                : ''
-            }
           </div>
-
           <div class="word-progress-strip" data-testid="word-progress-strip">
             <span class="word-progress-label">This word:</span>
-            ${skillDotsHtml(rec, skill)}
+            ${skillDotsHtml(rec, entry, skill)}
           </div>
-
           <div class="choice-grid">
             ${active.options
               .map(
                 (opt, i) =>
-                  `<button type="button" class="choice-tile ${optClass(opt)}" data-meaning-id="${escapeHtml(opt.id)}" ${active.checked ? 'disabled' : ''}>${kbdHtml(String(i + 1), 'kbd-badge--corner')}${escapeHtml(opt.english)}</button>`
+                  `<button type="button" class="choice-tile ${optClass(opt)}" data-meaning-id="${escapeHtml(opt.id)}" ${active.checked ? 'disabled' : ''}>${kbdHtml(String(i + 1), 'kbd-badge--corner')}${englishDisplayHtml(opt, { compact: true })}</button>`
               )
               .join('')}
           </div>
-
           ${
             active.checked
               ? `<div class="feedback-banner ${active.lastCorrect ? 'feedback-banner--correct' : 'feedback-banner--wrong'}" data-testid="practice-feedback">
                    <div class="feedback-title">
-                     <span>${active.lastCorrect ? '✓ Correct Meaning!' : `✕ Not Quite — "${escapeHtml(entry.english)}"`} ${masteredBadgeHtml(active.becameMastered)}</span>
+                     <span>${active.lastCorrect ? '✓ Nice Job!' : `✕ That means "${escapeHtml(entry.kidGloss || entry.english)}"`} ${masteredBadgeHtml(active.becameMastered)}</span>
                      <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
                    </div>
-                   <div class="feedback-body">
-                     <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}
-                     ${entry.note ? `<br><span style="color:var(--ink-muted)">${escapeHtml(entry.note)}</span>` : ''}
-                     ${mnemonicHtml(entry)}
+                   <div class="feedback-body feedback-with-illus">
+                     ${illustrationHtml(entry, 'word-illus-svg--sm')}
+                     <div>
+                       <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${englishDisplayHtml(entry, { compact: true })}
+                       ${mnemonicHtml(entry)}
+                     </div>
                    </div>
                  </div>
                  <div class="drill-footer-actions">
-                   <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">${queue.length === 0 ? 'Finish Session' : 'Next Word →'} ${kbdHtml('Enter')}</button>
+                   <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">${queue.length === 0 ? 'Finish Round' : 'Next Word →'} ${kbdHtml('Enter')}</button>
                  </div>`
               : ''
           }
@@ -1603,16 +1859,17 @@ export function renderPracticeDrill(container, ctx) {
       bodyHtml = `
         <div class="marble-card marble-card--slate" data-testid="recall-tap-card">
           ${renderMetaRow(item, skill, rec)}
-          <div class="builder-prompt-card">
-            <div class="builder-kicker">Choose the Matching Latin Word</div>
-            <div class="builder-english">${escapeHtml(entry.english)}</div>
+          <div class="builder-prompt-card prompt-with-illus">
+            ${illustrationHtml(entry, 'word-illus-svg--md')}
+            <div>
+              <div class="builder-kicker">Pick the Latin Word</div>
+              <div class="builder-english">${englishDisplayHtml(entry)}</div>
+            </div>
           </div>
-
           <div class="word-progress-strip" data-testid="word-progress-strip">
             <span class="word-progress-label">This word:</span>
-            ${skillDotsHtml(rec, skill)}
+            ${skillDotsHtml(rec, entry, skill)}
           </div>
-
           <div class="choice-grid">
             ${active.options
               .map(
@@ -1621,42 +1878,92 @@ export function renderPracticeDrill(container, ctx) {
               )
               .join('')}
           </div>
-
           ${
             active.checked && active.lastCorrect
               ? `<div class="feedback-banner feedback-banner--correct" data-testid="practice-feedback">
                    <div class="feedback-title">
-                     <span>✓ Stage 1 Cleared — Typed Recall Unlocked! ${masteredBadgeHtml(active.becameMastered)}</span>
+                     <span>✓ Great Recall! ${masteredBadgeHtml(active.becameMastered)}</span>
                      <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
                    </div>
                    <div class="feedback-body">
-                     <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}
+                     <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${englishDisplayHtml(entry, { compact: true })}
                      ${mnemonicHtml(entry)}
                    </div>
                  </div>
                  <div class="drill-footer-actions">
-                   <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">${queue.length === 0 ? 'Finish Session' : 'Next Word →'} ${kbdHtml('Enter')}</button>
+                   <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">${queue.length === 0 ? 'Finish Round' : 'Next Word →'} ${kbdHtml('Enter')}</button>
                  </div>`
               : active.checked && !active.lastCorrect
                 ? `<div class="feedback-banner feedback-banner--wrong" data-testid="practice-feedback">
                      <div class="feedback-title">
-                       <span>✕ Correct Answer: <span class="latin-text">${escapeHtml(entry.nom)}</span></span>
+                       <span>Let's Practice: <span class="latin-text">${escapeHtml(entry.nom)}</span></span>
                        <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
                      </div>
-                     <div class="feedback-body">
-                       <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}
-                       ${mnemonicHtml(entry)}
+                     ${buildTraceFormHtml(entry.nom, active.spellInput)}
+                   </div>`
+                : ''
+          }
+        </div>
+      `;
+    } else if (skill === 'nom' || skill === 'gen') {
+      const isGen = skill === 'gen';
+      const optClass = (opt) => {
+        if (!active.checked) return '';
+        if (opt === active.target) return 'is-correct';
+        if (active.selectedVal === opt) return 'is-wrong';
+        return '';
+      };
+
+      bodyHtml = `
+        <div class="marble-card marble-card--slate" data-testid="${isGen ? 'gen-ending-card' : 'nom-ending-card'}">
+          ${renderMetaRow(item, skill, rec)}
+          <div class="builder-prompt-card prompt-with-illus">
+            ${illustrationHtml(entry, 'word-illus-svg--md')}
+            <div>
+              <div class="builder-kicker">${isGen ? 'Pick the Right Genitive Ending' : 'Pick the Right Nominative Ending'}</div>
+              <div class="builder-english">${englishDisplayHtml(entry)}</div>
+              <div class="stem-cue-pill latin-text">
+                ${
+                  isGen
+                    ? `<span class="stem-cue-known">${splitLemmaHtml(entry.nom, 'nom')}</span> <span class="stem-cue-arrow">→</span> ${stemBlankCueHtml(entry, 'gen')}`
+                    : stemBlankCueHtml(entry, 'nom')
+                }
+              </div>
+            </div>
+          </div>
+          <div class="word-progress-strip" data-testid="word-progress-strip">
+            <span class="word-progress-label">This word:</span>
+            ${skillDotsHtml(rec, entry, skill)}
+          </div>
+          <div class="choice-grid">
+            ${active.options
+              .map(
+                (opt, i) =>
+                  `<button type="button" class="choice-tile latin-text ${optClass(opt)}" data-ending-opt="${escapeHtml(opt)}" ${active.checked ? 'disabled' : ''}>${kbdHtml(String(i + 1), 'kbd-badge--corner')}${splitLemmaHtml(opt, skill)}</button>`
+              )
+              .join('')}
+          </div>
+          ${
+            active.checked && active.lastCorrect
+              ? `<div class="feedback-banner feedback-banner--correct" data-testid="practice-feedback">
+                   <div class="feedback-title">
+                     <span>✓ Exact Ending! ${masteredBadgeHtml(active.becameMastered)}</span>
+                     <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
+                   </div>
+                   <div class="feedback-body">
+                     <strong class="latin-text">${splitLemmaHtml(entry.nom, 'nom')}${hasGen ? `, ${splitLemmaHtml(entry.gen, 'gen')}` : ''}</strong>
+                   </div>
+                 </div>
+                 <div class="drill-footer-actions">
+                   <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">${queue.length === 0 ? 'Finish Round' : 'Next Word →'} ${kbdHtml('Enter')}</button>
+                 </div>`
+              : active.checked && !active.lastCorrect
+                ? `<div class="feedback-banner feedback-banner--wrong" data-testid="practice-feedback">
+                     <div class="feedback-title">
+                       <span>Let's Trace the ${isGen ? 'Genitive' : 'Nominative'}: <span class="latin-text">${splitLemmaHtml(active.target, skill)}</span></span>
+                       <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
                      </div>
-                     <form class="reinforce-form" data-testid="reinforce-form" novalidate>
-                       <p class="spell-prompt">Type <strong class="latin-text">${escapeHtml(entry.nom)}</strong> without accents to reinforce it:</p>
-                       <label for="practice-reinforce-input" class="sr-only">Type the correct Latin word without accents</label>
-                       <input id="practice-reinforce-input" class="spell-input latin-text" data-testid="reinforce-input" type="text" value="${escapeHtml(active.spellInput)}" placeholder="Type without accents..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-                       ${active.spellError ? `<div class="spell-error" role="alert">${escapeHtml(active.spellError)}</div>` : ''}
-                       <div class="spell-actions">
-                         <button type="submit" class="btn btn-primary" style="min-width:190px;">Confirm Spelling ${kbdHtml('Enter')}</button>
-                         <button type="button" class="btn btn-ghost" data-action="skip-reinforce">Skip</button>
-                       </div>
-                     </form>
+                     ${buildTraceFormHtml(active.target, active.spellInput)}
                    </div>`
                 : ''
           }
@@ -1664,25 +1971,26 @@ export function renderPracticeDrill(container, ctx) {
       `;
     } else if (skill === 'recall_type') {
       const wordCount = String(entry.nom || '').trim().split(/\s+/).filter(Boolean).length;
-      const multiHint = wordCount > 1 ? `<div class="hint-chip">${wordCount} words</div>` : '';
+      const multiHint = wordCount > 1 ? `<span class="hint-chip">${wordCount} words</span>` : '';
       const hintLine = active.hintUsed && !active.checked
-        ? `<div class="hint-chip hint-chip--active">Hint: <span class="latin-text">${escapeHtml(buildFirstLetterHint(entry.nom))}</span></div>`
+        ? `<span class="hint-chip hint-chip--active">Hint: <span class="latin-text">${escapeHtml(buildFirstLetterHint(entry.nom))}</span></span>`
         : '';
 
       bodyHtml = `
         <div class="marble-card marble-card--gold" data-testid="recall-type-card">
           ${renderMetaRow(item, skill, rec)}
-          <div class="builder-prompt-card">
-            <div class="builder-kicker">Type the Latin Nominative (No Accents Needed)</div>
-            <div class="builder-english">${escapeHtml(entry.english)}</div>
-            <div class="hint-row">${multiHint}${hintLine}</div>
+          <div class="builder-prompt-card prompt-with-illus">
+            ${illustrationHtml(entry, 'word-illus-svg--md')}
+            <div>
+              <div class="builder-kicker">Type the Latin Word (No Accents Needed)</div>
+              <div class="builder-english">${englishDisplayHtml(entry)}</div>
+              ${multiHint || hintLine ? `<div class="hint-row">${multiHint}${hintLine}</div>` : ''}
+            </div>
           </div>
-
           <div class="word-progress-strip" data-testid="word-progress-strip">
             <span class="word-progress-label">This word:</span>
-            ${skillDotsHtml(rec, skill)}
+            ${skillDotsHtml(rec, entry, skill)}
           </div>
-
           ${
             !active.checked
               ? `<form class="recall-type-form" data-testid="recall-type-form" novalidate>
@@ -1692,7 +2000,7 @@ export function renderPracticeDrill(container, ctx) {
                           data-testid="recall-type-input"
                           type="text"
                           value="${escapeHtml(active.input)}"
-                          placeholder="Type Latin nominative..."
+                          placeholder="Type Latin word..."
                           autocomplete="off"
                           autocorrect="off"
                           autocapitalize="none"
@@ -1710,21 +2018,21 @@ export function renderPracticeDrill(container, ctx) {
                        <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
                      </div>
                      <div class="feedback-body">
-                       <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}
+                       <strong class="latin-text">${splitLemmaHtml(entry.nom, 'nom')}${hasGen ? `, ${splitLemmaHtml(entry.gen, 'gen')}` : ''}</strong> — ${englishDisplayHtml(entry, { compact: true })}
                        ${mnemonicHtml(entry)}
                      </div>
                    </div>
                    <div class="drill-footer-actions">
-                     <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">${queue.length === 0 ? 'Finish Session' : 'Next Word →'} ${kbdHtml('Enter')}</button>
+                     <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">${queue.length === 0 ? 'Finish Round' : 'Next Word →'} ${kbdHtml('Enter')}</button>
                    </div>`
                 : active.outcome === 'hinted'
                   ? `<div class="feedback-banner feedback-banner--review" data-testid="practice-feedback">
                        <div class="feedback-title">
-                         <span>✓ Correct with Hint — Try Again Without One</span>
+                         <span>✓ Nice with a Hint — Try Without One Soon!</span>
                          <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
                        </div>
                        <div class="feedback-body">
-                         <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}. We'll bring this word back soon so you can prove it unassisted.
+                         <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${englishDisplayHtml(entry, { compact: true })}.
                          ${mnemonicHtml(entry)}
                        </div>
                      </div>
@@ -1733,205 +2041,58 @@ export function renderPracticeDrill(container, ctx) {
                      </div>`
                   : `<div class="feedback-banner feedback-banner--wrong" data-testid="practice-feedback">
                        <div class="feedback-title">
-                         <span>✕ ${active.revealed ? 'Answer Revealed' : 'Not Quite'} — <span class="latin-text">${escapeHtml(entry.nom)}</span></span>
+                         <span>${active.revealed ? 'Here It Is' : 'Good Try'} — Trace <span class="latin-text">${escapeHtml(entry.nom)}</span></span>
                          <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
                        </div>
-                       <div class="feedback-body">
-                         <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}
-                         ${mnemonicHtml(entry)}
-                       </div>
-                       <form class="reinforce-form" data-testid="reinforce-form" novalidate>
-                         <p class="spell-prompt">Type <strong class="latin-text">${escapeHtml(entry.nom)}</strong> without accents to reinforce the spelling:</p>
-                         <label for="practice-reinforce-input" class="sr-only">Type the correct Latin word without accents</label>
-                         <input id="practice-reinforce-input" class="spell-input latin-text" data-testid="reinforce-input" type="text" value="${escapeHtml(active.spellInput)}" placeholder="Type without accents..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-                         ${active.spellError ? `<div class="spell-error" role="alert">${escapeHtml(active.spellError)}</div>` : ''}
-                         <div class="spell-actions">
-                           <button type="submit" class="btn btn-primary" style="min-width:190px;">Confirm Spelling ${kbdHtml('Enter')}</button>
-                           <button type="button" class="btn btn-ghost" data-action="skip-reinforce">Skip</button>
-                         </div>
-                       </form>
+                       ${buildTraceFormHtml(entry.nom, active.spellInput)}
                      </div>`
           }
         </div>
       `;
-    } else if (skill === 'form') {
-      const stepMetaList = getBuilderStepMeta(entry);
-      const activeKeys = stepMetaList.map((s) => s.key);
-      const stepOrder = [...activeKeys, 'done'];
-      const stepIdx = stepOrder.indexOf(active.step);
-      const currentMeta = stepMetaList.find((s) => s.key === active.step);
-      const reviewingWrong = active.stepWrongChoice !== null;
-      const hasGenStep = activeKeys.includes('gen');
-      const hasGenderStep = activeKeys.includes('gender');
-
-      const optionClass = (opt, target) => {
-        if (!reviewingWrong) return '';
-        if (opt === target) return 'is-correct';
-        if (active.stepWrongChoice === opt) return 'is-wrong';
+    } else if (skill === 'gender') {
+      const optClass = (opt) => {
+        if (!active.checked) return '';
+        if (opt === entry.gender) return 'is-correct';
+        if (active.selectedVal === opt) return 'is-wrong';
         return '';
       };
 
-      const previewSlots = [];
-      if (stepIdx === 0) previewSlots.push(`<span class="preview-slot">${hasGenStep ? 'Nominative' : 'Latin Form'}</span>`);
-      else previewSlots.push(`<span class="preview-slot is-solved latin-text">✓ ${escapeHtml(entry.nom)}</span>`);
-      if (hasGenStep) {
-        const genIdx = activeKeys.indexOf('gen');
-        previewSlots.push(
-          stepIdx > genIdx
-            ? `<span class="preview-slot is-solved latin-text">✓ ${escapeHtml(entry.gen)}</span>`
-            : `<span class="preview-slot">Genitive</span>`
-        );
-      } else if (entry.gen) {
-        previewSlots.push(`<span class="preview-slot is-solved latin-text">${escapeHtml(entry.gen)}</span>`);
-      }
-      if (hasGenderStep) {
-        const genderIdx = activeKeys.indexOf('gender');
-        previewSlots.push(
-          stepIdx > genderIdx
-            ? `<span class="preview-slot is-solved">${escapeHtml(`✓ ${genderLabel(entry.gender)}`)}</span>`
-            : `<span class="preview-slot">gender</span>`
-        );
-      } else if (genderLabel(entry.gender)) {
-        previewSlots.push(`<span class="preview-slot is-solved">${escapeHtml(genderLabel(entry.gender))}</span>`);
-      }
-
-      const stepsBarHtml = `
-        <div class="builder-steps-bar" aria-label="Word build progress">
-          ${stepMetaList
-            .map((meta, i) => {
-              const isDone = stepIdx > i || active.step === 'done';
-              const isActive = active.step === meta.key;
-              return `<span class="builder-step-pill ${isDone ? 'is-done' : isActive ? 'is-active' : ''}">${isDone ? '✓ ' : ''}${escapeHtml(meta.label)}</span>`;
-            })
-            .join('')}
-        </div>
-      `;
-
-      let stepBody = '';
-      if (active.step === 'nom') {
-        stepBody = `
-          <div class="builder-section">
-            <div class="builder-section-label">Step ${currentMeta.num} · Choose the ${hasGenStep ? 'Nominative Singular' : 'Latin Form'}</div>
-            <div class="choice-grid">
-              ${active.nomOptions
-                .map(
-                  (opt, i) =>
-                    `<button type="button" class="choice-tile latin-text ${optionClass(opt, entry.nom)}" data-nom="${escapeHtml(opt)}" ${reviewingWrong ? 'disabled' : ''}>${kbdHtml(String(i + 1), 'kbd-badge--corner')}${escapeHtml(opt)}</button>`
-                )
-                .join('')}
+      bodyHtml = `
+        <div class="marble-card marble-card--gold" data-testid="gender-bonus-card">
+          ${renderMetaRow(item, skill, rec)}
+          <div class="builder-prompt-card prompt-with-illus">
+            ${illustrationHtml(entry, 'word-illus-svg--md')}
+            <div>
+              <div class="builder-kicker">Optional Bonus · Pick the Noun's Gender</div>
+              <div class="lesson-latin latin-text">${splitLemmaHtml(entry.nom, 'nom')}</div>
+              <div class="lesson-gen-row latin-text">${hasGen ? splitLemmaHtml(entry.gen, 'gen') : ''} · ${englishDisplayHtml(entry, { compact: true })}</div>
             </div>
           </div>
-          ${
-            reviewingWrong
-              ? `<div class="feedback-banner feedback-banner--wrong" data-testid="step-feedback">
-                   <div class="feedback-title"><span>✕ Correct ${hasGenStep ? 'Nominative' : 'Form'}: <span class="latin-text">${escapeHtml(entry.nom)}</span></span></div>
-                   <form class="reinforce-form" data-testid="reinforce-form" novalidate>
-                     <p class="spell-prompt">Type <strong class="latin-text">${escapeHtml(entry.nom)}</strong> without accents to reinforce the proper ending:</p>
-                     <label for="builder-reinforce-input" class="sr-only">Type the correct Latin form without accents</label>
-                     <input id="builder-reinforce-input" class="spell-input latin-text" data-testid="reinforce-input" type="text" value="${escapeHtml(active.spellInput)}" placeholder="Type without accents..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-                     ${active.spellError ? `<div class="spell-error" role="alert">${escapeHtml(active.spellError)}</div>` : ''}
-                     <div class="spell-actions">
-                       <button type="submit" class="btn btn-primary" style="min-width:190px;">Confirm Spelling ${kbdHtml('Enter')}</button>
-                       <button type="button" class="btn btn-ghost" data-action="skip-reinforce">Skip</button>
-                     </div>
-                   </form>
-                 </div>`
-              : ''
-          }
-        `;
-      } else if (active.step === 'gen') {
-        stepBody = `
-          <div class="builder-section">
-            <div class="builder-section-label">Step ${currentMeta.num} · Choose the Genitive Singular</div>
-            <div class="choice-grid">
-              ${active.genOptions
-                .map(
-                  (opt, i) =>
-                    `<button type="button" class="choice-tile latin-text ${optionClass(opt, entry.gen)}" data-gen="${escapeHtml(opt)}" ${reviewingWrong ? 'disabled' : ''}>${kbdHtml(String(i + 1), 'kbd-badge--corner')}${escapeHtml(opt)}</button>`
-                )
-                .join('')}
-            </div>
+          <div class="choice-grid choice-grid--gender">
+            ${active.options
+              .map(
+                (opt, i) =>
+                  `<button type="button" class="choice-tile ${optClass(opt)}" data-gender-opt="${opt}" ${active.checked ? 'disabled' : ''}>
+                     ${kbdHtml(String(i + 1), 'kbd-badge--corner')}
+                     ${escapeHtml(genderLabel(opt))}
+                     <span class="gender-choice-sub">${escapeHtml(genderFullName(opt))}</span>
+                   </button>`
+              )
+              .join('')}
           </div>
           ${
-            reviewingWrong
-              ? `<div class="feedback-banner feedback-banner--wrong" data-testid="step-feedback">
-                   <div class="feedback-title"><span>✕ Correct Genitive: <span class="latin-text">${escapeHtml(entry.gen)}</span></span></div>
-                   <form class="reinforce-form" data-testid="reinforce-form" novalidate>
-                     <p class="spell-prompt">Type <strong class="latin-text">${escapeHtml(entry.gen)}</strong> without accents to reinforce the genitive ending:</p>
-                     <label for="builder-reinforce-input" class="sr-only">Type the correct Latin genitive without accents</label>
-                     <input id="builder-reinforce-input" class="spell-input latin-text" data-testid="reinforce-input" type="text" value="${escapeHtml(active.spellInput)}" placeholder="Type without accents..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-                     ${active.spellError ? `<div class="spell-error" role="alert">${escapeHtml(active.spellError)}</div>` : ''}
-                     <div class="spell-actions">
-                       <button type="submit" class="btn btn-primary" style="min-width:190px;">Confirm Spelling ${kbdHtml('Enter')}</button>
-                       <button type="button" class="btn btn-ghost" data-action="skip-reinforce">Skip</button>
-                     </div>
-                   </form>
-                 </div>`
-              : ''
-          }
-        `;
-      } else if (active.step === 'gender') {
-        stepBody = `
-          <div class="builder-section">
-            <div class="builder-section-label">Step ${currentMeta.num} · Choose the Gender</div>
-            <div class="choice-grid choice-grid--gender">
-              ${active.genderOptions
-                .map(
-                  (opt, i) =>
-                    `<button type="button" class="choice-tile ${optionClass(opt, entry.gender)}" data-gender="${opt}" ${reviewingWrong ? 'disabled' : ''}>
-                       ${kbdHtml(String(i + 1), 'kbd-badge--corner')}
-                       ${escapeHtml(genderLabel(opt))}
-                       <span class="gender-choice-sub">${escapeHtml(genderFullName(opt))}</span>
-                     </button>`
-                )
-                .join('')}
-            </div>
-          </div>
-          ${
-            reviewingWrong
-              ? `<div class="feedback-banner feedback-banner--wrong" data-testid="step-feedback">
-                   <div class="feedback-title"><span>✕ Correct Gender: ${escapeHtml(genderLabel(entry.gender))} (${escapeHtml(genderFullName(entry.gender))})</span></div>
-                   <div class="feedback-body">Remember: <strong class="latin-text">${escapeHtml(fullEntryText)}</strong>.</div>
+            active.checked
+              ? `<div class="feedback-banner ${active.lastCorrect ? 'feedback-banner--correct' : 'feedback-banner--review'}" data-testid="practice-feedback">
+                   <div class="feedback-title">
+                     <span>${active.lastCorrect ? `✓ Bonus Earned! ${escapeHtml(genderFullName(entry.gender))}` : `Good Try — It's ${escapeHtml(genderLabel(entry.gender))} (${escapeHtml(genderFullName(entry.gender))})`}</span>
+                     ${active.earnedGenderBonus ? '<span class="skill-dot-pill is-gender-bonus">✦ Gender Bonus!</span>' : ''}
+                   </div>
                  </div>
                  <div class="drill-footer-actions">
-                   <button type="button" class="btn btn-primary" data-action="continue-step" style="min-width:210px;">${escapeHtml(currentMeta.nextLabel)} ${kbdHtml('Enter')}</button>
+                   <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">${queue.length === 0 ? 'Finish Bonus Round' : 'Next Word →'} ${kbdHtml('Enter')}</button>
                  </div>`
               : ''
           }
-        `;
-      } else {
-        stepBody = `
-          <div class="feedback-banner ${active.stepMistakes ? 'feedback-banner--review' : 'feedback-banner--correct'}" data-testid="builder-feedback">
-            <div class="feedback-title">
-              <span>${active.stepMistakes ? '✓ Word Completed — Review the Form' : '✓ Exact Form!'} ${masteredBadgeHtml(active.becameMastered)}</span>
-              <button type="button" class="btn-audio" data-action="speak">🔊 Read Aloud</button>
-            </div>
-            <div class="feedback-body">
-              <strong class="latin-text">${escapeHtml(fullEntryText)}</strong> — ${escapeHtml(entry.english)}
-              ${entry.note ? `<br><span style="color:var(--ink-muted)">${escapeHtml(entry.note)}</span>` : ''}
-              ${mnemonicHtml(entry)}
-            </div>
-          </div>
-          <div class="drill-footer-actions">
-            <button type="button" class="btn btn-primary" data-action="next-item" style="min-width:210px;">${queue.length === 0 ? 'Finish Session' : 'Next Word →'} ${kbdHtml('Enter')}</button>
-          </div>
-        `;
-      }
-
-      bodyHtml = `
-        <div class="marble-card marble-card--slate" data-testid="form-builder-card">
-          ${renderMetaRow(item, skill, rec)}
-          ${stepsBarHtml}
-          <div class="builder-prompt-card">
-            <div class="builder-kicker">Build the Latin Dictionary Entry</div>
-            <div class="builder-english">${escapeHtml(entry.english)}</div>
-            <div class="builder-preview" aria-live="polite">${previewSlots.join(', ')}</div>
-          </div>
-          <div class="word-progress-strip" data-testid="word-progress-strip">
-            <span class="word-progress-label">This word:</span>
-            ${skillDotsHtml(rec, skill)}
-          </div>
-          ${stepBody}
         </div>
       `;
     }
@@ -1943,11 +2104,7 @@ export function renderPracticeDrill(container, ctx) {
 
     container.innerHTML = sidebarSlot
       ? bodyHtml
-      : `
-      <div class="drill-controls-row">${renderModeTabs()}</div>
-      ${renderProgressBlock(progressPct, currentDisplay, false)}
-      ${bodyHtml}
-    `;
+      : `<div class="drill-controls-row">${renderModeTabs()}</div>${renderProgressBlock(progressPct, currentDisplay, false)}${bodyHtml}`;
 
     if (!sidebarSlot) wireFocusModeButtons(container);
 
@@ -1958,36 +2115,44 @@ export function renderPracticeDrill(container, ctx) {
       });
     });
 
-    // Learn / Remediate continue
-    container.querySelector('[data-action="ready-practice"]')?.addEventListener('click', () => {
-      if (skill === 'learn') {
-        onIntroduceWord?.(entry.id);
-      } else {
-        onClearRemediation?.(entry.id);
+    // Auto-speak audio on word lesson / refresher / reveal if enabled
+    const spokenKey = `${entry.id}:${skill}:${active.checked ? 'fb' : 'q'}`;
+    if (isAutoAudio() && lastAutoSpokenKey !== spokenKey) {
+      if (skill === 'learn' || skill === 'remediate' || skill === 'meaning' || (active.checked && skill !== 'gender')) {
+        lastAutoSpokenKey = spokenKey;
+        speakLatin(speakPhrase);
       }
-      // Put right back at the front so the student proves it immediately!
+    }
+
+    container.querySelector('[data-action="ready-practice"]')?.addEventListener('click', () => {
+      if (skill === 'learn') onIntroduceWord?.(entry.id);
+      else onClearRemediation?.(entry.id);
       requeueItem(item, 0);
       loadNextActive();
       render();
     });
 
-    // Meaning Match
     container.querySelectorAll('[data-meaning-id]').forEach((btn) => {
-      btn.addEventListener('click', () => handleMeaningChoice(btn.dataset.meaningId));
+      btn.addEventListener('click', () => handleWordChoice('meaning', btn.dataset.meaningId));
     });
 
-    // Recall Stage 1 Tap
     container.querySelectorAll('[data-recall-id]').forEach((btn) => {
-      btn.addEventListener('click', () => handleRecallTapChoice(btn.dataset.recallId));
+      btn.addEventListener('click', () => handleWordChoice('recall_tap', btn.dataset.recallId));
     });
 
-    // Recall Stage 2 Typed
+    container.querySelectorAll('[data-ending-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => handleEndingChoice(btn.dataset.endingOpt));
+    });
+
+    container.querySelectorAll('[data-gender-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => handleGenderChoice(btn.dataset.genderOpt));
+    });
+
+    // Typed recall Stage 2
     const recallForm = container.querySelector('[data-testid="recall-type-form"]');
     const recallInput = container.querySelector('[data-testid="recall-type-input"]');
     if (recallInput) {
-      recallInput.addEventListener('input', () => {
-        active.input = recallInput.value;
-      });
+      recallInput.addEventListener('input', () => { active.input = recallInput.value; });
       focusLater(recallInput, () => destroyed);
     }
     recallForm?.addEventListener('submit', (e) => {
@@ -1995,10 +2160,7 @@ export function renderPracticeDrill(container, ctx) {
       if (!active || active.checked) return;
       const val = recallInput ? recallInput.value : active.input;
       active.input = val;
-      if (!val.trim()) {
-        recallInput?.focus();
-        return;
-      }
+      if (!val.trim()) { recallInput?.focus(); return; }
       if (normalizeSpell(val) === normalizeSpell(entry.nom)) {
         if (active.hintUsed) {
           active.checked = true;
@@ -2007,14 +2169,13 @@ export function renderPracticeDrill(container, ctx) {
         } else {
           active.checked = true;
           active.outcome = 'correct';
-          const res = recordOutcome(entry.id, 'recall_type', true);
+          const res = recordOutcome(entry, 'recall_type', true);
           active.becameMastered = Boolean(res?.becameMastered);
         }
       } else {
         active.checked = true;
         active.outcome = 'wrong';
-        active.needsReinforce = true;
-        recordOutcome(entry.id, 'recall_type', false);
+        recordOutcome(entry, 'recall_type', false);
         requeueItem(item, 2);
       }
       render();
@@ -2031,64 +2192,21 @@ export function renderPracticeDrill(container, ctx) {
       active.checked = true;
       active.revealed = true;
       active.outcome = 'wrong';
-      active.needsReinforce = true;
-      recordOutcome(entry.id, 'recall_type', false);
+      recordOutcome(entry, 'recall_type', false);
       requeueItem(item, 2);
       render();
     });
 
-    // Form & Gender Builder choices
-    if (skill === 'form') {
-      const currentMeta = getBuilderStepMeta(entry).find((s) => s.key === active.step);
-      container.querySelectorAll('[data-nom]').forEach((btn) => {
-        btn.addEventListener('click', () => handleFormChoice('nom', btn.dataset.nom, entry.nom, currentMeta.next, entry));
-      });
-      container.querySelectorAll('[data-gen]').forEach((btn) => {
-        btn.addEventListener('click', () => handleFormChoice('gen', btn.dataset.gen, entry.gen, currentMeta.next, entry));
-      });
-      container.querySelectorAll('[data-gender]').forEach((btn) => {
-        btn.addEventListener('click', () => handleFormChoice('gender', btn.dataset.gender, entry.gender, currentMeta.next, entry));
-      });
-      container.querySelector('[data-action="continue-step"]')?.addEventListener('click', () => {
-        if (currentMeta) advanceFormStep(currentMeta.next, entry);
+    // Wire ghost trace-typing remediation whenever present
+    if (container.querySelector('[data-testid="reinforce-form"]')) {
+      const traceTarget = skill === 'gen' ? entry.gen : entry.nom;
+      wireTraceForm(container, traceTarget, active, () => destroyed, () => {
+        finishCurrentItem({ advanceCount: false, isClean: false });
       });
     }
-
-    // Shared reinforcement input (Recall Tap miss, Recall Type miss, Form Nom/Gen miss)
-    const reinforceForm = container.querySelector('[data-testid="reinforce-form"]');
-    const reinforceInput = container.querySelector('[data-testid="reinforce-input"]');
-    if (reinforceInput) {
-      reinforceInput.addEventListener('input', () => {
-        active.spellInput = reinforceInput.value;
-      });
-      focusLater(reinforceInput, () => destroyed);
-    }
-
-    reinforceForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const expected = skill === 'form' && active.step === 'gen' ? entry.gen : entry.nom;
-      const val = reinforceInput ? reinforceInput.value : active.spellInput;
-      active.spellInput = val;
-      if (normalizeSpell(val) === normalizeSpell(expected)) {
-        if (skill === 'form') {
-          const currentMeta = getBuilderStepMeta(entry).find((s) => s.key === active.step);
-          if (currentMeta) advanceFormStep(currentMeta.next, entry);
-        } else {
-          finishCurrentItem({ advanceCount: false, isClean: false });
-        }
-      } else {
-        active.spellError = `Not quite — type "${stripDiacritics(expected)}" (no accents needed).`;
-        render();
-      }
-    });
 
     container.querySelector('[data-action="skip-reinforce"]')?.addEventListener('click', () => {
-      if (skill === 'form') {
-        const currentMeta = getBuilderStepMeta(entry).find((s) => s.key === active.step);
-        if (currentMeta) advanceFormStep(currentMeta.next, entry);
-      } else {
-        finishCurrentItem({ advanceCount: false, isClean: false });
-      }
+      finishCurrentItem({ advanceCount: false, isClean: false });
     });
 
     container.querySelector('[data-action="next-item"]')?.addEventListener('click', () => {
@@ -2098,84 +2216,57 @@ export function renderPracticeDrill(container, ctx) {
 
   function advanceAfterFeedback() {
     if (!active) return;
-    if (active.skill === 'meaning') {
-      finishCurrentItem({ advanceCount: active.lastCorrect, isClean: active.lastCorrect });
-    } else if (active.skill === 'recall_tap') {
+    if (active.skill === 'meaning' || active.skill === 'recall_tap' || active.skill === 'nom' || active.skill === 'gen') {
       finishCurrentItem({ advanceCount: active.lastCorrect, isClean: active.lastCorrect });
     } else if (active.skill === 'recall_type') {
       finishCurrentItem({ advanceCount: active.outcome === 'correct', isClean: active.outcome === 'correct' });
-    } else if (active.skill === 'form') {
-      finishCurrentItem({ advanceCount: !active.stepMistakes, isClean: !active.stepMistakes });
+    } else if (active.skill === 'gender') {
+      finishCurrentItem({ advanceCount: true, isClean: active.lastCorrect });
     }
   }
 
-  function handleMeaningChoice(chosenId) {
-    if (!active || active.skill !== 'meaning' || active.checked) return;
+  function handleWordChoice(skillKey, chosenId) {
+    if (!active || active.skill !== skillKey || active.checked) return;
     const { entry } = active.item;
     active.selectedId = chosenId;
     active.checked = true;
     active.lastCorrect = chosenId === entry.id;
-    const res = recordOutcome(entry.id, 'meaning', active.lastCorrect);
+    const res = recordOutcome(entry, skillKey, active.lastCorrect);
     active.becameMastered = Boolean(res?.becameMastered);
-    if (!active.lastCorrect) {
-      requeueItem(active.item, 2);
-    }
+    if (!active.lastCorrect) requeueItem(active.item, 2);
     render();
   }
 
-  function handleRecallTapChoice(chosenId) {
-    if (!active || active.skill !== 'recall_tap' || active.checked) return;
+  function handleEndingChoice(chosenVal) {
+    if (!active || (active.skill !== 'nom' && active.skill !== 'gen') || active.checked) return;
     const { entry } = active.item;
-    active.selectedId = chosenId;
+    active.selectedVal = chosenVal;
     active.checked = true;
-    active.lastCorrect = chosenId === entry.id;
-    const res = recordOutcome(entry.id, 'recall_tap', active.lastCorrect);
+    active.lastCorrect = chosenVal === active.target;
+    const res = recordOutcome(entry, active.skill, active.lastCorrect);
     active.becameMastered = Boolean(res?.becameMastered);
-    if (!active.lastCorrect) {
-      active.needsReinforce = true;
-      requeueItem(active.item, 2);
-    }
+    if (!active.lastCorrect) requeueItem(active.item, 2);
     render();
   }
 
-  function advanceFormStep(nextStep, entry) {
-    active.step = nextStep;
-    active.stepWrongChoice = null;
-    active.spellInput = '';
-    active.spellError = null;
-    if (nextStep === 'done') {
-      const res = recordOutcome(entry.id, 'form', !active.stepMistakes);
-      active.becameMastered = Boolean(res?.becameMastered);
-      if (active.stepMistakes) {
-        requeueItem(active.item, 2);
-      }
-    }
+  function handleGenderChoice(chosen) {
+    if (!active || active.skill !== 'gender' || active.checked) return;
+    const { entry } = active.item;
+    active.selectedVal = chosen;
+    active.checked = true;
+    active.lastCorrect = chosen === entry.gender;
+    const res = recordOutcome(entry, 'gender', active.lastCorrect);
+    active.earnedGenderBonus = Boolean(res?.earnedGenderBonus);
     render();
-  }
-
-  function handleFormChoice(stepKey, chosen, target, nextStep, entry) {
-    if (!active || active.skill !== 'form' || active.step !== stepKey || active.stepWrongChoice !== null) return;
-    if (chosen === target) {
-      advanceFormStep(nextStep, entry);
-    } else {
-      active.stepWrongChoice = chosen;
-      active.stepMistakes = true;
-      active.spellInput = '';
-      active.spellError = null;
-      render();
-    }
   }
 
   function onKeyDown(e) {
     if (destroyed) return false;
     if (!active) {
       if (isEnterKey(e)) {
-        if (sessionKind === 'daily' && hasMoreDaily && typeof onContinueMore === 'function') {
-          onContinueMore();
-        } else {
-          buildQueueForMode();
-          render();
-        }
+        if (sessionKind === 'daily' && hasMoreDaily && typeof onContinueMore === 'function') onContinueMore();
+        else if (sessionKind === 'lesson' && typeof onNextBatch === 'function' && nextBatchLabel) onNextBatch();
+        else { buildQueueForMode(); render(); }
         return true;
       }
       return false;
@@ -2196,122 +2287,72 @@ export function renderPracticeDrill(container, ctx) {
       return false;
     }
 
-    if (skill === 'meaning') {
+    if (skill === 'meaning' || skill === 'recall_tap') {
       if (!active.checked) {
         const digit = getDigitIndex(e);
         if (digit >= 0 && digit < active.options.length) {
-          handleMeaningChoice(active.options[digit].id);
+          handleWordChoice(skill, active.options[digit].id);
           return true;
         }
-      } else if (isEnterKey(e) || isSpaceKey(e)) {
-        advanceAfterFeedback();
-        return true;
+      } else if (skill === 'meaning' || active.lastCorrect) {
+        if (isEnterKey(e) || isSpaceKey(e)) { advanceAfterFeedback(); return true; }
+      } else if (isEnterKey(e)) {
+        const input = container.querySelector('[data-testid="reinforce-input"]');
+        const form = container.querySelector('[data-testid="reinforce-form"]');
+        if (input && input.value.trim() && form) { form.requestSubmit?.(); return true; }
+        if (input) { input.focus(); return true; }
       }
       return false;
     }
 
-    if (skill === 'recall_tap') {
+    if (skill === 'nom' || skill === 'gen') {
       if (!active.checked) {
         const digit = getDigitIndex(e);
         if (digit >= 0 && digit < active.options.length) {
-          handleRecallTapChoice(active.options[digit].id);
+          handleEndingChoice(active.options[digit]);
           return true;
         }
       } else if (active.lastCorrect && (isEnterKey(e) || isSpaceKey(e))) {
         advanceAfterFeedback();
         return true;
       } else if (!active.lastCorrect && isEnterKey(e)) {
-        const reinforceInput = container.querySelector('[data-testid="reinforce-input"]');
-        const reinforceForm = container.querySelector('[data-testid="reinforce-form"]');
-        if (reinforceInput && reinforceInput.value.trim().length > 0 && reinforceForm) {
-          reinforceForm.requestSubmit?.();
-          return true;
-        }
-        if (reinforceInput) {
-          reinforceInput.focus();
-          return true;
-        }
+        const input = container.querySelector('[data-testid="reinforce-input"]');
+        const form = container.querySelector('[data-testid="reinforce-form"]');
+        if (input && input.value.trim() && form) { form.requestSubmit?.(); return true; }
+        if (input) { input.focus(); return true; }
       }
       return false;
     }
 
     if (skill === 'recall_type') {
       if (!active.checked && isEnterKey(e)) {
-        const recallInput = container.querySelector('[data-testid="recall-type-input"]');
-        const recallForm = container.querySelector('[data-testid="recall-type-form"]');
-        if (recallInput && recallInput.value.trim().length > 0 && recallForm) {
-          recallForm.requestSubmit?.();
-          return true;
-        }
-        if (recallInput) {
-          recallInput.focus();
-          return true;
-        }
+        const input = container.querySelector('[data-testid="recall-type-input"]');
+        const form = container.querySelector('[data-testid="recall-type-form"]');
+        if (input && input.value.trim() && form) { form.requestSubmit?.(); return true; }
+        if (input) { input.focus(); return true; }
       }
       if (active.checked && (active.outcome === 'correct' || active.outcome === 'hinted') && (isEnterKey(e) || isSpaceKey(e))) {
         advanceAfterFeedback();
         return true;
       }
       if (active.checked && active.outcome === 'wrong' && isEnterKey(e)) {
-        const reinforceInput = container.querySelector('[data-testid="reinforce-input"]');
-        const reinforceForm = container.querySelector('[data-testid="reinforce-form"]');
-        if (reinforceInput && reinforceInput.value.trim().length > 0 && reinforceForm) {
-          reinforceForm.requestSubmit?.();
-          return true;
-        }
-        if (reinforceInput) {
-          reinforceInput.focus();
-          return true;
-        }
+        const input = container.querySelector('[data-testid="reinforce-input"]');
+        const form = container.querySelector('[data-testid="reinforce-form"]');
+        if (input && input.value.trim() && form) { form.requestSubmit?.(); return true; }
+        if (input) { input.focus(); return true; }
       }
       return false;
     }
 
-    if (skill === 'form') {
-      const meta = getBuilderStepMeta(entry).find((s) => s.key === active.step);
-      if (active.step === 'done' && (isEnterKey(e) || isSpaceKey(e))) {
+    if (skill === 'gender') {
+      if (!active.checked) {
+        const digit = getDigitIndex(e);
+        const gKey = getGenderKey(e);
+        if (digit >= 0 && digit < active.options.length) { handleGenderChoice(active.options[digit]); return true; }
+        if (gKey) { handleGenderChoice(gKey); return true; }
+      } else if (isEnterKey(e) || isSpaceKey(e)) {
         advanceAfterFeedback();
         return true;
-      }
-      if (active.stepWrongChoice !== null) {
-        if (active.step === 'gender' && meta && (isEnterKey(e) || isSpaceKey(e))) {
-          advanceFormStep(meta.next, entry);
-          return true;
-        }
-        if ((active.step === 'nom' || active.step === 'gen') && isEnterKey(e)) {
-          const reinforceInput = container.querySelector('[data-testid="reinforce-input"]');
-          const reinforceForm = container.querySelector('[data-testid="reinforce-form"]');
-          if (reinforceInput && reinforceInput.value.trim().length > 0 && reinforceForm) {
-            reinforceForm.requestSubmit?.();
-            return true;
-          }
-          if (reinforceInput) {
-            reinforceInput.focus();
-            return true;
-          }
-        }
-        return false;
-      }
-      if (!meta) return false;
-      const digit = getDigitIndex(e);
-      if (active.step === 'nom' && digit >= 0 && digit < active.nomOptions.length) {
-        handleFormChoice('nom', active.nomOptions[digit], entry.nom, meta.next, entry);
-        return true;
-      }
-      if (active.step === 'gen' && digit >= 0 && digit < active.genOptions.length) {
-        handleFormChoice('gen', active.genOptions[digit], entry.gen, meta.next, entry);
-        return true;
-      }
-      if (active.step === 'gender') {
-        const genderKey = getGenderKey(e);
-        if (digit >= 0 && digit < active.genderOptions.length) {
-          handleFormChoice('gender', active.genderOptions[digit], entry.gender, meta.next, entry);
-          return true;
-        }
-        if (genderKey) {
-          handleFormChoice('gender', genderKey, entry.gender, meta.next, entry);
-          return true;
-        }
       }
     }
 
