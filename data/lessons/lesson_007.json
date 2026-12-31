@@ -12,7 +12,9 @@
       "gen": "Terrae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Terr-)."
+      "note": "1st-declension feminine noun (stem Terr-).",
+      "icon": "earth",
+      "mnemonic": "A \"terrarium\" is a mini jar of Earth — Terra!"
     },
     {
       "id": "l007_02",
@@ -21,7 +23,9 @@
       "gen": "Montis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Mont-)."
+      "note": "3rd-declension masculine noun (stem Mont-).",
+      "icon": "mountain",
+      "mnemonic": "A towering \"mountain\" starts with Mons!"
     },
     {
       "id": "l007_03",
@@ -33,7 +37,9 @@
         "valley",
         "vale"
       ],
-      "note": "3rd-declension feminine noun (stem Vall-)."
+      "note": "3rd-declension feminine noun (stem Vall-).",
+      "icon": "valley",
+      "mnemonic": "A green \"valley\" nestles between two hills — Vallis!"
     },
     {
       "id": "l007_04",
@@ -42,7 +48,9 @@
       "gen": "Rūpis",
       "gender": "f",
       "derivatives": [],
-      "note": "3rd-declension feminine noun (stem Rūp-)."
+      "note": "3rd-declension feminine noun (stem Rūp-).",
+      "icon": "rock",
+      "mnemonic": "A rugged rocky cliff stands strong — Rūpēs!"
     },
     {
       "id": "l007_05",
@@ -51,7 +59,10 @@
       "gen": "Plānĭtiēī",
       "gender": "f",
       "derivatives": [],
-      "note": "5th-declension feminine noun (stem Plānĭti-)."
+      "note": "5th-declension feminine noun (stem Plānĭti-).",
+      "icon": "plain",
+      "mnemonic": "A flat \"plain\" stretches wide and smooth — Plānĭtiēs!",
+      "kidGloss": "Flat open land"
     },
     {
       "id": "l007_06",
@@ -60,7 +71,9 @@
       "gen": "Collis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Coll-)."
+      "note": "3rd-declension masculine noun (stem Coll-).",
+      "icon": "hill",
+      "mnemonic": "A grassy rounded hill you can roll down — Collis!"
     },
     {
       "id": "l007_07",
@@ -69,7 +82,9 @@
       "gen": "Clīvī",
       "gender": "m",
       "derivatives": [],
-      "note": "2nd-declension masculine noun (stem Clīv-)."
+      "note": "2nd-declension masculine noun (stem Clīv-).",
+      "icon": "cliff",
+      "mnemonic": "A steep sloped cliff drops down sharply — Clīvus!"
     },
     {
       "id": "l007_08",
@@ -78,7 +93,9 @@
       "gen": "Cœnī",
       "gender": "n",
       "derivatives": [],
-      "note": "2nd-declension neuter noun (stem Cœn-)."
+      "note": "2nd-declension neuter noun (stem Cœn-).",
+      "icon": "dirt",
+      "mnemonic": "Brown garden dirt clings to your boots — Cœnum!"
     },
     {
       "id": "l007_09",
@@ -87,7 +104,9 @@
       "gen": "Līmī",
       "gender": "m",
       "derivatives": [],
-      "note": "2nd-declension masculine noun (stem Līm-)."
+      "note": "2nd-declension masculine noun (stem Līm-).",
+      "icon": "mud",
+      "mnemonic": "Squishy wet mud feels slimy (\"līmus\" → slime!)!"
     },
     {
       "id": "l007_10",
@@ -96,7 +115,9 @@
       "gen": "Lŭtī",
       "gender": "n",
       "derivatives": [],
-      "note": "2nd-declension neuter noun (stem Lŭt-)."
+      "note": "2nd-declension neuter noun (stem Lŭt-).",
+      "icon": "clay",
+      "mnemonic": "Potters shape soft clay into bowls and cups — Lŭtum!"
     },
     {
       "id": "l007_11",
@@ -105,7 +126,9 @@
       "gen": "Pulvĕris",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Pulvĕr-)."
+      "note": "3rd-declension masculine noun (stem Pulvĕr-).",
+      "icon": "dust",
+      "mnemonic": "Crush dry rock to \"pulverize\" it into dust — Pulvis!"
     },
     {
       "id": "l007_12",
@@ -114,7 +137,9 @@
       "gen": "Ărēnae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Ărēn-)."
+      "note": "1st-declension feminine noun (stem Ărēn-).",
+      "icon": "sand",
+      "mnemonic": "Roman \"arenas\" covered their floors with yellow sand!"
     },
     {
       "id": "l007_13",
@@ -123,7 +148,9 @@
       "gen": "Glāreae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Glāre-)."
+      "note": "1st-declension feminine noun (stem Glāre-).",
+      "icon": "gravel",
+      "mnemonic": "Tiny crunchy gravel stones line a garden path — Glārea!"
     },
     {
       "id": "l007_14",
@@ -132,7 +159,10 @@
       "gen": "Syrtium",
       "gender": "f",
       "derivatives": [],
-      "note": "Plural-only 3rd-declension feminine noun."
+      "note": "Plural-only 3rd-declension feminine noun.",
+      "icon": "sand",
+      "mnemonic": "Watch your step on shifting quicksands — Syrtēs!",
+      "kidGloss": "Shifting soft sand"
     },
     {
       "id": "l007_15",
@@ -141,7 +171,9 @@
       "gen": "Insŭlae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Insŭl-)."
+      "note": "1st-declension feminine noun (stem Insŭl-).",
+      "icon": "island",
+      "mnemonic": "An island is \"insulated\" — surrounded by water on all sides!"
     }
   ]
 }

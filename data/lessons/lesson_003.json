@@ -14,7 +14,9 @@
       "derivatives": [
         "aerial"
       ],
-      "note": "3rd-declension masculine noun (stem Aĕr-)."
+      "note": "3rd-declension masculine noun (stem Aĕr-).",
+      "icon": "air",
+      "mnemonic": "Birds soar through the \"aerial\" sky — Aĕr means air!"
     },
     {
       "id": "l003_02",
@@ -23,7 +25,9 @@
       "gen": "Nūbis",
       "gender": "f",
       "derivatives": [],
-      "note": "3rd-declension feminine noun (stem Nūb-)."
+      "note": "3rd-declension feminine noun (stem Nūb-).",
+      "icon": "cloud",
+      "mnemonic": "Picture a fluffy white cloud floating high — Nūbĕs!"
     },
     {
       "id": "l003_03",
@@ -32,7 +36,9 @@
       "gen": "Něbŭlae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Něbŭl-)."
+      "note": "1st-declension feminine noun (stem Něbŭl-).",
+      "icon": "mist",
+      "mnemonic": "A misty \"nebula\" looks like a fuzzy cloud in space or fog!"
     },
     {
       "id": "l003_04",
@@ -41,7 +47,9 @@
       "gen": "Imbris",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Imbr-)."
+      "note": "3rd-declension masculine noun (stem Imbr-).",
+      "icon": "shower",
+      "mnemonic": "Grab your \"umbrella\" when an Imbĕr rain shower arrives!"
     },
     {
       "id": "l003_05",
@@ -52,7 +60,9 @@
       "derivatives": [
         "pluvial"
       ],
-      "note": "1st-declension feminine noun (stem Plŭvi-)."
+      "note": "1st-declension feminine noun (stem Plŭvi-).",
+      "icon": "rain",
+      "mnemonic": "A rainy day makes puddles splash — Plŭvia!"
     },
     {
       "id": "l003_06",
@@ -61,7 +71,9 @@
       "gen": "Irĭdis",
       "gender": "f",
       "derivatives": [],
-      "note": "3rd-declension feminine noun (stem Irĭd-)."
+      "note": "3rd-declension feminine noun (stem Irĭd-).",
+      "icon": "rainbow",
+      "mnemonic": "Iris is the rainbow — and also the colorful ring in your eye!"
     },
     {
       "id": "l003_07",
@@ -72,7 +84,9 @@
       "derivatives": [
         "gutter"
       ],
-      "note": "1st-declension feminine noun (stem Gutt-)."
+      "note": "1st-declension feminine noun (stem Gutt-).",
+      "icon": "drop",
+      "mnemonic": "Raindrops drip down a roof \"gutter\" — Gutta!"
     },
     {
       "id": "l003_08",
@@ -81,7 +95,9 @@
       "gen": "Grandinis",
       "gender": "f",
       "derivatives": [],
-      "note": "3rd-declension feminine noun (stem Grandin-)."
+      "note": "3rd-declension feminine noun (stem Grandin-).",
+      "icon": "hail",
+      "mnemonic": "Big \"grand\" icy hailstones bounce off the porch — Grando!"
     },
     {
       "id": "l003_09",
@@ -90,7 +106,9 @@
       "gen": "Nivis",
       "gender": "f",
       "derivatives": [],
-      "note": "3rd-declension feminine noun (stem Niv-)."
+      "note": "3rd-declension feminine noun (stem Niv-).",
+      "icon": "snow",
+      "mnemonic": "Soft white snowflakes drift down — Nix, Nivis!"
     },
     {
       "id": "l003_10",
@@ -99,18 +117,23 @@
       "gen": "Rōris",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Rōr-)."
+      "note": "3rd-declension masculine noun (stem Rōr-).",
+      "icon": "dew",
+      "mnemonic": "Morning dew sparkles on a \"rose\" petal — Rōs!"
     },
     {
       "id": "l003_11",
       "english": "Frost",
       "nom": "Gĕlŭ",
-      "gen": "indecl",
+      "gen": "indecl.",
       "gender": "n",
       "derivatives": [
-        "detonate"
+        "gel",
+        "gelatin"
       ],
-      "note": "Neuter noun."
+      "note": "Neuter noun.",
+      "icon": "frost",
+      "mnemonic": "Frost freezes water firm like chilly \"gel\" — Gĕlŭ!"
     },
     {
       "id": "l003_12",
@@ -119,7 +142,10 @@
       "gen": "Pruīnae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Pruīn-)."
+      "note": "1st-declension feminine noun (stem Pruīn-).",
+      "icon": "frost",
+      "mnemonic": "Crisp white frost sparkles on morning grass — Pruīna!",
+      "kidGloss": "White frost on grass"
     },
     {
       "id": "l003_13",
@@ -128,7 +154,9 @@
       "gen": "Glăciēi",
       "gender": "f",
       "derivatives": [],
-      "note": "5th-declension feminine noun (stem Glăci-)."
+      "note": "5th-declension feminine noun (stem Glăci-).",
+      "icon": "ice",
+      "mnemonic": "A huge \"glacier\" is a giant river of ice — Glăciēs!"
     },
     {
       "id": "l003_14",
@@ -137,16 +165,22 @@
       "gen": "Stīriae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Stīri-)."
+      "note": "1st-declension feminine noun (stem Stīri-).",
+      "icon": "icicle",
+      "mnemonic": "A chilly icicle hangs down like a shiny point — Stīria!"
     },
     {
       "id": "l003_15",
       "english": "Thunder",
       "nom": "Tōnitrū",
-      "gen": "indecl",
+      "gen": "indecl.",
       "gender": "n",
-      "derivatives": [],
-      "note": "Neuter noun."
+      "derivatives": [
+        "detonate"
+      ],
+      "note": "Neuter noun.",
+      "icon": "thunder",
+      "mnemonic": "Hear the booming thunder rumble (\"tōn-!\") in the clouds!"
     }
   ]
 }

@@ -12,7 +12,10 @@
       "gen": "Pălūdis",
       "gender": "f",
       "derivatives": [],
-      "note": "3rd-declension feminine noun (stem Pălūd-)."
+      "note": "3rd-declension feminine noun (stem Pălūd-).",
+      "icon": "marsh",
+      "mnemonic": "Tall reeds and squishy water make a marsh — Pălus!",
+      "kidGloss": "A wet swamp or marsh"
     },
     {
       "id": "l006_02",
@@ -21,7 +24,9 @@
       "gen": "Măris",
       "gender": "n",
       "derivatives": [],
-      "note": "3rd-declension neuter noun (stem Măr-)."
+      "note": "3rd-declension neuter noun (stem Măr-).",
+      "icon": "sea",
+      "mnemonic": "\"Marine\" animals live in the big blue sea — Măre!"
     },
     {
       "id": "l006_03",
@@ -30,7 +35,9 @@
       "gen": "Ōceănī",
       "gender": "m",
       "derivatives": [],
-      "note": "2nd-declension masculine noun (stem Ōceăn-)."
+      "note": "2nd-declension masculine noun (stem Ōceăn-).",
+      "icon": "sea",
+      "mnemonic": "Ōceănus looks just like English \"ocean\"!"
     },
     {
       "id": "l006_04",
@@ -39,18 +46,22 @@
       "gen": "Fluctūs",
       "gender": "m",
       "derivatives": [],
-      "note": "4th-declension masculine noun (stem Fluct-)."
+      "note": "4th-declension masculine noun (stem Fluct-).",
+      "icon": "wave",
+      "mnemonic": "Ocean waves rise and fall (\"fluctuate\") — Fluctus!"
     },
     {
       "id": "l006_05",
       "english": "Tide",
       "nom": "Æstus",
-      "gen": "Æstūs, m. (Æstus maris)",
-      "gender": "adj",
+      "gen": "Æstūs",
+      "gender": "m",
       "derivatives": [
         "estuary"
       ],
-      "note": "Latin adjective (Æstus, Æstūs, m. (Æstus maris))."
+      "note": "Latin adjective (Æstus, Æstūs, m. (Æstus maris)).",
+      "icon": "tide",
+      "mnemonic": "An \"estuary\" fills up as the ocean tide rolls in — Æstus!"
     },
     {
       "id": "l006_06",
@@ -61,7 +72,10 @@
       "derivatives": [
         "access"
       ],
-      "note": "4th-declension masculine noun (stem Access-)."
+      "note": "4th-declension masculine noun (stem Access-).",
+      "icon": "tide",
+      "mnemonic": "The tide gets \"access\" to the beach as it flows in!",
+      "kidGloss": "The rising tide coming in"
     },
     {
       "id": "l006_07",
@@ -72,7 +86,10 @@
       "derivatives": [
         "recess"
       ],
-      "note": "4th-declension masculine noun (stem Recess-)."
+      "note": "4th-declension masculine noun (stem Recess-).",
+      "icon": "tide",
+      "mnemonic": "Like \"recess\" — the waves step back out to sea!",
+      "kidGloss": "The tide going back out"
     },
     {
       "id": "l006_08",
@@ -81,7 +98,9 @@
       "gen": "Littŏris",
       "gender": "n",
       "derivatives": [],
-      "note": "3rd-declension neuter noun (stem Littŏr-)."
+      "note": "3rd-declension neuter noun (stem Littŏr-).",
+      "icon": "shore",
+      "mnemonic": "Walk along the sandy seashore — Littus!"
     },
     {
       "id": "l006_09",
@@ -90,7 +109,10 @@
       "gen": "Vădī",
       "gender": "n",
       "derivatives": [],
-      "note": "2nd-declension neuter noun (stem Văd-)."
+      "note": "2nd-declension neuter noun (stem Văd-).",
+      "icon": "shallow",
+      "mnemonic": "A shallow spot in a river you can wade across — Vădum!",
+      "kidGloss": "Shallow water you can wade"
     },
     {
       "id": "l006_10",
@@ -101,7 +123,10 @@
       "derivatives": [
         "deluge"
       ],
-      "note": "2nd-declension neuter noun (stem Dīlŭv-)."
+      "note": "2nd-declension neuter noun (stem Dīlŭv-).",
+      "icon": "flood",
+      "mnemonic": "A huge \"deluge\" of rushing water — Dīlŭvium!",
+      "kidGloss": "A huge flood"
     },
     {
       "id": "l006_11",
@@ -110,7 +135,9 @@
       "gen": "Vortĭcis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Vortĭc-)."
+      "note": "3rd-declension masculine noun (stem Vortĭc-).",
+      "icon": "vortex",
+      "mnemonic": "A spinning \"vortex\" whirlpool twirls around and around!"
     },
     {
       "id": "l006_12",
@@ -121,7 +148,9 @@
       "derivatives": [
         "insinuate"
       ],
-      "note": "4th-declension masculine noun (stem Sĭn-)."
+      "note": "4th-declension masculine noun (stem Sĭn-).",
+      "icon": "bay",
+      "mnemonic": "A curved harbor bay hugs the sea like a pocket — Sĭnus!"
     },
     {
       "id": "l006_13",
@@ -133,7 +162,9 @@
         "profundity",
         "profound"
       ],
-      "note": "3rd-declension feminine noun (stem Prŏfundĭtāt-)."
+      "note": "3rd-declension feminine noun (stem Prŏfundĭtāt-).",
+      "icon": "depth",
+      "mnemonic": "Deep \"profound\" ocean water goes far down — Prŏfundĭtās!"
     }
   ]
 }

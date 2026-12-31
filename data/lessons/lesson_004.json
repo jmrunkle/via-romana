@@ -12,7 +12,9 @@
       "gen": "Fulmĭnis",
       "gender": "n",
       "derivatives": [],
-      "note": "3rd-declension neuter noun (stem Fulmĭn-)."
+      "note": "3rd-declension neuter noun (stem Fulmĭn-).",
+      "icon": "thunderbolt",
+      "mnemonic": "A bright thunderbolt crashes down from storm clouds — Fulmen!"
     },
     {
       "id": "l004_02",
@@ -21,7 +23,9 @@
       "gen": "Fulgŭris",
       "gender": "n",
       "derivatives": [],
-      "note": "3rd-declension neuter noun (stem Fulgŭr-)."
+      "note": "3rd-declension neuter noun (stem Fulgŭr-).",
+      "icon": "lightning",
+      "mnemonic": "Lightning flashes fast across the sky — Fulgŭr!"
     },
     {
       "id": "l004_03",
@@ -32,7 +36,9 @@
       "derivatives": [
         "coruscate"
       ],
-      "note": "3rd-declension feminine noun (stem Cŏruscātiōn-)."
+      "note": "3rd-declension feminine noun (stem Cŏruscātiōn-).",
+      "icon": "flash",
+      "mnemonic": "A quick dazzling flash lights up the dark — Cŏruscātio!"
     },
     {
       "id": "l004_04",
@@ -41,7 +47,9 @@
       "gen": "Prŏcellae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Prŏcell-)."
+      "note": "1st-declension feminine noun (stem Prŏcell-).",
+      "icon": "storm",
+      "mnemonic": "A howling storm shakes the trees — Prŏcella!"
     },
     {
       "id": "l004_05",
@@ -52,7 +60,9 @@
       "derivatives": [
         "tempest"
       ],
-      "note": "3rd-declension feminine noun (stem Tempestāt-)."
+      "note": "3rd-declension feminine noun (stem Tempestāt-).",
+      "icon": "storm",
+      "mnemonic": "Sounds just like English \"tempest\" — a wild storm!"
     },
     {
       "id": "l004_06",
@@ -61,7 +71,9 @@
       "gen": "Turbĭnis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Turbĭn-)."
+      "note": "3rd-declension masculine noun (stem Turbĭn-).",
+      "icon": "whirlwind",
+      "mnemonic": "A spinning whirlwind twists like a \"turbine\" — Turbo!"
     },
     {
       "id": "l004_07",
@@ -70,7 +82,9 @@
       "gen": "Aurae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Aur-)."
+      "note": "1st-declension feminine noun (stem Aur-).",
+      "icon": "breeze",
+      "mnemonic": "A gentle breezy \"aura\" softly brushes your cheek!"
     },
     {
       "id": "l004_08",
@@ -81,7 +95,9 @@
       "derivatives": [
         "ventilate"
       ],
-      "note": "2nd-declension masculine noun (stem Vent-)."
+      "note": "2nd-declension masculine noun (stem Vent-).",
+      "icon": "wind",
+      "mnemonic": "Open a window to \"ventilate\" with fresh wind — Ventus!"
     },
     {
       "id": "l004_09",
@@ -90,7 +106,9 @@
       "gen": "Eurī",
       "gender": "m",
       "derivatives": [],
-      "note": "2nd-declension masculine noun (stem Eur-)."
+      "note": "2nd-declension masculine noun (stem Eur-).",
+      "icon": "wind",
+      "mnemonic": "Eurus blows warm from the East (just think: E = East!)."
     },
     {
       "id": "l004_10",
@@ -99,7 +117,9 @@
       "gen": "Aquĭlōnis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Aquĭlōn-)."
+      "note": "3rd-declension masculine noun (stem Aquĭlōn-).",
+      "icon": "wind",
+      "mnemonic": "Aquĭlo sweeps down chilly from the North!"
     },
     {
       "id": "l004_11",
@@ -110,7 +130,9 @@
       "derivatives": [
         "austral"
       ],
-      "note": "2nd-declension masculine noun (stem Austr-)."
+      "note": "2nd-declension masculine noun (stem Austr-).",
+      "icon": "wind",
+      "mnemonic": "Austĕr blows from the South — just like \"Australia\" down south!"
     },
     {
       "id": "l004_12",
@@ -121,7 +143,9 @@
       "derivatives": [
         "zephyr"
       ],
-      "note": "2nd-declension masculine noun (stem Zĕphyr-)."
+      "note": "2nd-declension masculine noun (stem Zĕphyr-).",
+      "icon": "breeze",
+      "mnemonic": "A gentle \"zephyr\" breeze blows softly from the West!"
     },
     {
       "id": "l004_13",
@@ -132,7 +156,9 @@
       "derivatives": [
         "serenity"
       ],
-      "note": "3rd-declension feminine noun (stem Sĕrēnĭtāt-)."
+      "note": "3rd-declension feminine noun (stem Sĕrēnĭtāt-).",
+      "icon": "fair_weather",
+      "mnemonic": "Sunny \"serene\" weather brings calm blue skies — Sĕrēnĭtas!"
     },
     {
       "id": "l004_14",
@@ -143,7 +169,9 @@
       "derivatives": [
         "tranquility"
       ],
-      "note": "3rd-declension feminine noun (stem Tranquillĭtāt-)."
+      "note": "3rd-declension feminine noun (stem Tranquillĭtāt-).",
+      "icon": "calm_weather",
+      "mnemonic": "Still, peaceful, \"tranquil\" weather — Tranquillĭtas!"
     }
   ]
 }

@@ -14,7 +14,9 @@
       "derivatives": [
         "metallic"
       ],
-      "note": "2nd-declension neuter noun (stem Mĕtall-)."
+      "note": "2nd-declension neuter noun (stem Mĕtall-).",
+      "icon": "metal",
+      "mnemonic": "Mĕtallum looks just like English \"metal\"!"
     },
     {
       "id": "l009_02",
@@ -25,7 +27,9 @@
       "derivatives": [
         "mineral"
       ],
-      "note": "Plural-only 3rd-declension neuter noun."
+      "note": "Plural-only 3rd-declension neuter noun.",
+      "icon": "minerals",
+      "mnemonic": "Mĭnĕrālia sounds just like \"minerals\" dug from rocks!"
     },
     {
       "id": "l009_03",
@@ -36,7 +40,9 @@
       "derivatives": [
         "aureole"
       ],
-      "note": "2nd-declension neuter noun (stem Aur-)."
+      "note": "2nd-declension neuter noun (stem Aur-).",
+      "icon": "gold",
+      "mnemonic": "On the science chart, Gold is \"Au\" — from Aurum!"
     },
     {
       "id": "l009_04",
@@ -45,7 +51,9 @@
       "gen": "Argentī",
       "gender": "n",
       "derivatives": [],
-      "note": "2nd-declension neuter noun (stem Argent-)."
+      "note": "2nd-declension neuter noun (stem Argent-).",
+      "icon": "silver",
+      "mnemonic": "On the science chart, Silver is \"Ag\" — from Argentum!"
     },
     {
       "id": "l009_05",
@@ -54,7 +62,9 @@
       "gen": "Ŏrĭchalcī",
       "gender": "n",
       "derivatives": [],
-      "note": "2nd-declension neuter noun (stem Ŏrĭchalc-)."
+      "note": "2nd-declension neuter noun (stem Ŏrĭchalc-).",
+      "icon": "brass",
+      "mnemonic": "Shiny golden-yellow brass metal — Ŏrĭchalcum!"
     },
     {
       "id": "l009_06",
@@ -62,10 +72,10 @@
       "nom": "Æs",
       "gen": "Æris",
       "gender": "n",
-      "derivatives": [
-        "copper"
-      ],
-      "note": "3rd-declension neuter noun (stem Ær-)."
+      "derivatives": [],
+      "note": "3rd-declension neuter noun (stem Ær-).",
+      "icon": "copper",
+      "mnemonic": "Warm reddish copper or bronze metal — Æs, Æris!"
     },
     {
       "id": "l009_07",
@@ -77,7 +87,9 @@
         "ferrous",
         "ferric"
       ],
-      "note": "2nd-declension neuter noun (stem Ferr-)."
+      "note": "2nd-declension neuter noun (stem Ferr-).",
+      "icon": "iron",
+      "mnemonic": "On the science chart, Iron is \"Fe\" — from Ferrum!"
     },
     {
       "id": "l009_08",
@@ -86,7 +98,9 @@
       "gen": "Chălybis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Chălyb-)."
+      "note": "3rd-declension masculine noun (stem Chălyb-).",
+      "icon": "steel",
+      "mnemonic": "Super strong polished steel metal — Chălybs!"
     },
     {
       "id": "l009_09",
@@ -95,7 +109,9 @@
       "gen": "Plumbī",
       "gender": "n",
       "derivatives": [],
-      "note": "2nd-declension neuter noun (stem Plumb-)."
+      "note": "2nd-declension neuter noun (stem Plumb-).",
+      "icon": "lead",
+      "mnemonic": "A \"plumber\" once fixed pipes made of heavy lead (\"Pb\") — Plumbum!"
     },
     {
       "id": "l009_10",
@@ -104,7 +120,9 @@
       "gen": "Stannī",
       "gender": "n",
       "derivatives": [],
-      "note": "2nd-declension neuter noun (stem Stann-)."
+      "note": "2nd-declension neuter noun (stem Stann-).",
+      "icon": "tin",
+      "mnemonic": "On the science chart, Tin is \"Sn\" — from Stannum!"
     },
     {
       "id": "l009_11",
@@ -113,7 +131,10 @@
       "gen": "Argentī vīvī",
       "gender": "n",
       "derivatives": [],
-      "note": "2nd-declension neuter noun (stem Argentī vīv-)."
+      "note": "2nd-declension neuter noun (stem Argentī vīv-).",
+      "icon": "quicksilver",
+      "mnemonic": "Argentum (silver) + vīvum (alive/moving) → runny quicksilver!",
+      "kidGloss": "Liquid silver (mercury)"
     },
     {
       "id": "l009_12",
@@ -122,7 +143,10 @@
       "gen": "Ærūgĭnis",
       "gender": "f",
       "derivatives": [],
-      "note": "3rd-declension feminine noun (stem Ærūgĭn-)."
+      "note": "3rd-declension feminine noun (stem Ærūgĭn-).",
+      "icon": "rust",
+      "mnemonic": "From Æs (bronze/copper) — the crusty rust on old metal!",
+      "kidGloss": "Greenish or brown rust on metal"
     }
   ]
 }

@@ -12,7 +12,9 @@
       "gen": "Corpŏris",
       "gender": "n",
       "derivatives": [],
-      "note": "3rd-declension neuter noun (stem Corpŏr-)."
+      "note": "3rd-declension neuter noun (stem Corpŏr-).",
+      "icon": "body",
+      "mnemonic": "A \"corps\" is a body of helpers — Corpus means body!"
     },
     {
       "id": "l010_02",
@@ -23,7 +25,9 @@
       "derivatives": [
         "member"
       ],
-      "note": "2nd-declension neuter noun (stem Membr-)."
+      "note": "2nd-declension neuter noun (stem Membr-).",
+      "icon": "member",
+      "mnemonic": "Membrum sounds just like \"member\" (a part of the body)!"
     },
     {
       "id": "l010_03",
@@ -34,7 +38,9 @@
       "derivatives": [
         "article"
       ],
-      "note": "4th-declension masculine noun (stem Art-)."
+      "note": "4th-declension masculine noun (stem Art-).",
+      "icon": "limb",
+      "mnemonic": "Bend your arms and legs at each joint (\"articulate\") — Artus!"
     },
     {
       "id": "l010_04",
@@ -43,7 +49,9 @@
       "gen": "Ossis",
       "gender": "n",
       "derivatives": [],
-      "note": "3rd-declension neuter noun (stem Oss-)."
+      "note": "3rd-declension neuter noun (stem Oss-).",
+      "icon": "bone",
+      "mnemonic": "Strong hard bone — \"ossify\" means to turn to bone! (Os)"
     },
     {
       "id": "l010_05",
@@ -54,7 +62,10 @@
       "derivatives": [
         "cartilage"
       ],
-      "note": "3rd-declension feminine noun (stem Cartĭlāgĭn-)."
+      "note": "3rd-declension feminine noun (stem Cartĭlāgĭn-).",
+      "icon": "cartilage",
+      "mnemonic": "Cartĭlāgo sounds just like \"cartilage\"!",
+      "kidGloss": "Firm bendy part, like your ear"
     },
     {
       "id": "l010_06",
@@ -63,7 +74,9 @@
       "gen": "Glandŭlae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Glandŭl-)."
+      "note": "1st-declension feminine noun (stem Glandŭl-).",
+      "icon": "gland",
+      "mnemonic": "Glandŭla sounds just like a tiny body \"gland\"!"
     },
     {
       "id": "l010_07",
@@ -72,7 +85,9 @@
       "gen": "Nervī",
       "gender": "m",
       "derivatives": [],
-      "note": "2nd-declension masculine noun (stem Nerv-)."
+      "note": "2nd-declension masculine noun (stem Nerv-).",
+      "icon": "nerve",
+      "mnemonic": "Nervus gives us \"nerves\" — tiny wires inside your body!"
     },
     {
       "id": "l010_08",
@@ -83,7 +98,9 @@
       "derivatives": [
         "vein"
       ],
-      "note": "1st-declension feminine noun (stem Vēn-)."
+      "note": "1st-declension feminine noun (stem Vēn-).",
+      "icon": "vein",
+      "mnemonic": "Vēna looks and sounds just like \"vein\"!"
     },
     {
       "id": "l010_09",
@@ -95,7 +112,9 @@
         "artery",
         "arterial"
       ],
-      "note": "1st-declension feminine noun (stem Artēri-)."
+      "note": "1st-declension feminine noun (stem Artēri-).",
+      "icon": "artery",
+      "mnemonic": "Artēria looks just like \"artery\"!"
     },
     {
       "id": "l010_10",
@@ -104,7 +123,9 @@
       "gen": "Carnis",
       "gender": "f",
       "derivatives": [],
-      "note": "3rd-declension feminine noun (stem Carn-)."
+      "note": "3rd-declension feminine noun (stem Carn-).",
+      "icon": "flesh",
+      "mnemonic": "A \"carnivore\" eats meat/flesh — Căro, Carnis!"
     },
     {
       "id": "l010_11",
@@ -113,7 +134,9 @@
       "gen": "Muscŭlī",
       "gender": "m",
       "derivatives": [],
-      "note": "2nd-declension masculine noun (stem Muscŭl-)."
+      "note": "2nd-declension masculine noun (stem Muscŭl-).",
+      "icon": "muscle",
+      "mnemonic": "Muscŭlus literally means \"little mouse\" flexing under your skin!"
     },
     {
       "id": "l010_12",
@@ -124,7 +147,9 @@
       "derivatives": [
         "cuticle"
       ],
-      "note": "3rd-declension feminine noun (stem Cŭt-)."
+      "note": "3rd-declension feminine noun (stem Cŭt-).",
+      "icon": "skin",
+      "mnemonic": "Your tiny fingernail \"cuticle\" is made of skin — Cŭtis!"
     },
     {
       "id": "l010_13",
@@ -135,7 +160,9 @@
       "derivatives": [
         "membrane"
       ],
-      "note": "1st-declension feminine noun (stem Membrān-)."
+      "note": "1st-declension feminine noun (stem Membrān-).",
+      "icon": "membrane",
+      "mnemonic": "Membrāna looks just like \"membrane\" — a thin soft layer!"
     },
     {
       "id": "l010_14",
@@ -146,7 +173,9 @@
       "derivatives": [
         "fiber"
       ],
-      "note": "1st-declension feminine noun (stem Fībr-)."
+      "note": "1st-declension feminine noun (stem Fībr-).",
+      "icon": "fiber",
+      "mnemonic": "Fībra looks just like \"fiber\" — tiny thread-like strands!"
     },
     {
       "id": "l010_15",
@@ -157,7 +186,9 @@
       "derivatives": [
         "capillary"
       ],
-      "note": "2nd-declension masculine noun (stem Căpill-)."
+      "note": "2nd-declension masculine noun (stem Căpill-).",
+      "icon": "hair",
+      "mnemonic": "Thin hair-like tubes are called \"capillaries\" — Căpillus!"
     },
     {
       "id": "l010_16",
@@ -166,7 +197,10 @@
       "gen": "Cincinnī",
       "gender": "m",
       "derivatives": [],
-      "note": "2nd-declension masculine noun (stem Cincinn-)."
+      "note": "2nd-declension masculine noun (stem Cincinn-).",
+      "icon": "curl",
+      "mnemonic": "Picture a springy little ringlet curl — Cincinnus!",
+      "kidGloss": "A bouncy curl of hair"
     }
   ]
 }

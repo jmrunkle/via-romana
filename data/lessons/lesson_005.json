@@ -12,7 +12,9 @@
       "gen": "Aquae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Aqu-)."
+      "note": "1st-declension feminine noun (stem Aqu-).",
+      "icon": "water",
+      "mnemonic": "An \"aquarium\" holds Aqua — cool, clear water!"
     },
     {
       "id": "l005_02",
@@ -23,7 +25,9 @@
       "derivatives": [
         "bulletin"
       ],
-      "note": "1st-declension feminine noun (stem Bull-)."
+      "note": "1st-declension feminine noun (stem Bull-).",
+      "icon": "bubble",
+      "mnemonic": "Bulla sounds bouncy, just like a shiny floating bubble!"
     },
     {
       "id": "l005_03",
@@ -32,7 +36,9 @@
       "gen": "Pŭteī",
       "gender": "m",
       "derivatives": [],
-      "note": "5th-declension masculine noun (stem Pŭt-)."
+      "note": "5th-declension masculine noun (stem Pŭt-).",
+      "icon": "well",
+      "mnemonic": "A deep stone wishing well holds cool water — Pŭteus!"
     },
     {
       "id": "l005_04",
@@ -41,7 +47,9 @@
       "gen": "Fontis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Font-)."
+      "note": "3rd-declension masculine noun (stem Font-).",
+      "icon": "fountain",
+      "mnemonic": "Fons sounds just like \"fountain\" — bubbling fresh spring water!"
     },
     {
       "id": "l005_05",
@@ -52,7 +60,9 @@
       "derivatives": [
         "fluent"
       ],
-      "note": "2nd-declension neuter noun (stem Fluent-)."
+      "note": "2nd-declension neuter noun (stem Fluent-).",
+      "icon": "stream",
+      "mnemonic": "A smooth \"fluent\" stream flows without stopping — Fluentum!"
     },
     {
       "id": "l005_06",
@@ -61,7 +71,9 @@
       "gen": "Flŭviī",
       "gender": "m",
       "derivatives": [],
-      "note": "2nd-declension masculine noun (stem Flŭv-)."
+      "note": "2nd-declension masculine noun (stem Flŭv-).",
+      "icon": "river",
+      "mnemonic": "A wide flowing river glides toward the sea — Flŭvius!"
     },
     {
       "id": "l005_07",
@@ -72,7 +84,10 @@
       "derivatives": [
         "derive"
       ],
-      "note": "2nd-declension masculine noun (stem Rīv-)."
+      "note": "2nd-declension masculine noun (stem Rīv-).",
+      "icon": "stream",
+      "mnemonic": "A little \"river\" brook — Rīvus is where water runs!",
+      "kidGloss": "A tiny stream"
     },
     {
       "id": "l005_08",
@@ -83,7 +98,9 @@
       "derivatives": [
         "torrent"
       ],
-      "note": "3rd-declension masculine noun (stem Torrent-)."
+      "note": "3rd-declension masculine noun (stem Torrent-).",
+      "icon": "brook",
+      "mnemonic": "A rushing mountain brook roars like a \"torrent\"!"
     },
     {
       "id": "l005_09",
@@ -94,7 +111,9 @@
       "derivatives": [
         "riparian"
       ],
-      "note": "1st-declension feminine noun (stem Rīp-)."
+      "note": "1st-declension feminine noun (stem Rīp-).",
+      "icon": "riverbank",
+      "mnemonic": "The grassy riverbank runs right along the water — Rīpa!"
     },
     {
       "id": "l005_10",
@@ -103,7 +122,9 @@
       "gen": "Alveī",
       "gender": "m",
       "derivatives": [],
-      "note": "5th-declension masculine noun (stem Alv-)."
+      "note": "5th-declension masculine noun (stem Alv-).",
+      "icon": "channel",
+      "mnemonic": "A carved channel guides the river water through — Alveus!"
     },
     {
       "id": "l005_11",
@@ -114,7 +135,9 @@
       "derivatives": [
         "stagnant"
       ],
-      "note": "2nd-declension neuter noun (stem Stagn-)."
+      "note": "2nd-declension neuter noun (stem Stagn-).",
+      "icon": "pond",
+      "mnemonic": "Still \"stagnant\" water rests quietly in a pond — Stagnum!"
     },
     {
       "id": "l005_12",
@@ -125,7 +148,9 @@
       "derivatives": [
         "lake"
       ],
-      "note": "4th-declension masculine noun (stem Lăc-)."
+      "note": "4th-declension masculine noun (stem Lăc-).",
+      "icon": "lake",
+      "mnemonic": "Lăcus sounds just like English \"lake\"!"
     }
   ]
 }

@@ -14,7 +14,10 @@
       "derivatives": [
         "ether"
       ],
-      "note": "3rd-declension masculine noun (stem Aethēr-)."
+      "note": "3rd-declension masculine noun (stem Aethēr-).",
+      "icon": "sky",
+      "mnemonic": "High above the clouds is the airy \"ether\" — the bright upper sky!",
+      "kidGloss": "The sky"
     },
     {
       "id": "l001_02",
@@ -26,7 +29,9 @@
         "stellar",
         "constellation"
       ],
-      "note": "1st-declension feminine noun (stem Stell-)."
+      "note": "1st-declension feminine noun (stem Stell-).",
+      "icon": "star",
+      "mnemonic": "A \"stellar\" star shines bright in the night sky."
     },
     {
       "id": "l001_03",
@@ -35,7 +40,9 @@
       "gen": "Sīdĕris",
       "gender": "n",
       "derivatives": [],
-      "note": "3rd-declension neuter noun (stem Sīdĕr-)."
+      "note": "3rd-declension neuter noun (stem Sīdĕr-).",
+      "icon": "constellation",
+      "mnemonic": "Picture starry \"sides\" connected like a constellation picture in the sky."
     },
     {
       "id": "l001_04",
@@ -46,7 +53,10 @@
       "derivatives": [
         "comet"
       ],
-      "note": "1st-declension masculine noun (stem Cŏmet-)."
+      "note": "1st-declension masculine noun (stem Cŏmet-).",
+      "icon": "comet",
+      "mnemonic": "Looks just like English \"comet\" — a blazing star with a glowing tail!",
+      "kidGloss": "A comet"
     },
     {
       "id": "l001_05",
@@ -57,7 +67,9 @@
       "derivatives": [
         "planet"
       ],
-      "note": "1st-declension masculine noun (stem Plănēt-)."
+      "note": "1st-declension masculine noun (stem Plănēt-).",
+      "icon": "planet",
+      "mnemonic": "Looks just like English \"planet\" — a wandering world in the sky!"
     },
     {
       "id": "l001_06",
@@ -66,7 +78,9 @@
       "gen": "Sāturnī",
       "gender": "m",
       "derivatives": [],
-      "note": "2nd-declension masculine noun (stem Sāturn-)."
+      "note": "2nd-declension masculine noun (stem Sāturn-).",
+      "icon": "saturn",
+      "mnemonic": "Sounds just like the ringed planet Saturn — and gives us Saturday!"
     },
     {
       "id": "l001_07",
@@ -75,7 +89,9 @@
       "gen": "Jŏvis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Jŏv-)."
+      "note": "3rd-declension masculine noun (stem Jŏv-).",
+      "icon": "jupiter",
+      "mnemonic": "The giant planet Jupiter — King of the Roman sky!"
     },
     {
       "id": "l001_08",
@@ -84,7 +100,9 @@
       "gen": "Martis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Mart-)."
+      "note": "3rd-declension masculine noun (stem Mart-).",
+      "icon": "mars",
+      "mnemonic": "The red planet Mars, named after the Roman god of war."
     },
     {
       "id": "l001_09",
@@ -96,7 +114,9 @@
         "solar",
         "solstice"
       ],
-      "note": "3rd-declension masculine noun (stem Sōl-)."
+      "note": "3rd-declension masculine noun (stem Sōl-).",
+      "icon": "sun",
+      "mnemonic": "\"Solar\" panels catch sunshine from Sōl, the Sun!"
     },
     {
       "id": "l001_10",
@@ -104,10 +124,11 @@
       "nom": "Vēnŭs",
       "gen": "Vēnĕris",
       "gender": "f",
-      "derivatives": [
-        "venereal"
-      ],
-      "note": "3rd-declension feminine noun (stem Vēnĕr-)."
+      "derivatives": [],
+      "note": "3rd-declension feminine noun (stem Vēnĕr-).",
+      "icon": "morning_star",
+      "mnemonic": "The bright planet Venus shines like a jewel in the morning sky.",
+      "kidGloss": "Venus (bright morning star)"
     },
     {
       "id": "l001_11",
@@ -118,7 +139,9 @@
       "derivatives": [
         "mercurial"
       ],
-      "note": "2nd-declension masculine noun (stem Mercūr-)."
+      "note": "2nd-declension masculine noun (stem Mercūr-).",
+      "icon": "mercury",
+      "mnemonic": "The speedy little planet Mercury, closest to the Sun!"
     },
     {
       "id": "l001_12",
@@ -130,7 +153,9 @@
         "lunar",
         "lunatic"
       ],
-      "note": "1st-declension feminine noun (stem Lūn-)."
+      "note": "1st-declension feminine noun (stem Lūn-).",
+      "icon": "moon",
+      "mnemonic": "A \"lunar\" eclipse happens when Earth blocks the Moon, Lūna!"
     },
     {
       "id": "l001_13",
@@ -139,7 +164,9 @@
       "gen": "Nŏvīlūniī",
       "gender": "n",
       "derivatives": [],
-      "note": "2nd-declension neuter noun (stem Nŏvīlūn-)."
+      "note": "2nd-declension neuter noun (stem Nŏvīlūn-).",
+      "icon": "new_moon",
+      "mnemonic": "Nov- means \"new\" + lūna means \"moon\" → a brand-new dark Moon!"
     },
     {
       "id": "l001_14",
@@ -148,7 +175,9 @@
       "gen": "Lūnae sēmiplēnae",
       "gender": "f",
       "derivatives": [],
-      "note": "Feminine noun phrase ('half-full moon')."
+      "note": "Feminine noun phrase ('half-full moon').",
+      "icon": "half_moon",
+      "mnemonic": "Lūna (moon) + sēmi (half) + plēna (full) → a half-full Moon!"
     },
     {
       "id": "l001_15",
@@ -157,7 +186,9 @@
       "gen": "Plēnilūniī",
       "gender": "n",
       "derivatives": [],
-      "note": "2nd-declension neuter noun (stem Plēnilūn-)."
+      "note": "2nd-declension neuter noun (stem Plēnilūn-).",
+      "icon": "full_moon",
+      "mnemonic": "Plēni- means \"plenty/full\" + lūna (moon) → a bright Full Moon!"
     },
     {
       "id": "l001_16",
@@ -166,7 +197,10 @@
       "gen": "Rādiī",
       "gender": "m",
       "derivatives": [],
-      "note": "2nd-declension masculine noun (stem Rād-)."
+      "note": "2nd-declension masculine noun (stem Rād-).",
+      "icon": "sunbeam",
+      "mnemonic": "A \"ray\" or \"radio\" wave shoots straight out like a sun-beam!",
+      "kidGloss": "A ray of sunlight"
     },
     {
       "id": "l001_17",
@@ -175,7 +209,9 @@
       "gen": "Eclipsis",
       "gender": "f",
       "derivatives": [],
-      "note": "3rd-declension feminine noun (stem Eclips-)."
+      "note": "3rd-declension feminine noun (stem Eclips-).",
+      "icon": "eclipse",
+      "mnemonic": "Looks just like English \"eclipse\" when the Moon covers the Sun!"
     },
     {
       "id": "l001_18",
@@ -186,7 +222,9 @@
       "derivatives": [
         "orient"
       ],
-      "note": "3rd-declension masculine noun (stem Ŏrient-)."
+      "note": "3rd-declension masculine noun (stem Ŏrient-).",
+      "icon": "compass_e",
+      "mnemonic": "The \"Orient\" is the East, where the Sun rises (\"orients\") every morning!"
     },
     {
       "id": "l001_19",
@@ -197,7 +235,9 @@
       "derivatives": [
         "occident"
       ],
-      "note": "3rd-declension masculine noun (stem Occident-)."
+      "note": "3rd-declension masculine noun (stem Occident-).",
+      "icon": "compass_w",
+      "mnemonic": "The Sun goes down (\"occidents\") in the West each evening."
     },
     {
       "id": "l001_20",
@@ -206,7 +246,9 @@
       "gen": "Septentriōnis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Septentriōn-)."
+      "note": "3rd-declension masculine noun (stem Septentriōn-).",
+      "icon": "compass_n",
+      "mnemonic": "Means \"seven stars\" — the Big Dipper pointing North!"
     },
     {
       "id": "l001_21",
@@ -215,7 +257,9 @@
       "gen": "Mērīdiēī",
       "gender": "m",
       "derivatives": [],
-      "note": "5th-declension masculine noun (stem Mērīdi-)."
+      "note": "5th-declension masculine noun (stem Mērīdi-).",
+      "icon": "compass_s",
+      "mnemonic": "At midday (\"meridian\") the Sun shines from the South!"
     }
   ]
 }

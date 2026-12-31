@@ -12,7 +12,9 @@
       "gen": "Ignis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Ign-)."
+      "note": "3rd-declension masculine noun (stem Ign-).",
+      "icon": "fire",
+      "mnemonic": "Strike a match to \"ignite\" a cozy campfire — Ignis!"
     },
     {
       "id": "l002_02",
@@ -21,7 +23,9 @@
       "gen": "Flammae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Flamm-)."
+      "note": "1st-declension feminine noun (stem Flamm-).",
+      "icon": "flame",
+      "mnemonic": "Say \"Flamma\" and hear English \"flame\" crackling!"
     },
     {
       "id": "l002_03",
@@ -32,7 +36,9 @@
       "derivatives": [
         "scintillate"
       ],
-      "note": "1st-declension feminine noun (stem Scintill-)."
+      "note": "1st-declension feminine noun (stem Scintill-).",
+      "icon": "spark",
+      "mnemonic": "A tiny bright spark dances and sparkles (\"scintillates\")."
     },
     {
       "id": "l002_04",
@@ -43,7 +49,10 @@
       "derivatives": [
         "torrid"
       ],
-      "note": "3rd-declension masculine noun (stem Torr-)."
+      "note": "3rd-declension masculine noun (stem Torr-).",
+      "icon": "torch",
+      "mnemonic": "A burning torch feels super hot and \"torrid\"!",
+      "kidGloss": "A burning stick or torch"
     },
     {
       "id": "l002_05",
@@ -52,7 +61,10 @@
       "gen": "Titiōnis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Titiōn-)."
+      "note": "3rd-declension masculine noun (stem Titiōn-).",
+      "icon": "charred_stick",
+      "mnemonic": "Picture a toasted stick (\"Titio\") whose flame just went out.",
+      "kidGloss": "A stick that stopped burning"
     },
     {
       "id": "l002_06",
@@ -61,7 +73,10 @@
       "gen": "Prūnae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Prūn-)."
+      "note": "1st-declension feminine noun (stem Prūn-).",
+      "icon": "live_coal",
+      "mnemonic": "A glowing red coal — careful, it will burn a prune! (Prūna)",
+      "kidGloss": "A glowing hot coal"
     },
     {
       "id": "l002_07",
@@ -70,7 +85,10 @@
       "gen": "Carbōnis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Carbōn-)."
+      "note": "3rd-declension masculine noun (stem Carbōn-).",
+      "icon": "dead_coal",
+      "mnemonic": "Sounds like \"carbon\" — black charcoal left after a fire!",
+      "kidGloss": "A cool black coal"
     },
     {
       "id": "l002_08",
@@ -81,7 +99,9 @@
       "derivatives": [
         "calorie"
       ],
-      "note": "3rd-declension masculine noun (stem Călōr-)."
+      "note": "3rd-declension masculine noun (stem Călōr-).",
+      "icon": "heat",
+      "mnemonic": "\"Calories\" measure heat energy from food — Călor!"
     },
     {
       "id": "l002_09",
@@ -92,7 +112,9 @@
       "derivatives": [
         "tepid"
       ],
-      "note": "3rd-declension masculine noun (stem Tĕpōr-)."
+      "note": "3rd-declension masculine noun (stem Tĕpōr-).",
+      "icon": "warmth",
+      "mnemonic": "\"Tepid\" water is gently warm, not too hot — Tĕpor!"
     },
     {
       "id": "l002_10",
@@ -103,7 +125,10 @@
       "derivatives": [
         "incendiary"
       ],
-      "note": "2nd-declension neuter noun (stem Incend-)."
+      "note": "2nd-declension neuter noun (stem Incend-).",
+      "icon": "bonfire",
+      "mnemonic": "Think of glowing embers starting a big burning fire (Incendium).",
+      "kidGloss": "A big burning fire"
     },
     {
       "id": "l002_11",
@@ -112,7 +137,9 @@
       "gen": "Splendōris",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Splendōr-)."
+      "note": "3rd-declension masculine noun (stem Splendōr-).",
+      "icon": "glow",
+      "mnemonic": "A bright campfire has true \"splendor\" — Splendor!"
     },
     {
       "id": "l002_12",
@@ -123,7 +150,9 @@
       "derivatives": [
         "fume"
       ],
-      "note": "2nd-declension masculine noun (stem Fūm-)."
+      "note": "2nd-declension masculine noun (stem Fūm-).",
+      "icon": "smoke",
+      "mnemonic": "Smoke sends up curls of \"fumes\" — Fūmus!"
     },
     {
       "id": "l002_13",
@@ -132,7 +161,9 @@
       "gen": "Fúlīginis",
       "gender": "f",
       "derivatives": [],
-      "note": "3rd-declension feminine noun (stem Fúlīgin-)."
+      "note": "3rd-declension feminine noun (stem Fúlīgin-).",
+      "icon": "soot",
+      "mnemonic": "Black powdery soot smudges a fireplace chimney — Fúlīgo."
     },
     {
       "id": "l002_14",
@@ -141,7 +172,10 @@
       "gen": "Favillae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Favill-)."
+      "note": "1st-declension feminine noun (stem Favill-).",
+      "icon": "embers",
+      "mnemonic": "Soft warm embers fade slowly after the fire — Favilla.",
+      "kidGloss": "Warm glowing bits of ash"
     },
     {
       "id": "l002_15",
@@ -150,7 +184,9 @@
       "gen": "Cīnĕris",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Cīnĕr-)."
+      "note": "3rd-declension masculine noun (stem Cīnĕr-).",
+      "icon": "ashes",
+      "mnemonic": "Gray ashes (\"cinders\") left in the fire pit — Cīnis!"
     },
     {
       "id": "l002_16",
@@ -159,7 +195,10 @@
       "gen": "Fōmĭtis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Fōmĭt-)."
+      "note": "3rd-declension masculine noun (stem Fōmĭt-).",
+      "icon": "fuel",
+      "mnemonic": "Dry kindling and foam-light twigs feed a flame — Fōmĕs.",
+      "kidGloss": "Dry wood for starting fire"
     }
   ]
 }

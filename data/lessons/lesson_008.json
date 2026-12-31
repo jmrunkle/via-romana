@@ -12,7 +12,10 @@
       "gen": "Saxī",
       "gender": "n",
       "derivatives": [],
-      "note": "2nd-declension neuter noun (stem Sax-)."
+      "note": "2nd-declension neuter noun (stem Sax-).",
+      "icon": "boulder",
+      "mnemonic": "A big heavy boulder sits firmly on the ground — Saxum!",
+      "kidGloss": "A huge heavy rock"
     },
     {
       "id": "l008_02",
@@ -24,7 +27,9 @@
         "calculate",
         "calculator"
       ],
-      "note": "2nd-declension masculine noun (stem Calcŭl-)."
+      "note": "2nd-declension masculine noun (stem Calcŭl-).",
+      "icon": "pebble",
+      "mnemonic": "People once counted with pebbles to \"calculate\" — Calcŭlus!"
     },
     {
       "id": "l008_03",
@@ -33,7 +38,9 @@
       "gen": "Sĭlĭcis",
       "gender": "f",
       "derivatives": [],
-      "note": "3rd-declension feminine noun (stem Sĭlĭc-)."
+      "note": "3rd-declension feminine noun (stem Sĭlĭc-).",
+      "icon": "flint",
+      "mnemonic": "Strike flint stone hard to make a tiny spark — Sĭlex!"
     },
     {
       "id": "l008_04",
@@ -42,7 +49,10 @@
       "gen": "Cōtis",
       "gender": "f",
       "derivatives": [],
-      "note": "3rd-declension feminine noun (stem Cōt-)."
+      "note": "3rd-declension feminine noun (stem Cōt-).",
+      "icon": "whetstone",
+      "mnemonic": "Smooth stone used to sharpen knives — Cōs!",
+      "kidGloss": "A stone for sharpening tools"
     },
     {
       "id": "l008_05",
@@ -53,7 +63,9 @@
       "derivatives": [
         "lapidary"
       ],
-      "note": "3rd-declension masculine noun (stem Lăpĭd-)."
+      "note": "3rd-declension masculine noun (stem Lăpĭd-).",
+      "icon": "stone",
+      "mnemonic": "Think of a stepping stone along a path — Lăpis!"
     },
     {
       "id": "l008_06",
@@ -62,7 +74,10 @@
       "gen": "",
       "gender": "m",
       "derivatives": [],
-      "note": "Masculine noun."
+      "note": "Masculine noun.",
+      "icon": "stone",
+      "mnemonic": "A smooth black stone used to test shiny gold — Lydius Lăpis!",
+      "kidGloss": "A special dark testing stone"
     },
     {
       "id": "l008_07",
@@ -74,7 +89,10 @@
         "magnet",
         "magnetic"
       ],
-      "note": "3rd-declension masculine noun (stem Magnēt-)."
+      "note": "3rd-declension masculine noun (stem Magnēt-).",
+      "icon": "magnet",
+      "mnemonic": "Magnēs gives us the English word \"magnet\"!",
+      "kidGloss": "A natural magnet"
     },
     {
       "id": "l008_08",
@@ -85,7 +103,9 @@
       "derivatives": [
         "marble"
       ],
-      "note": "3rd-declension neuter noun (stem Marmŏr-)."
+      "note": "3rd-declension neuter noun (stem Marmŏr-).",
+      "icon": "marble",
+      "mnemonic": "Marmor looks just like white shiny \"marble\"!"
     },
     {
       "id": "l008_09",
@@ -94,7 +114,9 @@
       "gen": "Succĭnī",
       "gender": "n",
       "derivatives": [],
-      "note": "2nd-declension neuter noun (stem Succĭn-)."
+      "note": "2nd-declension neuter noun (stem Succĭn-).",
+      "icon": "amber",
+      "mnemonic": "Golden glowing amber stone made from ancient tree sap — Succĭnum!"
     },
     {
       "id": "l008_10",
@@ -105,7 +127,9 @@
       "derivatives": [
         "jasper"
       ],
-      "note": "3rd-declension feminine noun (stem Iaspĭd-)."
+      "note": "3rd-declension feminine noun (stem Iaspĭd-).",
+      "icon": "jasper",
+      "mnemonic": "Iaspis sounds just like the gem \"jasper\"!"
     },
     {
       "id": "l008_11",
@@ -116,7 +140,9 @@
       "derivatives": [
         "crystal"
       ],
-      "note": "2nd-declension feminine noun (stem Crystall-)."
+      "note": "2nd-declension feminine noun (stem Crystall-).",
+      "icon": "crystal",
+      "mnemonic": "Crystallus looks just like sparkling \"crystal\"!"
     },
     {
       "id": "l008_12",
@@ -125,7 +151,9 @@
       "gen": "Margărītae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Margărīt-)."
+      "note": "1st-declension feminine noun (stem Margărīt-).",
+      "icon": "pearl",
+      "mnemonic": "A smooth shiny pearl inside a seashell — Margărīta!"
     },
     {
       "id": "l008_13",
@@ -136,7 +164,9 @@
       "derivatives": [
         "emerald"
       ],
-      "note": "2nd-declension masculine noun (stem Smăragd-)."
+      "note": "2nd-declension masculine noun (stem Smăragd-).",
+      "icon": "emerald",
+      "mnemonic": "A bright green sparkling \"emerald\" gem — Smăragdus!"
     },
     {
       "id": "l008_14",
@@ -147,7 +177,10 @@
       "derivatives": [
         "sulfur"
       ],
-      "note": "3rd-declension neuter noun (stem Sulphŭr-)."
+      "note": "3rd-declension neuter noun (stem Sulphŭr-).",
+      "icon": "sulfur",
+      "mnemonic": "Bright yellow \"sulfur\" stone — Sulphur!",
+      "kidGloss": "Yellow sulfur rock"
     },
     {
       "id": "l008_15",
@@ -156,7 +189,9 @@
       "gen": "Crētae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Crēt-)."
+      "note": "1st-declension feminine noun (stem Crēt-).",
+      "icon": "chalk",
+      "mnemonic": "White crumbly chalk for drawing on boards — Crēta!"
     },
     {
       "id": "l008_16",
@@ -167,7 +202,9 @@
       "derivatives": [
         "vitreous"
       ],
-      "note": "2nd-declension neuter noun (stem Vĭtr-)."
+      "note": "2nd-declension neuter noun (stem Vĭtr-).",
+      "icon": "glass",
+      "mnemonic": "Clear shiny glass you can see right through — Vĭtrum!"
     },
     {
       "id": "l008_17",
@@ -176,7 +213,10 @@
       "gen": "Lăpĭcīdīnae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Lăpĭcīdīn-)."
+      "note": "1st-declension feminine noun (stem Lăpĭcīdīn-).",
+      "icon": "quarry",
+      "mnemonic": "Starts with Lăpi- (\"stone\") — a stone quarry!",
+      "kidGloss": "Where big stones are dug out"
     }
   ]
 }

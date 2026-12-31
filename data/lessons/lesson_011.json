@@ -14,7 +14,9 @@
       "derivatives": [
         "cerebral"
       ],
-      "note": "2nd-declension neuter noun (stem Cĕrĕbr-)."
+      "note": "2nd-declension neuter noun (stem Cĕrĕbr-).",
+      "icon": "brain",
+      "mnemonic": "\"Cerebral\" thinking happens inside your brain — Cĕrĕbrum!"
     },
     {
       "id": "l011_02",
@@ -23,7 +25,9 @@
       "gen": "Mĕdullae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Mĕdull-)."
+      "note": "1st-declension feminine noun (stem Mĕdull-).",
+      "icon": "marrow",
+      "mnemonic": "Soft spongy marrow hidden in the middle of a bone — Mĕdulla!"
     },
     {
       "id": "l011_03",
@@ -32,7 +36,10 @@
       "gen": "Ădĭpis",
       "gender": "c",
       "derivatives": [],
-      "note": "3rd-declension common-gender noun (stem Ădĭp-)."
+      "note": "3rd-declension common-gender noun (stem Ădĭp-).",
+      "icon": "fat",
+      "mnemonic": "Soft cozy layer under the skin — Ădeps!",
+      "kidGloss": "Body fat"
     },
     {
       "id": "l011_04",
@@ -41,7 +48,10 @@
       "gen": "Sēbī",
       "gender": "n",
       "derivatives": [],
-      "note": "2nd-declension neuter noun (stem Sēb-)."
+      "note": "2nd-declension neuter noun (stem Sēb-).",
+      "icon": "fat",
+      "mnemonic": "Old Roman candles were dipped in solid tallow — Sēbum!",
+      "kidGloss": "Solid waxy fat for candles"
     },
     {
       "id": "l011_05",
@@ -50,7 +60,9 @@
       "gen": "Sanguĭnis",
       "gender": "m",
       "derivatives": [],
-      "note": "3rd-declension masculine noun (stem Sanguĭn-)."
+      "note": "3rd-declension masculine noun (stem Sanguĭn-).",
+      "icon": "blood",
+      "mnemonic": "Red blood pumps through your heart — Sanguis!"
     },
     {
       "id": "l011_06",
@@ -61,7 +73,9 @@
       "derivatives": [
         "lactose"
       ],
-      "note": "3rd-declension neuter noun (stem Lact-)."
+      "note": "3rd-declension neuter noun (stem Lact-).",
+      "icon": "milk",
+      "mnemonic": "\"Lactose\" is the natural sugar found in milk — Lac!"
     },
     {
       "id": "l011_07",
@@ -70,7 +84,10 @@
       "gen": "Fellis",
       "gender": "n",
       "derivatives": [],
-      "note": "3rd-declension neuter noun (stem Fell-)."
+      "note": "3rd-declension neuter noun (stem Fell-).",
+      "icon": "gall",
+      "mnemonic": "A tiny drop of bitter gall — Fel!",
+      "kidGloss": "Bitter greenish body juice"
     },
     {
       "id": "l011_08",
@@ -82,7 +99,10 @@
         "bile",
         "melancholy"
       ],
-      "note": "Feminine noun."
+      "note": "Feminine noun.",
+      "icon": "bile",
+      "mnemonic": "Bīlis (bile) + flāva (yellow)!",
+      "kidGloss": "Yellow bile juice"
     },
     {
       "id": "l011_09",
@@ -91,7 +111,10 @@
       "gen": "",
       "gender": "f",
       "derivatives": [],
-      "note": "Feminine noun."
+      "note": "Feminine noun.",
+      "icon": "bile",
+      "mnemonic": "Bīlis (bile) + ātra (dark)!",
+      "kidGloss": "Dark bile (old mood word)"
     },
     {
       "id": "l011_10",
@@ -100,7 +123,10 @@
       "gen": "Pītuītae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Pītuīt-)."
+      "note": "1st-declension feminine noun (stem Pītuīt-).",
+      "icon": "mucus",
+      "mnemonic": "Tickly phlegm when you catch a cold — Pītuīta!",
+      "kidGloss": "Cold/cough sniffles"
     },
     {
       "id": "l011_11",
@@ -109,7 +135,10 @@
       "gen": "Mūcī",
       "gender": "m",
       "derivatives": [],
-      "note": "2nd-declension masculine noun (stem Mūc-)."
+      "note": "2nd-declension masculine noun (stem Mūc-).",
+      "icon": "mucus",
+      "mnemonic": "Mūcus looks just like English \"mucus\"!",
+      "kidGloss": "Runny nose mucus"
     },
     {
       "id": "l011_12",
@@ -120,7 +149,10 @@
       "derivatives": [
         "urine"
       ],
-      "note": "1st-declension feminine noun (stem Ūrīn-)."
+      "note": "1st-declension feminine noun (stem Ūrīn-).",
+      "icon": "saliva",
+      "mnemonic": "Ūrīna looks just like English \"urine\"!",
+      "kidGloss": "Urine (liquid waste)"
     },
     {
       "id": "l011_13",
@@ -129,7 +161,10 @@
       "gen": "Stercŏris",
       "gender": "n",
       "derivatives": [],
-      "note": "3rd-declension neuter noun (stem Stercŏr-)."
+      "note": "3rd-declension neuter noun (stem Stercŏr-).",
+      "icon": "dirt",
+      "mnemonic": "Farm waste that helps garden soil grow — Stercus!",
+      "kidGloss": "Animal droppings / compost"
     },
     {
       "id": "l011_14",
@@ -140,7 +175,9 @@
       "derivatives": [
         "exude"
       ],
-      "note": "3rd-declension masculine noun (stem Sūdōr-)."
+      "note": "3rd-declension masculine noun (stem Sūdōr-).",
+      "icon": "sweat",
+      "mnemonic": "Drops of sweat \"exude\" when you run and play — Sūdor!"
     },
     {
       "id": "l011_15",
@@ -149,7 +186,10 @@
       "gen": "Sălīvae",
       "gender": "f",
       "derivatives": [],
-      "note": "1st-declension feminine noun (stem Sălīv-)."
+      "note": "1st-declension feminine noun (stem Sălīv-).",
+      "icon": "saliva",
+      "mnemonic": "Sălīva looks just like English \"saliva\"!",
+      "kidGloss": "Spit in your mouth"
     }
   ]
 }
